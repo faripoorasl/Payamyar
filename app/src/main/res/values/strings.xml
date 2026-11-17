@@ -280,6 +280,9 @@
     <string name="onboarding_default_sms_body">To receive and send messages, Clear SMS must be your default SMS app. You can switch back at any time.</string>
     <string name="onboarding_set_default">Set as default</string>
     <string name="onboarding_set_default_manual">Set manually in system settings</string>
+    <string name="onboarding_restricted_title">Android is blocking this app\'s access</string>
+    <string name="onboarding_restricted_body">Apps installed outside a store keep their SMS permissions locked until you confirm (the \"App was denied access\" dialog). In Settings → Apps → Clear SMS, tap the ⋮ menu in the top corner and choose \"Allow restricted settings\", then try \"Set as default\" again.</string>
+    <string name="onboarding_open_app_info">Open app info in system settings</string>
     <string name="onboarding_sync_title">Organizing your inbox</string>
     <string name="onboarding_sync_body">Importing and categorizing your existing messages. This continues in the background.</string>
     <string name="onboarding_theme_title">Pick a theme</string>

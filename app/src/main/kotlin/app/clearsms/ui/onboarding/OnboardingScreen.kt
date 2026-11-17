@@ -28,11 +28,15 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -187,9 +191,20 @@ private fun PermissionsStep(onNext: () -> Unit) {
 @Composable
 private fun DefaultSmsStep(onNext: () -> Unit) {
     val context = LocalContext.current
+    // Android 13+ ("App was denied access"): a sideloaded app's SMS
+    // permissions stay denied until the user taps "Allow restricted
+    // settings" in App info (⋮). When the role request comes back without
+    // the role on a restricted app, surface the fix inline instead of
+    // leaving the user stuck between a dialog that always denies and a
+    // banner that never explains.
+    var showRestrictedHelp by remember { mutableStateOf(false) }
     val launcher =
         rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
-            if (DefaultSmsAppHelper.isDefaultSmsApp(context)) onNext()
+            if (DefaultSmsAppHelper.isDefaultSmsApp(context)) {
+                onNext()
+            } else {
+                showRestrictedHelp = DefaultSmsAppHelper.isRestrictedByUnknownSources(context)
+            }
         }
     // Manual path: some devices refuse or hide the role dialog (OEM
     // permission stacks); the system default-apps page still lists the app
@@ -226,6 +241,33 @@ private fun DefaultSmsStep(onNext: () -> Unit) {
             modifier = Modifier.fillMaxWidth(),
         ) {
             Text(stringResource(R.string.onboarding_set_default_manual))
+        }
+        if (showRestrictedHelp) {
+            Surface(
+                shape = MaterialTheme.shapes.medium,
+                color = MaterialTheme.colorScheme.secondaryContainer,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Column(Modifier.padding(16.dp)) {
+                    Text(
+                        text = stringResource(R.string.onboarding_restricted_title),
+                        style = MaterialTheme.typography.titleSmall,
+                        color = MaterialTheme.colorScheme.onSecondaryContainer,
+                    )
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        text = stringResource(R.string.onboarding_restricted_body),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSecondaryContainer,
+                    )
+                    Spacer(Modifier.height(4.dp))
+                    TextButton(
+                        onClick = { context.startActivity(DefaultSmsAppHelper.createAppDetailsIntent(context)) },
+                    ) {
+                        Text(stringResource(R.string.onboarding_open_app_info))
+                    }
+                }
+            }
         }
         TextButton(onClick = onNext) {
             Text(stringResource(R.string.onboarding_skip))

@@ -228,6 +228,9 @@
     <string name="onboarding_default_sms_body">برای دریافت و ارسال پیام‌ها، Clear SMS باید پیامک پیش‌فرض تو باشد. هر وقت بخواهی می‌توانی برگردانی.</string>
     <string name="onboarding_set_default">تنظیم به‌عنوان پیش‌فرض</string>
     <string name="onboarding_set_default_manual">تنظیم دستی از تنظیمات سیستم</string>
+    <string name="onboarding_restricted_title">اندروید دسترسی این برنامه را محدود کرده</string>
+    <string name="onboarding_restricted_body">برنامه‌هایی که خارج از استور نصب می‌شوند تا وقتی خودتان تأیید نکنید مجوزهای پیامکی‌شان قفل است (همان پیام «App was denied access»). در تنظیمات ← برنامه‌ها ← Clear SMS روی منوی ⋮ در گوشهٔ بالا بزنید و «اجازهٔ تنظیمات محدودشده» (Allow restricted settings) را انتخاب کنید، بعد دوباره «تنظیم به‌عنوان پیش‌فرض» را امتحان کنید.</string>
+    <string name="onboarding_open_app_info">باز کردن صفحهٔ برنامه در تنظیمات</string>
     <string name="onboarding_sync_title">مرتب‌سازی صندوق ورودی</string>
     <string name="onboarding_sync_body">پیام‌های موجودت درون‌ریزی و دسته‌بندی می‌شوند. این کار در پس‌زمینه ادامه دارد.</string>
     <string name="onboarding_theme_title">تم را انتخاب کن</string>
