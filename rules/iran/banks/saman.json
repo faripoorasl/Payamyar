@@ -1,0 +1,54 @@
+{
+  "version": "1.0",
+  "rules": [
+    {
+      "id": "saman-otp-01",
+      "name": "Saman Bank Dynamic Password",
+      "priority": 350,
+      "match": {
+        "sender_pattern": "9999920000|SAMAN",
+        "body_pattern": "رمز\\s*(\\d{4,8})(?!\\d)"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1",
+          "bank": "بانک سامان"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-17T00:00:00Z"
+    },
+    {
+      "id": "saman-login-01",
+      "name": "Saman Bank Portal Login",
+      "priority": 200,
+      "match": {
+        "sender_pattern": "9999920000|SAMAN",
+        "body_pattern": "ورود به درگاه بانکي"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "bank_alert"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-17T00:00:00Z"
+    },
+    {
+      "id": "saman-notice-01",
+      "name": "Saman Bank Generic Notice",
+      "priority": 100,
+      "match": {
+        "sender_pattern": "9999920000|SAMAN"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "bank_alert"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-17T00:00:00Z"
+    }
+  ]
+}

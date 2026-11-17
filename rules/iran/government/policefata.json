@@ -1,0 +1,19 @@
+{
+  "version": "1.0",
+  "rules": [
+    {
+      "id": "policefata-notice-01",
+      "name": "Cyber Police Warning",
+      "priority": 220,
+      "match": {
+        "sender_pattern": "POLICEFATA"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "government"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-17T00:00:00Z"
+    }
+  ]
+}

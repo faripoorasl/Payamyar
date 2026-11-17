@@ -1,0 +1,52 @@
+{
+  "version": "1.0",
+  "rules": [
+    {
+      "id": "snapp-driver-debt-01",
+      "name": "Snapp Driver Toll / Debt Reminder",
+      "priority": 220,
+      "match": {
+        "sender_pattern": "(?i)SNAPPDRIVER",
+        "body_pattern": "(?:بدهی|عوارض)"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "bill"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-17T00:00:00Z"
+    },
+    {
+      "id": "snapp-credit-debt-01",
+      "name": "Snapp Credit Service Due Reminder",
+      "priority": 215,
+      "match": {
+        "sender_pattern": "(?i)SNAPP",
+        "body_pattern": "(?:سررسید|بدهی)"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "bill"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-17T00:00:00Z"
+    },
+    {
+      "id": "snapp-promo-01",
+      "name": "Snapp Marketing / Offers",
+      "priority": 100,
+      "match": {
+        "sender_pattern": "(?i)SNAPP",
+        "guards_none": [
+          "otp_mention"
+        ]
+      },
+      "action": {
+        "category": "promotional",
+        "sub_category": "offer"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-17T00:00:00Z"
+    }
+  ]
+}

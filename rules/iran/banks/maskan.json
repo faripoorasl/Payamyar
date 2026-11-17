@@ -1,0 +1,98 @@
+{
+  "version": "1.0",
+  "rules": [
+    {
+      "id": "maskan-otp-01",
+      "name": "Maskan Bank OTP",
+      "priority": 350,
+      "match": {
+        "sender_pattern": "(?i)MASKAN",
+        "body_pattern": "رمز\\s*:\\s*(\\d{4,8})(?!\\d)"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1",
+          "bank": "بانک مسکن"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-17T00:00:00Z"
+    },
+    {
+      "id": "maskan-credit-01",
+      "name": "Maskan Bank Deposit With Balance",
+      "priority": 310,
+      "match": {
+        "sender_pattern": "(?i)MASKAN",
+        "body_pattern": "(?:واريز(?:\\s*يارانه)?|انتقال)\\s*:\\s*\\+([\\d,]+)\\s*\\nحساب:(\\d*?)(\\d{4})\\s*\\nمانده:([\\d,]+)"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "transaction",
+        "extract": {
+          "amount": "$1",
+          "account_last4": "$3",
+          "balance": "$4",
+          "type": "credit",
+          "bank": "بانک مسکن"
+        }
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-17T00:00:00Z"
+    },
+    {
+      "id": "maskan-debit-01",
+      "name": "Maskan Bank Debit With Balance",
+      "priority": 310,
+      "match": {
+        "sender_pattern": "(?i)MASKAN",
+        "body_pattern": "(?:خريد(?:\\s*اينترنت)?|انتقال)\\s*:\\s*-([\\d,]+)\\s*\\nحساب:(\\d*?)(\\d{4})\\s*\\nمانده:([\\d,]+)"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "transaction",
+        "extract": {
+          "amount": "$1",
+          "account_last4": "$3",
+          "balance": "$4",
+          "type": "debit",
+          "bank": "بانک مسکن"
+        }
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-17T00:00:00Z"
+    },
+    {
+      "id": "maskan-login-01",
+      "name": "Maskan Bank Mobile Login",
+      "priority": 200,
+      "match": {
+        "sender_pattern": "(?i)MASKAN",
+        "body_pattern": "ورود موفق به همراه بانک"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "bank_alert"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-17T00:00:00Z"
+    },
+    {
+      "id": "maskan-notice-01",
+      "name": "Maskan Bank Generic Notice",
+      "priority": 100,
+      "match": {
+        "sender_pattern": "(?i)MASKAN"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "bank_alert"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-17T00:00:00Z"
+    }
+  ]
+}

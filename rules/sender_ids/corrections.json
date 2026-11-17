@@ -46,6 +46,90 @@
       "name": "BIDV Bank",
       "category": "important",
       "sub": "bank"
+    },
+    "BANK MELLAT": {
+      "name": "بانک ملت",
+      "category": "important",
+      "sub": "bank"
+    },
+    "BANKMELLAT": {
+      "name": "بانک ملت",
+      "category": "important",
+      "sub": "bank"
+    },
+    "BANK MASKAN": {
+      "name": "بانک مسکن",
+      "category": "important",
+      "sub": "bank"
+    },
+    "BANKMASKAN": {
+      "name": "بانک مسکن",
+      "category": "important",
+      "sub": "bank"
+    },
+    "MASKAN BANK": {
+      "name": "بانک مسکن",
+      "category": "important",
+      "sub": "bank"
+    },
+    "MASKANBANK": {
+      "name": "بانک مسکن",
+      "category": "important",
+      "sub": "bank"
+    },
+    "BANK MELLI": {
+      "name": "بانک ملی",
+      "category": "important",
+      "sub": "bank"
+    },
+    "BANKMELLI": {
+      "name": "بانک ملی",
+      "category": "important",
+      "sub": "bank"
+    },
+    "HAMRAHAVAL": {
+      "name": "همراه اول",
+      "category": "important",
+      "sub": "telecom"
+    },
+    "IRANCELL": {
+      "name": "ایرانسل",
+      "category": "important",
+      "sub": "telecom"
+    },
+    "MOKHABERAT": {
+      "name": "مخابرات ایران",
+      "category": "important",
+      "sub": "telecom"
+    },
+    "MALIAT": {
+      "name": "سازمان امور مالیاتی",
+      "category": "important",
+      "sub": "government"
+    },
+    "MYGOV": {
+      "name": "پنجره ملی خدمات دولت",
+      "category": "important",
+      "sub": "government"
+    },
+    "DIGIPAY": {
+      "name": "دیجی‌پی",
+      "category": "important",
+      "sub": "bank"
+    },
+    "SNAPP": {
+      "name": "اسنپ",
+      "category": "promotional",
+      "sub": "offer"
+    },
+    "SNAPPDRIVER": {
+      "name": "اسنپ (راننده)",
+      "category": "important",
+      "sub": "delivery"
+    },
+    "KHABAR": {
+      "name": "خبرگزاری‌ها",
+      "category": "informational"
     }
   }
 }

@@ -44,9 +44,12 @@ object AmountParser {
         raw: String,
         currency: CurrencyInfo,
     ): Double? {
+        // Persian/Arabic digits and separators ("۵۰٬۰۰۰٬۰۰۰") read as their
+        // ASCII equivalents before the shape grammar runs - see FaText.
+        val normalizedInput = FaText.normalize(raw)
         // A trailing separator is sentence punctuation the capture swallowed
         // ("Rs.500, at ..."), never part of the number.
-        val text = raw.trim().trimEnd(',', '.')
+        val text = normalizedInput.trim().trimEnd(',', '.')
         if (!SHAPE.matches(text)) return null
         val dots = text.count { it == '.' }
         val commas = text.count { it == ',' }

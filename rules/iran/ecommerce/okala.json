@@ -1,0 +1,19 @@
+{
+  "version": "1.0",
+  "rules": [
+    {
+      "id": "okala-promo-01",
+      "name": "Okala Marketing / Offers",
+      "priority": 100,
+      "match": {
+        "sender_pattern": "100001536|1000001536"
+      },
+      "action": {
+        "category": "promotional",
+        "sub_category": "offer"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-17T00:00:00Z"
+    }
+  ]
+}

@@ -88,6 +88,43 @@ ADB_ROW = re.compile(r"^Row: \d+ address=(.*?), body=(.*), date=(\d*)$", re.DOTA
 # --------------------------------------------------------------------------
 
 
+
+# Persian/Arabic script normalization - mirrors the app's FaText.normalize so
+# that rule replay matches what a Persian device will actually do: map
+# Persian/Arabic digits and separators to ASCII, fold Arabic yaa/kaf to their
+# Persian forms, and drop bidi control marks. ZWNJ is preserved (meaningful).
+_FA_DIGITS = {"\u06f0": "0", "\u06f1": "1", "\u06f2": "2", "\u06f3": "3",
+              "\u06f4": "4", "\u06f5": "5", "\u06f6": "6", "\u06f7": "7",
+              "\u06f8": "8", "\u06f9": "9",
+              "\u0660": "0", "\u0661": "1", "\u0662": "2", "\u0663": "3",
+              "\u0664": "4", "\u0665": "5", "\u0666": "6", "\u0667": "7",
+              "\u0668": "8", "\u0669": "9"}
+_BIDI = ["\u200e", "\u200f", "\ufeff", "\u202a", "\u202b", "\u202c",
+         "\u202d", "\u202e", "\u2066", "\u2067", "\u2068", "\u2069"]
+
+
+def persian_normalize(text):
+    if not text:
+        return text
+    out = []
+    for ch in text:
+        if ch in _FA_DIGITS:
+            out.append(_FA_DIGITS[ch])
+        elif ch == "\u066c":
+            out.append(",")
+        elif ch == "\u066b":
+            out.append(".")
+        elif ch == "\u064a":
+            out.append("\u06cc")
+        elif ch == "\u0643":
+            out.append("\u06a9")
+        elif ch in _BIDI:
+            continue
+        else:
+            out.append(ch)
+    return "".join(out)
+
+
 def parse_adb_dump(text):
     """Parse ``adb shell content query`` output tolerantly.
 
@@ -205,6 +242,7 @@ class GuardSet:
         return guard_id in self.guards
 
     def matches(self, guard_id, body):
+        body = persian_normalize(body)
         # Same input cap as GuardLibrary.MAX_INPUT_LENGTH (== eval cap here).
         return any(rx.search(body) for rx in self.guards.get(guard_id, []))
 
@@ -233,6 +271,7 @@ class RuleMatcher:
         return rx or None
 
     def match(self, sender, body):
+        body = persian_normalize(body)
         """Returns the first matching rule id (priority desc), or None."""
         body = body[:MAX_EVAL_BODY_LENGTH]
         lower = body.lower()

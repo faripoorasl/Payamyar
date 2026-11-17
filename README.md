@@ -224,6 +224,7 @@ by `scripts/translation_status.py` and checked by a unit test.
 | Hinglish | `b+hi+Latn` | 823 / 823 | 100% |
 | German | `de` | 823 / 823 | 100% |
 | Spanish | `es` | 823 / 823 | 100% |
+| Persian | `fa` | 823 / 823 | 100% |
 | Hindi | `hi` | 823 / 823 | 100% |
 | Polish | `pl` | 823 / 823 | 100% |
 | Russian | `ru` | 823 / 823 | 100% |

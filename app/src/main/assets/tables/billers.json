@@ -37,7 +37,14 @@
     "BPCL",
     "IOCL",
     "VINAPHONE",
-    "VNPT"
+    "VNPT",
+    "HAMRAHAVAL",
+    "IRANCELL",
+    "MOKHABERAT",
+    "MALIAT",
+    "DIGIPAY",
+    "TARA",
+    "MYGOV"
   ],
   "insurer_name_patterns": [
     "\\bLIC\\b",
@@ -79,6 +86,15 @@
     "municipal",
     "tiền\\s+cước",
     "tien\\s+cuoc",
-    "phi\\s+BH"
+    "phi\\s+BH",
+    "صورتحساب",
+    "صورت ?حساب",
+    "قبض",
+    "بدهی",
+    "قسط",
+    "برق",
+    "گاز",
+    "آب",
+    "تلفن"
   ]
 }

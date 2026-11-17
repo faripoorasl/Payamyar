@@ -78,6 +78,10 @@ object CurrencyDetector {
             Regex("(?<![A-Za-z])MX\\$") to "MXN",
             Regex("(?<![A-Za-z])AR\\$") to "ARS",
             Regex("(?<![A-Za-z])COL\\$") to "COP",
+            // Iranian rial / toman: the Persian words are unambiguous and
+            // ride in every Iranian bank SMS ("مبلغ 2,797,896 ريال").
+            Regex("(?<![A-Za-z])IRR(?![A-Za-z])|ریال|ريال") to "IRR",
+            Regex("تومان|تومن") to "IRT",
         )
 
     /** A marker shared by a family: (regex, the family, its default member). */

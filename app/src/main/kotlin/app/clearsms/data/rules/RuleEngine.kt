@@ -8,6 +8,7 @@ import app.clearsms.domain.model.ExtractedValue
 import app.clearsms.domain.model.SubCategory
 import app.clearsms.domain.model.TransactionType
 import app.clearsms.domain.parser.AmountParser
+import app.clearsms.domain.parser.FaText
 import app.clearsms.domain.parser.ReminderParser
 import app.clearsms.domain.parser.RuleGuards
 import app.clearsms.domain.parser.TransactionParser
@@ -92,10 +93,14 @@ class RuleEngine(
          */
         anchor: LocalDate = LocalDate.now(),
     ): CategorizationResult? {
+        // Persian/Arabic digits and separators are normalized once here so
+        // every pattern (and every typed extract) sees ASCII digits - see
+        // FaText. Idempotent; Latin-script bodies pass through unchanged.
+        val normalizedBody = FaText.normalize(body)
         val ordered = rules.sortedByDescending { it.priority }
         val start = nanoTime()
         for (rule in ordered) {
-            val result = evaluateRule(rule, sender, body, anchor)
+            val result = evaluateRule(rule, sender, normalizedBody, anchor)
             if (result != null) return result
             if (nanoTime() - start > evaluationBudgetNanos) {
                 log(

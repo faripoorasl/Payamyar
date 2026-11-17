@@ -5,6 +5,7 @@ import app.clearsms.data.rules.RuleEngine
 import app.clearsms.domain.model.CategorizationResult
 import app.clearsms.domain.model.Category
 import app.clearsms.domain.model.SubCategory
+import app.clearsms.domain.parser.FaText
 import app.clearsms.domain.parser.GuardId
 import app.clearsms.domain.parser.GuardLibrary
 import app.clearsms.domain.parser.OtpParser
@@ -48,7 +49,11 @@ class MessageCategorizer(
         // concatenated multipart SMS can be tens of thousands of characters,
         // which turns even mildly backtracking patterns into a denial of
         // service. The full body is still stored and displayed unchanged.
-        val evalBody = body.take(MAX_EVAL_BODY_LENGTH)
+        // Persian/Arabic digits, separators and bidi control marks are
+        // normalized once here so every parser and rule regex below sees
+        // ASCII digits - see FaText. Latin-script bodies pass through
+        // unchanged (normalization is idempotent).
+        val evalBody = FaText.normalize(body).take(MAX_EVAL_BODY_LENGTH)
         return normalizeInformational(
             enforceInvariants(sender, evalBody, anchor, rawCategorize(sender, evalBody, userRules, builtinRules, anchor)),
         )

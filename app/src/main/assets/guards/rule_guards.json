@@ -6,7 +6,17 @@
       "id": "otp_mention",
       "description": "Any mention of 'otp' anywhere in the body (case-insensitive substring - exactly the body_must_not_contain [\"OTP\", \"otp\"] clause it replaces). Referenced by bank transaction rules so an OTP message quoting an amount never matches a debit/credit shape.",
       "patterns": [
-        "(?i)otp"
+        "(?i)otp",
+        "رمز",
+        "کد تایید",
+        "کد تأیید",
+        "کد دسترسی",
+        "کد فعال",
+        "کد رمز",
+        "کد ورود",
+        "گذرواژه",
+        "یکبارمصرف",
+        "یکبار مصرف"
       ]
     }
   ]

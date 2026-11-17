@@ -1,0 +1,54 @@
+{
+  "version": "1.0",
+  "rules": [
+    {
+      "id": "tci-bill-paid-01",
+      "name": "TCI Bill Payment Confirmed",
+      "priority": 230,
+      "match": {
+        "sender_pattern": "(?i)MOKHABERAT",
+        "body_pattern": "صورتحساب[\\s\\S]{0,80}?پرداخت گردید[\\s\\S]{0,40}?شماره پیگیری:\\s*(\\d+)"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "transaction",
+        "extract": {
+          "reference": "$1",
+          "type": "debit",
+          "bank": "مخابرات ایران"
+        }
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-17T00:00:00Z"
+    },
+    {
+      "id": "tci-bill-01",
+      "name": "TCI Bill Reminder",
+      "priority": 220,
+      "match": {
+        "sender_pattern": "(?i)MOKHABERAT",
+        "body_pattern": "(?:صورتحساب|صورت ?حساب|بدهی|بدهي)"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "bill"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-17T00:00:00Z"
+    },
+    {
+      "id": "tci-notice-01",
+      "name": "TCI Generic Notice",
+      "priority": 100,
+      "match": {
+        "sender_pattern": "(?i)MOKHABERAT"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "bill"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-17T00:00:00Z"
+    }
+  ]
+}

@@ -11,9 +11,10 @@ import app.clearsms.domain.model.ParsedOtp
  */
 class OtpParser {
     fun parse(body: String): ParsedOtp? {
-        parseAnchored(body)?.let { return it }
-        if (VERIFICATION_CONTEXT.containsMatchIn(body)) {
-            val bare = BARE_SIX_DIGITS.find(body)
+        val normalized = FaText.normalize(body)
+        parseAnchored(normalized)?.let { return it }
+        if (VERIFICATION_CONTEXT.containsMatchIn(normalized)) {
+            val bare = BARE_SIX_DIGITS.find(normalized)
             if (bare != null) return ParsedOtp(code = bare.groupValues[1])
         }
         return null
@@ -28,8 +29,9 @@ class OtpParser {
      * a false OTP is costly - e.g. reclassifying a rule-matched transaction.
      */
     fun parseAnchored(body: String): ParsedOtp? {
+        val normalized = FaText.normalize(body)
         for (pattern in KEYWORD_PATTERNS) {
-            val match = pattern.find(body)
+            val match = pattern.find(normalized)
             if (match != null) return ParsedOtp(code = match.groupValues[1])
         }
         return null
@@ -46,6 +48,16 @@ class OtpParser {
          */
         val KEYWORD_PATTERNS =
             listOf(
+                // Persian anchors: "رمز پویا\n1334455", "کد تایید:439166",
+                // "رمز 819375". Digits may sit on the next line (Mellat) and
+                // may already be ASCII (body normalization - see FaText);
+                // "کد تخفیف 30 هزار تومنی" is vetoed by the unit suffix and
+                // "کد پستی/اقتصادی" by the negative lookahead.
+                Regex(
+                    "(?:(?!کد\\s*(?:پستی|اقتصادی|تخفیف|ملی|پرسنلی|پرونده))(?:رمز|کد))" +
+                        "[^\\d\\n]{0,40}[\\s\\n]{0,2}(\\d{4,8})(?!\\d)" +
+                        "(?!\\s*(?:هزار|تومان|تومن|ریال|درصد))",
+                ),
                 Regex(
                     "(?i)(?:otp|verification\\s+code|security\\s+code|authori[sz]ation\\s+code|code|password|pin)" +
                         "\\s*(?:is\\s*:?|:)?\\s*(\\d{4,8})(?!\\d)",
@@ -60,7 +72,7 @@ class OtpParser {
             )
 
         val VERIFICATION_CONTEXT =
-            Regex("(?i)\\b(?:otp|verif\\w*|authenticat\\w*|one[\\s-]?time|login|log[\\s-]?in|sign[\\s-]?in|code|password|pin)\\b")
+            Regex("(?i)\\b(?:otp|verif\\w*|authenticat\\w*|one[\\s-]?time|login|log[\\s-]?in|sign[\\s-]?in|code|password|pin)\\b|رمز|کد|گذرواژه|پویا|تایید|تأیید")
 
         val BARE_SIX_DIGITS = Regex("(?<!\\d)(\\d{6})(?!\\d)")
     }

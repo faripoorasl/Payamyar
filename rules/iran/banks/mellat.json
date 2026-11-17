@@ -1,0 +1,98 @@
+{
+  "version": "1.0",
+  "rules": [
+    {
+      "id": "mellat-otp-dynamic-01",
+      "name": "Mellat Dynamic Password (رمز پویا)",
+      "priority": 350,
+      "match": {
+        "sender_pattern": "(?i)MELLAT",
+        "body_pattern": "رمز پویا\\s*(\\d{4,8})(?!\\d)"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1",
+          "bank": "بانک ملت"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-17T00:00:00Z"
+    },
+    {
+      "id": "mellat-credit-01",
+      "name": "Mellat Deposit With Balance",
+      "priority": 320,
+      "match": {
+        "sender_pattern": "(?i)MELLAT",
+        "body_pattern": "حساب(\\d*?)(\\d{4})\\s*\\n\\s*واریز\\s*([\\d,]+)\\s*\\n\\s*مانده\\s*([\\d,]+)"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "transaction",
+        "extract": {
+          "account_last4": "$2",
+          "amount": "$3",
+          "balance": "$4",
+          "type": "credit",
+          "bank": "بانک ملت"
+        }
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-17T00:00:00Z"
+    },
+    {
+      "id": "mellat-debit-01",
+      "name": "Mellat Withdrawal With Balance",
+      "priority": 320,
+      "match": {
+        "sender_pattern": "(?i)MELLAT",
+        "body_pattern": "حساب(\\d*?)(\\d{4})\\s*\\n\\s*برداشت\\s*([\\d,]+)\\s*\\n\\s*مانده\\s*([\\d,]+)"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "transaction",
+        "extract": {
+          "account_last4": "$2",
+          "amount": "$3",
+          "balance": "$4",
+          "type": "debit",
+          "bank": "بانک ملت"
+        }
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-17T00:00:00Z"
+    },
+    {
+      "id": "mellat-login-01",
+      "name": "Mellat Mobile Banking Login",
+      "priority": 200,
+      "match": {
+        "sender_pattern": "(?i)MELLAT",
+        "body_pattern": "به سامانه همراه بانك ملت خوش آمدید"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "bank_alert"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-17T00:00:00Z"
+    },
+    {
+      "id": "mellat-notice-01",
+      "name": "Mellat Generic Notice",
+      "priority": 100,
+      "match": {
+        "sender_pattern": "(?i)MELLAT"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "bank_alert"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-17T00:00:00Z"
+    }
+  ]
+}

@@ -92,6 +92,13 @@ object CurrencyCatalog {
             western("KRW", "\u20a9", minorUnits = 0),
             continental("PYG", "\u20b2", minorUnits = 0),
             continental("VND", "\u20ab", minorUnits = 0),
+            // Iranian rial: zero minor units - every separator groups digits.
+            western("IRR", "IRR\u00a0", minorUnits = 0),
+            // Iranian toman (rial/10; no ISO 4217 code - written تومان in
+            // Persian bank messages). Kept as its own currency so a toman
+            // amount is never silently read as a rial amount - they differ
+            // by a factor of ten.
+            western("IRT", "IRT\u00a0", minorUnits = 0),
             western("USD", "US$"),
             continental("EUR", "\u20ac"),
             western("GBP", "\u00a3"),

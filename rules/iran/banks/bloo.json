@@ -1,0 +1,194 @@
+{
+  "version": "1.0",
+  "rules": [
+    {
+      "id": "bloo-credit-01",
+      "name": "Bloo Deposit (واریز پول)",
+      "priority": 140,
+      "match": {
+        "body_pattern": "بلو\\s*\\n\\s*واریز پول[\\s\\S]{0,80}?([\\d,]+) ریال به حساب شما نشست"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "transaction",
+        "extract": {
+          "amount": "$1",
+          "type": "credit",
+          "bank": "بلو"
+        }
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-17T00:00:00Z"
+    },
+    {
+      "id": "bloo-credit-balance-01",
+      "name": "Bloo Deposit With Balance",
+      "priority": 145,
+      "match": {
+        "body_pattern": "بلو\\s*\\n\\s*واریز پول[\\s\\S]{0,80}?([\\d,]+) ریال به حساب شما نشست[\\s\\S]{0,60}?موجودی:\\s*([\\d,]+) ریال"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "transaction",
+        "extract": {
+          "amount": "$1",
+          "balance": "$2",
+          "type": "credit",
+          "bank": "بلو"
+        }
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-17T00:00:00Z"
+    },
+    {
+      "id": "bloo-debit-01",
+      "name": "Bloo Withdrawal (برداشت پول)",
+      "priority": 140,
+      "match": {
+        "body_pattern": "بلو\\s*\\n\\s*برداشت پول[\\s\\S]{0,80}?([\\d,]+) ریال از حساب شما پرید"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "transaction",
+        "extract": {
+          "amount": "$1",
+          "type": "debit",
+          "bank": "بلو"
+        }
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-17T00:00:00Z"
+    },
+    {
+      "id": "bloo-debit-balance-01",
+      "name": "Bloo Withdrawal With Balance",
+      "priority": 145,
+      "match": {
+        "body_pattern": "بلو\\s*\\n\\s*برداشت پول[\\s\\S]{0,80}?([\\d,]+) ریال از حساب شما پرید[\\s\\S]{0,60}?موجودی:\\s*([\\d,]+) ریال"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "transaction",
+        "extract": {
+          "amount": "$1",
+          "balance": "$2",
+          "type": "debit",
+          "bank": "بلو"
+        }
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-17T00:00:00Z"
+    },
+    {
+      "id": "bloo-roundup-debit-01",
+      "name": "Bloo Round-up Box Debit",
+      "priority": 146,
+      "match": {
+        "body_pattern": "بلو\\s*\\n\\s*(?:رندباکس|برداشت رُند)[\\s\\S]{0,90}?([\\d,]+) ریال از حساب شما پرید"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "transaction",
+        "extract": {
+          "amount": "$1",
+          "type": "debit",
+          "bank": "بلو"
+        }
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-17T00:00:00Z"
+    },
+    {
+      "id": "bloo-roundup-debit-balance-01",
+      "name": "Bloo Round-up Box Debit With Balance",
+      "priority": 147,
+      "match": {
+        "body_pattern": "بلو\\s*\\n\\s*(?:رندباکس|برداشت رُند)[\\s\\S]{0,90}?([\\d,]+) ریال از حساب شما پرید[\\s\\S]{0,90}?موجودی:\\s*([\\d,]+) ریال"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "transaction",
+        "extract": {
+          "amount": "$1",
+          "balance": "$2",
+          "type": "debit",
+          "bank": "بلو"
+        }
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-17T00:00:00Z"
+    },
+    {
+      "id": "bloo-transfer-notice-01",
+      "name": "Bloo Transfer Notice",
+      "priority": 120,
+      "match": {
+        "body_pattern": "بلو\\s*\\n\\s*انتقال[\\s\\S]{0,60}?مبلغ:\\s*([\\d,]+) ریال"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "bank_alert",
+        "extract": {
+          "amount": "$1",
+          "bank": "بلو"
+        }
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-17T00:00:00Z"
+    },
+    {
+      "id": "bloo-box-credit-01",
+      "name": "Bloo Savings Box To Account Credit",
+      "priority": 148,
+      "match": {
+        "body_pattern": "مبلغ\\s*([\\d,]+) ریال از باکس پس انداز به حساب شما نشست[\\s\\S]{0,60}?موجودی حساب:\\s*([\\d,]+) ریال"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "transaction",
+        "extract": {
+          "amount": "$1",
+          "balance": "$2",
+          "type": "credit",
+          "bank": "بلو"
+        }
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-17T00:00:00Z"
+    },
+    {
+      "id": "bloo-box-debit-01",
+      "name": "Bloo Account To Savings Box Debit",
+      "priority": 148,
+      "match": {
+        "body_pattern": "مبلغ\\s*([\\d,]+) ریال از حساب شما به باکس پس انداز (?:رفت|انتقال)[\\s\\S]{0,60}?موجودی حساب:\\s*([\\d,]+) ریال"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "transaction",
+        "extract": {
+          "amount": "$1",
+          "balance": "$2",
+          "type": "debit",
+          "bank": "بلو"
+        }
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-17T00:00:00Z"
+    },
+    {
+      "id": "bloo-welcome-01",
+      "name": "Bloo Login / Welcome",
+      "priority": 110,
+      "match": {
+        "body_pattern": "بلو[\\s\\S]{0,30}خوش آمدید"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "bank_alert"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-17T00:00:00Z"
+    }
+  ]
+}

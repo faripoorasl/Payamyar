@@ -1746,6 +1746,214 @@
         "GOOGLE"
       ],
       "is_issuer": false
+    },
+    {
+      "key": "bloo",
+      "name": "بلوبانک",
+      "category": "BANK",
+      "color": "#1B1B3A",
+      "monogram": "B",
+      "senders": [],
+      "aliases": [
+        "بلو",
+        "بلوبانک",
+        "BLOO"
+      ],
+      "is_issuer": true
+    },
+    {
+      "key": "mellat",
+      "name": "بانک ملت",
+      "category": "BANK",
+      "color": "#C8102E",
+      "monogram": "م",
+      "senders": [
+        "MELLAT"
+      ],
+      "aliases": [
+        "ملت",
+        "بانک ملت",
+        "MELLAT"
+      ],
+      "is_issuer": true
+    },
+    {
+      "key": "saman",
+      "name": "بانک سامان",
+      "category": "BANK",
+      "color": "#00539F",
+      "monogram": "س",
+      "senders": [
+        "SAMAN"
+      ],
+      "aliases": [
+        "سامان",
+        "بانک سامان",
+        "SAMAN"
+      ],
+      "is_issuer": true
+    },
+    {
+      "key": "maskan",
+      "name": "بانک مسکن",
+      "category": "BANK",
+      "color": "#007749",
+      "monogram": "م",
+      "senders": [
+        "MASKAN"
+      ],
+      "aliases": [
+        "مسکن",
+        "بانک مسکن",
+        "MASKAN"
+      ],
+      "is_issuer": true
+    },
+    {
+      "key": "melli",
+      "name": "بانک ملی",
+      "category": "BANK",
+      "color": "#0057B8",
+      "monogram": "م",
+      "senders": [
+        "MELLI"
+      ],
+      "aliases": [
+        "ملی",
+        "بانک ملی",
+        "MELLI"
+      ],
+      "is_issuer": true
+    },
+    {
+      "key": "mci",
+      "name": "همراه اول",
+      "category": "TELECOM",
+      "color": "#00A0DF",
+      "monogram": "ه",
+      "senders": [
+        "HAMRAHAVAL"
+      ],
+      "aliases": [
+        "همراه اول",
+        "MCI",
+        "HAMRAHAVAL"
+      ]
+    },
+    {
+      "key": "irancell",
+      "name": "ایرانسل",
+      "category": "TELECOM",
+      "color": "#FFDD00",
+      "monogram": "ا",
+      "senders": [
+        "IRANCELL"
+      ],
+      "aliases": [
+        "ایرانسل",
+        "IRANCELL"
+      ]
+    },
+    {
+      "key": "tci",
+      "name": "مخابرات ایران",
+      "category": "TELECOM",
+      "color": "#0F4C81",
+      "monogram": "م",
+      "senders": [
+        "MOKHABERAT"
+      ],
+      "aliases": [
+        "مخابرات",
+        "MOKHABERAT"
+      ]
+    },
+    {
+      "key": "snapp",
+      "name": "اسنپ",
+      "category": "TRAVEL",
+      "color": "#54D0A8",
+      "monogram": "س",
+      "senders": [
+        "SNAPP",
+        "SNAPPDRIVER"
+      ],
+      "aliases": [
+        "اسنپ",
+        "SNAPP"
+      ]
+    },
+    {
+      "key": "digikala",
+      "name": "دیجی‌کالا",
+      "category": "ECOMMERCE",
+      "color": "#EF3957",
+      "monogram": "د",
+      "senders": [
+        "DIGIKALA"
+      ],
+      "aliases": [
+        "دیجی‌کالا",
+        "دیجی کالا",
+        "DIGIKALA"
+      ]
+    },
+    {
+      "key": "okala",
+      "name": "اُکالا",
+      "category": "ECOMMERCE",
+      "color": "#2E7D32",
+      "monogram": "ا",
+      "senders": [],
+      "aliases": [
+        "اُکالا",
+        "اکالا",
+        "OKALA"
+      ]
+    },
+    {
+      "key": "tara",
+      "name": "تارا",
+      "category": "ECOMMERCE",
+      "color": "#6A1B9A",
+      "monogram": "ت",
+      "senders": [
+        "TARA"
+      ],
+      "aliases": [
+        "تارا",
+        "TARA"
+      ]
+    },
+    {
+      "key": "digipay",
+      "name": "دیجی‌پی",
+      "category": "WALLET",
+      "color": "#F9A825",
+      "monogram": "د",
+      "senders": [
+        "DIGIPAY"
+      ],
+      "aliases": [
+        "دیجی‌پی",
+        "دیجی پی",
+        "DIGIPAY"
+      ],
+      "is_issuer": true
+    },
+    {
+      "key": "maliat",
+      "name": "سازمان امور مالیاتی",
+      "category": "GOVERNMENT",
+      "color": "#37474F",
+      "monogram": "م",
+      "senders": [
+        "MALIAT"
+      ],
+      "aliases": [
+        "مالیات",
+        "MALIAT"
+      ]
     }
   ]
 }
