@@ -227,6 +227,7 @@
     <string name="onboarding_default_sms_title">Clear SMS را پیامک پیش‌فرض کن</string>
     <string name="onboarding_default_sms_body">برای دریافت و ارسال پیام‌ها، Clear SMS باید پیامک پیش‌فرض تو باشد. هر وقت بخواهی می‌توانی برگردانی.</string>
     <string name="onboarding_set_default">تنظیم به‌عنوان پیش‌فرض</string>
+    <string name="onboarding_set_default_manual">تنظیم دستی از تنظیمات سیستم</string>
     <string name="onboarding_sync_title">مرتب‌سازی صندوق ورودی</string>
     <string name="onboarding_sync_body">پیام‌های موجودت درون‌ریزی و دسته‌بندی می‌شوند. این کار در پس‌زمینه ادامه دارد.</string>
     <string name="onboarding_theme_title">تم را انتخاب کن</string>
@@ -615,8 +616,9 @@
     <string name="alerts_filter_bill">قبض</string>
     <string name="alerts_filter_subscription">اشتراک</string>
     <string name="alerts_filter_deposit">سپرده</string>
-    <string name="inbox_default_sms_banner">Clear SMS پیامک پیش‌فرض تو نیست — پیام‌های جدید اینجا نمی‌رسند</string>
+    <string name="inbox_default_sms_banner">Clear SMS پیامک پیش‌فرض تو نیست — پیامک‌ها هنوز اینجا می‌رسند، اما MMS و صندوق کامل نقش پیش‌فرض می‌خواهند</string>
     <string name="inbox_default_sms_dismiss">بستن</string>
+    <string name="inbox_default_sms_open_settings">باز کردن تنظیمات</string>
     <string name="rule_wizard_title_edit">ویرایش قاعده</string>
     <string name="rule_detail_id">شناسه قاعده</string>
     <string name="rule_detail_priority">اولویت</string>

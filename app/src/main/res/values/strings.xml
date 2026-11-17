@@ -279,6 +279,7 @@
     <string name="onboarding_default_sms_title">Make Clear SMS your SMS app</string>
     <string name="onboarding_default_sms_body">To receive and send messages, Clear SMS must be your default SMS app. You can switch back at any time.</string>
     <string name="onboarding_set_default">Set as default</string>
+    <string name="onboarding_set_default_manual">Set manually in system settings</string>
     <string name="onboarding_sync_title">Organizing your inbox</string>
     <string name="onboarding_sync_body">Importing and categorizing your existing messages. This continues in the background.</string>
     <string name="onboarding_theme_title">Pick a theme</string>
@@ -714,8 +715,9 @@
     </plurals>
 
     <!-- Default-SMS-role banner -->
-    <string name="inbox_default_sms_banner">Clear SMS is not your default SMS app - new messages won\'t arrive here</string>
+    <string name="inbox_default_sms_banner">Clear SMS is not your default SMS app - SMS still arrives here, but MMS and the full inbox need the role</string>
     <string name="inbox_default_sms_dismiss">Dismiss</string>
+    <string name="inbox_default_sms_open_settings">Open settings</string>
 
     <!-- Rule editing -->
     <string name="rule_wizard_title_edit">Edit rule</string>

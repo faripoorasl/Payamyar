@@ -4,19 +4,14 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.provider.Telephony
-import app.clearsms.data.db.MessageDao
-import app.clearsms.data.repository.MessageRepository
 import app.clearsms.di.ApplicationScope
 import app.clearsms.diagnostics.Diag
 import app.clearsms.diagnostics.DiagField.Companion.count
 import app.clearsms.diagnostics.DiagField.Companion.flag
-import app.clearsms.diagnostics.DiagField.Companion.id
-import app.clearsms.diagnostics.DiagField.Companion.label
 import app.clearsms.diagnostics.DiagField.Companion.sender
 import app.clearsms.domain.model.sentTimestampOrNull
-import app.clearsms.notification.IncomingMessageRouter
-import app.clearsms.sms.TelephonyWriter
-import app.clearsms.work.ReminderAlarmScheduler
+import app.clearsms.sms.DefaultSmsAppHelper
+import app.clearsms.sms.IncomingSmsPipeline
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -24,31 +19,27 @@ import java.util.concurrent.atomic.AtomicLong
 import javax.inject.Inject
 
 /**
- * Handles `SMS_DELIVER` - the broadcast the platform sends only to the
- * default SMS app for every incoming message.
+ * Handles both incoming-SMS broadcast paths:
+ *
+ * - `SMS_DELIVER` - sent ONLY to the default SMS app; the full-fidelity
+ *   path, with a provider write.
+ * - `SMS_RECEIVED` - sent to every app holding RECEIVE_SMS; the listener
+ *   path that keeps the app working on devices that refuse the default-SMS
+ *   role (OEM permission stacks, user choice). While the app IS default
+ *   this action is skipped: the platform delivers the same message through
+ *   SMS_DELIVER too, and processing both would double-ingest. Shared with
+ *   [SmsReceivedListener], the second manifest receiver registered for the
+ *   listener action.
  *
  * Multipart messages arrive as several PDUs in one intent; parts are merged
- * per sender before ingestion. Each merged message is written to the system
- * SMS provider, run through the categorization pipeline, and then routed to
- * the appropriate notification via [IncomingMessageRouter] (shared with the
- * catch-up import so both paths notify identically).
+ * per sender before ingestion. Each merged message goes through
+ * [IncomingSmsPipeline]: provider write (only as the default app),
+ * categorization, notification routing.
  */
 @AndroidEntryPoint
 class SmsReceiver : BroadcastReceiver() {
     @Inject
-    lateinit var messageRepository: MessageRepository
-
-    @Inject
-    lateinit var messageDao: MessageDao
-
-    @Inject
-    lateinit var telephonyWriter: TelephonyWriter
-
-    @Inject
-    lateinit var incomingMessageRouter: IncomingMessageRouter
-
-    @Inject
-    lateinit var reminderAlarmScheduler: ReminderAlarmScheduler
+    lateinit var pipeline: IncomingSmsPipeline
 
     @Inject
     @ApplicationScope
@@ -58,7 +49,13 @@ class SmsReceiver : BroadcastReceiver() {
         context: Context,
         intent: Intent,
     ) {
-        if (intent.action != Telephony.Sms.Intents.SMS_DELIVER_ACTION) return
+        val action = intent.action
+        // Both manifest receivers registered for this class (SMS_DELIVER as
+        // the default app, SMS_RECEIVED as the listener) share this
+        // onReceive; shouldProcess decides whether this broadcast belongs
+        // to the current path.
+        if (!shouldProcess(action, DefaultSmsAppHelper.isDefaultSmsApp(context))) return
+        val isDeliver = action == Telephony.Sms.Intents.SMS_DELIVER_ACTION
         val receivedAtMs = System.currentTimeMillis()
         val subscriptionId = extractSubscriptionId { key, def -> intent.getIntExtra(key, def) }
         // FIRST, before any decoding or write: a report that shows this line
@@ -70,10 +67,14 @@ class SmsReceiver : BroadcastReceiver() {
         val delivery = DELIVERIES.incrementAndGet()
         Diag.i(
             TAG,
-            "deliver received",
+            if (isDeliver) "deliver received" else "listener received",
             count("delivery", delivery),
             count("pdus", pduCount(intent)),
             flag("sim", subscriptionId != null),
+            // flag("deliver") = the SMS_DELIVER path when true, the
+            // SMS_RECEIVED listener path when false; pairs with the message
+            // text above for the mode-machine-readable split.
+            flag("deliver", isDeliver),
         )
         // Received time is stamped ONCE, here, for every part of this
         // broadcast: it is when this device got the message (provider DATE).
@@ -110,54 +111,12 @@ class SmsReceiver : BroadcastReceiver() {
         delivery: Long,
         receivedAtMs: Long,
     ) {
-        // Keep the provider row id: without it a later delete commit cannot
-        // remove the provider copy, resurrecting the message in other apps.
-        // A failed provider write (null) degrades to a Room-only row - the
-        // message MUST stay visible in the app either way.
-        val providerUri = telephonyWriter.writeInbox(merged.sender, merged.body, merged.timestampMs, merged.sentAtMs)
-        val systemSmsId = providerUri?.lastPathSegment?.toLongOrNull()
-        // The platform's conversation id for the row - the primary thread
-        // anchor (issue #42); null degrades to the sender key.
-        val providerThreadId = providerUri?.let(telephonyWriter::threadIdOf)
-        val ingest =
-            messageRepository.ingestIncoming(
-                merged.sender,
-                merged.body,
-                merged.timestampMs,
-                systemSmsId,
-                dateSentMs = merged.sentAtMs,
-                providerThreadId = providerThreadId,
-            )
-        val entity = ingest.entity
-        // Provenance for dual-SIM users: which SIM received the message.
-        // Recorded post-ingest (the ingestion contract is subscription-
-        // agnostic); a duplicate row keeps the import's NULL - harmless.
-        if (subscriptionId != null && !ingest.duplicate) {
-            messageDao.setSubscriptionId(entity.id, subscriptionId)
-        }
-        reminderAlarmScheduler.scheduleForMessage(entity.id)
-        // The delivery number pairs this line with its "deliver received";
-        // elapsedMs is how long the platform's broadcast window was used.
-        Diag.i(
-            TAG,
-            "ingested",
-            sender(merged.sender),
-            count("delivery", delivery),
-            count("elapsedMs", System.currentTimeMillis() - receivedAtMs),
-            id("message", entity.id),
-            id("thread", entity.threadId),
-            label("category", entity.category),
-            label("sub", entity.subCategory),
-            flag("providerRow", systemSmsId != null),
-            flag("providerThread", providerThreadId != null),
-            flag("duplicate", ingest.duplicate),
-            flag("sim", subscriptionId != null),
+        pipeline.ingestAndRoute(
+            IncomingSmsPipeline.Message(merged.sender, merged.body, merged.timestampMs, merged.sentAtMs),
+            subscriptionId,
+            delivery,
+            receivedAtMs,
         )
-        // Duplicate = a concurrent catch-up import committed this provider
-        // row first. The import sees the row as post-watermark (it just
-        // arrived) and notifies it; notifying here too would double-post.
-        if (ingest.duplicate) return
-        incomingMessageRouter.route(entity)
     }
 
     /**
@@ -182,11 +141,35 @@ class SmsReceiver : BroadcastReceiver() {
         private const val TAG = "SmsReceiver"
 
         /**
-         * Process-local sequence pairing a "deliver received" line with its
-         * "ingested" / "incoming message failed" outcome. Resets with the
-         * process; the timestamps disambiguate across restarts.
+         * Process-local sequence pairing a "deliver received"/"listener
+         * received" line with its "ingested" / "incoming message failed"
+         * outcome. Shared with [SmsReceivedListener] so both receive paths
+         * draw from ONE counter - the numbers stay unique across modes.
+         * Resets with the process; the timestamps disambiguate across
+         * restarts.
          */
-        private val DELIVERIES = AtomicLong()
+        internal val DELIVERIES = AtomicLong()
+
+        /**
+         * Which broadcast actions this receiver processes, given the current
+         * default-SMS state:
+         *
+         * - `SMS_DELIVER` always - only the platform sends it, and only to
+         *   the default SMS app; the provider write inside the pipeline
+         *   self-degrades if the role is revoked between broadcast and
+         *   processing.
+         * - `SMS_RECEIVED` only while NOT the default SMS app - the platform
+         *   broadcasts it app-wide, INCLUDING to the default app, so while
+         *   the role is held this action must be ignored to avoid ingesting
+         *   the same message twice (SMS_DELIVER carries it too).
+         * - anything else - never processed.
+         */
+        internal fun shouldProcess(
+            action: String?,
+            isDefaultSmsApp: Boolean,
+        ): Boolean =
+            action == Telephony.Sms.Intents.SMS_DELIVER_ACTION ||
+                (action == Telephony.Sms.Intents.SMS_RECEIVED_ACTION && !isDefaultSmsApp)
 
         /**
          * How many PDUs the `SMS_DELIVER` intent carries, read as a count

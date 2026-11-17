@@ -208,6 +208,16 @@ fun InboxScreen(
             val held = DefaultSmsAppHelper.isDefaultSmsApp(context)
             viewModel.onSmsRoleChecked(held, regained = defaultSmsBanner.onRoleChecked(held))
         }
+    // Manual path for devices that refuse or hide the role dialog: the
+    // banner's secondary action opens the system default-apps page, where
+    // flipping the toggle takes effect. Same re-check on return as the role
+    // dialog launcher, so the banner and the catch-up scheduler stay in
+    // step with whatever happened there.
+    val defaultSmsSettingsLauncher =
+        rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+            val held = DefaultSmsAppHelper.isDefaultSmsApp(context)
+            viewModel.onSmsRoleChecked(held, regained = defaultSmsBanner.onRoleChecked(held))
+        }
     LifecycleResumeEffect(Unit) {
         val held = DefaultSmsAppHelper.isDefaultSmsApp(context)
         viewModel.onSmsRoleChecked(held, regained = defaultSmsBanner.onRoleChecked(held))
@@ -431,6 +441,9 @@ fun InboxScreen(
                                         DefaultSmsBanner(
                                             onSetDefault = {
                                                 defaultSmsLauncher.launch(DefaultSmsAppHelper.createRequestIntent(context))
+                                            },
+                                            onOpenSettings = {
+                                                defaultSmsSettingsLauncher.launch(DefaultSmsAppHelper.createDefaultAppsSettingsIntent())
                                             },
                                             onDismiss = defaultSmsBanner::dismiss,
                                             modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
@@ -727,13 +740,18 @@ private fun InboxSelectionBar(
 }
 
 /**
- * Persistent warning shown while Clear SMS is not the default SMS app:
- * without the role, new incoming messages never reach the app. Inline (not
- * a snackbar), dismissible for the session only.
+ * Persistent warning shown while Clear SMS is not the default SMS app.
+ * Without the role the app still receives messages through the SMS_RECEIVED
+ * listener, but the provider write is lost (WRITE_SMS is default-app-only)
+ * and MMS never arrives - so the banner keeps nudging toward the role. The
+ * primary action fires the system role dialog; the secondary opens the
+ * default-apps settings page for devices that refuse or hide the dialog.
+ * Inline (not a snackbar), dismissible for the session only.
  */
 @Composable
 private fun DefaultSmsBanner(
     onSetDefault: () -> Unit,
+    onOpenSettings: () -> Unit,
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -760,6 +778,9 @@ private fun DefaultSmsBanner(
                 )
                 TextButton(onClick = onSetDefault) {
                     Text(stringResource(R.string.onboarding_set_default))
+                }
+                TextButton(onClick = onOpenSettings) {
+                    Text(stringResource(R.string.inbox_default_sms_open_settings))
                 }
             }
             TooltipIconButton(

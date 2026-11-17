@@ -191,6 +191,13 @@ private fun DefaultSmsStep(onNext: () -> Unit) {
         rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
             if (DefaultSmsAppHelper.isDefaultSmsApp(context)) onNext()
         }
+    // Manual path: some devices refuse or hide the role dialog (OEM
+    // permission stacks); the system default-apps page still lists the app
+    // and its toggle there takes effect - coming back re-checks the role.
+    val settingsLauncher =
+        rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+            if (DefaultSmsAppHelper.isDefaultSmsApp(context)) onNext()
+        }
 
     LaunchedEffect(Unit) {
         if (DefaultSmsAppHelper.isDefaultSmsApp(context)) onNext()
@@ -213,6 +220,12 @@ private fun DefaultSmsStep(onNext: () -> Unit) {
             modifier = Modifier.fillMaxWidth(),
         ) {
             Text(stringResource(R.string.onboarding_set_default))
+        }
+        TextButton(
+            onClick = { settingsLauncher.launch(DefaultSmsAppHelper.createDefaultAppsSettingsIntent()) },
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text(stringResource(R.string.onboarding_set_default_manual))
         }
         TextButton(onClick = onNext) {
             Text(stringResource(R.string.onboarding_skip))

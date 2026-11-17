@@ -162,6 +162,31 @@
             </intent-filter>
         </receiver>
 
+        <!-- Listener receiver for when Clear SMS is NOT the default SMS app
+             (the device refuses the role - several OEM permission stacks
+             do - or the user declines): the platform broadcasts
+             SMS_RECEIVED to every app holding RECEIVE_SMS, so the app
+             still receives, categorizes and notifies every new message.
+             Without this entry such a device leaves the app completely
+             deaf. Same class as the SMS_DELIVER receiver above;
+             onReceive skips this action while the role IS held, because
+             the platform then delivers the same message through
+             SMS_DELIVER too and processing both would double-ingest.
+             Deliberately NO android:permission attribute: the BROADCAST_
+             SMS requirement belongs to the default-app delivery contract
+             (receiver above); Google's documented default-SMS-app recipe
+             keeps the listener receiver unguarded, and some OEM stacks
+             send SMS_RECEIVED from components outside the phone UID.
+             MMS has no listener equivalent (WAP_PUSH_DELIVER stays
+             default-app-only), so MMS still requires the role. -->
+        <receiver
+            android:name=".receiver.SmsReceivedListener"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.provider.Telephony.SMS_RECEIVED" />
+            </intent-filter>
+        </receiver>
+
         <!-- Default SMS app requirement #3: WAP_PUSH_DELIVER receiver for MMS. -->
         <receiver
             android:name=".receiver.MmsWapPushReceiver"
