@@ -1,12 +1,12 @@
 {
-  "version": "1.0",
+  "version": "1.1",
   "rules": [
     {
       "id": "saman-otp-01",
       "name": "Saman Bank Dynamic Password",
       "priority": 350,
       "match": {
-        "sender_pattern": "9999920000|SAMAN",
+        "sender_pattern": "(?i)SAMAN|99999200",
         "body_pattern": "رمز\\s*(\\d{4,8})(?!\\d)"
       },
       "action": {
@@ -26,7 +26,7 @@
       "name": "Saman Bank Portal Login",
       "priority": 200,
       "match": {
-        "sender_pattern": "9999920000|SAMAN",
+        "sender_pattern": "(?i)SAMAN|99999200",
         "body_pattern": "ورود به درگاه بانکي"
       },
       "action": {
@@ -41,7 +41,7 @@
       "name": "Saman Bank Generic Notice",
       "priority": 100,
       "match": {
-        "sender_pattern": "9999920000|SAMAN"
+        "sender_pattern": "(?i)SAMAN|99999200"
       },
       "action": {
         "category": "important",
@@ -49,6 +49,20 @@
       },
       "contributed_by": "faripoorasl",
       "created_at": "2026-11-17T00:00:00Z"
+    },
+    {
+      "id": "saman-scam-warning-01",
+      "name": "Saman Scam Warning",
+      "priority": 210,
+      "match": {
+        "body_pattern": "بانک سامان[\\s\\S]{0,40}?مشتری گرامی\\s*هشدار"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "bank_alert"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
     }
   ]
 }

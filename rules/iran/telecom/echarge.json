@@ -1,12 +1,12 @@
 {
-  "version": "1.0",
+  "version": "1.1",
   "rules": [
     {
       "id": "echarge-pack-paid-01",
       "name": "E-Charge Pack Payment",
       "priority": 230,
       "match": {
-        "sender_pattern": "E-CHARGE",
+        "sender_pattern": "(?i)E-?CHARGE",
         "body_pattern": "پرداخت بانکی[\\s\\S]{0,80}?هزینه\\s*([\\d,]+)\\s*ریال"
       },
       "action": {
@@ -26,7 +26,7 @@
       "name": "E-Charge Generic Notice",
       "priority": 100,
       "match": {
-        "sender_pattern": "E-CHARGE"
+        "sender_pattern": "(?i)E-?CHARGE"
       },
       "action": {
         "category": "important",

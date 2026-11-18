@@ -1,18 +1,121 @@
 {
-  "version": "1.0",
+  "version": "1.1",
   "rules": [
     {
       "id": "iran-gov-notice-01",
       "name": "Official Broadcast Notice (IRAN / PISHGIRI / 114)",
       "priority": 100,
       "match": {
-        "sender_pattern": "IRAN$|PISHGIRI|CRA\\.IR|KHAMENEI|PRESIDENT|BADRAQ|(?:113|114)$"
+        "sender_pattern": "(?i)IRAN$|PISHGIRI|CRA\\.IR|KHAMENEI|PRESIDENT|BADRAQ|BAZRESI|(?:113|114)$"
       },
       "action": {
-        "category": "informational"
+        "category": "important",
+        "sub_category": "government"
       },
       "contributed_by": "faripoorasl",
       "created_at": "2026-11-17T00:00:00Z"
+    },
+    {
+      "id": "tamin-notice-01",
+      "name": "Social Security Organization Notice",
+      "priority": 110,
+      "match": {
+        "body_pattern": "سازمان تامین اجتماعی|سازمان تأمین اجتماعی",
+        "guards_none": [
+          "otp_mention"
+        ]
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "government"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "gas-portal-notice-01",
+      "name": "National Gas Company Portal Notice",
+      "priority": 110,
+      "match": {
+        "body_pattern": "شرکت ملی گاز ایران",
+        "guards_none": [
+          "otp_mention"
+        ]
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "government"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "blood-bank-notice-01",
+      "name": "Blood Transfusion Organization Notice",
+      "priority": 110,
+      "match": {
+        "body_pattern": "انتقال خون",
+        "guards_none": [
+          "otp_mention"
+        ]
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "government"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "justice-prevention-notice-01",
+      "name": "Judiciary / Police Public Notices",
+      "priority": 110,
+      "match": {
+        "body_pattern": "معاونت اجتماعی و پیشگیری از وقوع جرم|معاونت فرهنگی و اجتماعی فراجا|فراجا|پلیس راهنمایی و رانندگی|پلیس راهور|پلیس امنیت اقتصادی|وزارت اطلاعات",
+        "guards_none": [
+          "otp_mention"
+        ]
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "government"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "behzisti-notice-01",
+      "name": "Welfare Organization Notice",
+      "priority": 110,
+      "match": {
+        "body_pattern": "سازمان بهزیستی",
+        "guards_none": [
+          "otp_mention"
+        ]
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "government"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "sabt-notice-01",
+      "name": "Property Registration Organization Notice",
+      "priority": 110,
+      "match": {
+        "body_pattern": "سازمان ثبت اسناد و املاک",
+        "guards_none": [
+          "otp_mention"
+        ]
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "government"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
     }
   ]
 }

@@ -1,12 +1,12 @@
 {
-  "version": "1.0",
+  "version": "1.1",
   "rules": [
     {
       "id": "azki-promo-01",
       "name": "Azki Marketing / Offers",
       "priority": 100,
       "match": {
-        "sender_pattern": "AZKI"
+        "sender_pattern": "(?i)AZKI"
       },
       "action": {
         "category": "promotional",
@@ -20,7 +20,7 @@
       "name": "Technolife Marketing / Offers",
       "priority": 100,
       "match": {
-        "sender_pattern": "TECHNOLIFE"
+        "sender_pattern": "(?i)TECHNOLIFE"
       },
       "action": {
         "category": "promotional",
@@ -34,7 +34,7 @@
       "name": "Doctoreto Marketing / Offers",
       "priority": 100,
       "match": {
-        "sender_pattern": "DOCTORETO"
+        "sender_pattern": "(?i)DOCTORETO"
       },
       "action": {
         "category": "promotional",
@@ -44,18 +44,74 @@
       "created_at": "2026-11-17T00:00:00Z"
     },
     {
-      "id": "mydigikala-promo-01",
-      "name": "MyDigikala Marketing / Offers",
+      "id": "missedcall-promo-01",
+      "name": "Missed Call Service Promo",
       "priority": 100,
       "match": {
-        "sender_pattern": "MYDIGIKALA"
+        "sender_pattern": "(?i)MISSED\\s*CALL"
       },
       "action": {
         "category": "promotional",
         "sub_category": "offer"
       },
       "contributed_by": "faripoorasl",
-      "created_at": "2026-11-17T00:00:00Z"
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "mahak-charity-01",
+      "name": "Mahak Charity Appeal",
+      "priority": 100,
+      "match": {
+        "body_pattern": "نیکوکار گرامی محک"
+      },
+      "action": {
+        "category": "promotional",
+        "sub_category": "offer"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "tejarat-promo-01",
+      "name": "Tejarat Bank Marketing",
+      "priority": 100,
+      "match": {
+        "sender_pattern": "(?i)TEJARAT"
+      },
+      "action": {
+        "category": "promotional",
+        "sub_category": "offer"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "parsian-promo-01",
+      "name": "Parsian Bank Marketing",
+      "priority": 100,
+      "match": {
+        "sender_pattern": "(?i)PARSIAN"
+      },
+      "action": {
+        "category": "promotional",
+        "sub_category": "offer"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "pasargad-promo-01",
+      "name": "Pasargad Bank Marketing",
+      "priority": 100,
+      "match": {
+        "sender_pattern": "(?i)PASARGAD"
+      },
+      "action": {
+        "category": "promotional",
+        "sub_category": "offer"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
     }
   ]
 }

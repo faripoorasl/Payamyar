@@ -1,12 +1,12 @@
 {
-  "version": "1.0",
+  "version": "1.1",
   "rules": [
     {
       "id": "bloo-credit-01",
       "name": "Bloo Deposit (واریز پول)",
       "priority": 140,
       "match": {
-        "body_pattern": "بلو\\s*\\n\\s*واریز پول[\\s\\S]{0,80}?([\\d,]+) ریال به حساب شما نشست"
+        "body_pattern": "بلو\\s*\\n\\s*واریز پول[\\s\\S]{0,80}?([\\d,]+)\\s*ریال به حساب شما نشست"
       },
       "action": {
         "category": "important",
@@ -25,7 +25,7 @@
       "name": "Bloo Deposit With Balance",
       "priority": 145,
       "match": {
-        "body_pattern": "بلو\\s*\\n\\s*واریز پول[\\s\\S]{0,80}?([\\d,]+) ریال به حساب شما نشست[\\s\\S]{0,60}?موجودی:\\s*([\\d,]+) ریال"
+        "body_pattern": "بلو\\s*\\n\\s*واریز پول[\\s\\S]{0,80}?([\\d,]+)\\s*ریال به حساب شما نشست[\\s\\S]{0,60}?موجودی:\\s*([\\d,]+)\\s*ریال"
       },
       "action": {
         "category": "important",
@@ -45,7 +45,7 @@
       "name": "Bloo Withdrawal (برداشت پول)",
       "priority": 140,
       "match": {
-        "body_pattern": "بلو\\s*\\n\\s*برداشت پول[\\s\\S]{0,80}?([\\d,]+) ریال از حساب شما پرید"
+        "body_pattern": "بلو\\s*\\n\\s*برداشت پول[\\s\\S]{0,80}?([\\d,]+)\\s*ریال از حساب شما پرید"
       },
       "action": {
         "category": "important",
@@ -64,7 +64,7 @@
       "name": "Bloo Withdrawal With Balance",
       "priority": 145,
       "match": {
-        "body_pattern": "بلو\\s*\\n\\s*برداشت پول[\\s\\S]{0,80}?([\\d,]+) ریال از حساب شما پرید[\\s\\S]{0,60}?موجودی:\\s*([\\d,]+) ریال"
+        "body_pattern": "بلو\\s*\\n\\s*برداشت پول[\\s\\S]{0,80}?([\\d,]+)\\s*ریال از حساب شما پرید[\\s\\S]{0,60}?موجودی:\\s*([\\d,]+)\\s*ریال"
       },
       "action": {
         "category": "important",
@@ -84,7 +84,7 @@
       "name": "Bloo Round-up Box Debit",
       "priority": 146,
       "match": {
-        "body_pattern": "بلو\\s*\\n\\s*(?:رندباکس|برداشت رُند)[\\s\\S]{0,90}?([\\d,]+) ریال از حساب شما پرید"
+        "body_pattern": "بلو\\s*\\n\\s*(?:رندباکس|برداشت رُند)[\\s\\S]{0,90}?([\\d,]+)\\s*ریال از حساب شما پرید"
       },
       "action": {
         "category": "important",
@@ -103,7 +103,7 @@
       "name": "Bloo Round-up Box Debit With Balance",
       "priority": 147,
       "match": {
-        "body_pattern": "بلو\\s*\\n\\s*(?:رندباکس|برداشت رُند)[\\s\\S]{0,90}?([\\d,]+) ریال از حساب شما پرید[\\s\\S]{0,90}?موجودی:\\s*([\\d,]+) ریال"
+        "body_pattern": "بلو\\s*\\n\\s*(?:رندباکس|برداشت رُند)[\\s\\S]{0,90}?([\\d,]+)\\s*ریال از حساب شما پرید[\\s\\S]{0,90}?موجودی:\\s*([\\d,]+)\\s*ریال"
       },
       "action": {
         "category": "important",
@@ -123,7 +123,7 @@
       "name": "Bloo Transfer Notice",
       "priority": 120,
       "match": {
-        "body_pattern": "بلو\\s*\\n\\s*انتقال[\\s\\S]{0,60}?مبلغ:\\s*([\\d,]+) ریال"
+        "body_pattern": "بلو\\s*\\n\\s*انتقال[\\s\\S]{0,180}?مبلغ:\\s*([\\d,]+)\\s*ریال"
       },
       "action": {
         "category": "important",
@@ -141,7 +141,7 @@
       "name": "Bloo Savings Box To Account Credit",
       "priority": 148,
       "match": {
-        "body_pattern": "مبلغ\\s*([\\d,]+) ریال از باکس پس انداز به حساب شما نشست[\\s\\S]{0,60}?موجودی حساب:\\s*([\\d,]+) ریال"
+        "body_pattern": "مبلغ\\s*([\\d,]+)\\s*ریال از باکس پس انداز به حساب (?:شما )?نشست[\\s\\S]{0,60}?موجودی حساب:\\s*([\\d,]+)\\s*ریال"
       },
       "action": {
         "category": "important",
@@ -161,7 +161,7 @@
       "name": "Bloo Account To Savings Box Debit",
       "priority": 148,
       "match": {
-        "body_pattern": "مبلغ\\s*([\\d,]+) ریال از حساب شما به باکس پس انداز (?:رفت|انتقال)[\\s\\S]{0,60}?موجودی حساب:\\s*([\\d,]+) ریال"
+        "body_pattern": "مبلغ\\s*([\\d,]+)\\s*ریال از حساب شما به باکس پس انداز (?:رفت|انتقال)[\\s\\S]{0,60}?موجودی حساب:\\s*([\\d,]+)\\s*ریال"
       },
       "action": {
         "category": "important",
@@ -189,6 +189,210 @@
       },
       "contributed_by": "faripoorasl",
       "created_at": "2026-11-17T00:00:00Z"
+    },
+    {
+      "id": "bloo-p2p-transfer-01",
+      "name": "Bloo Blu-to-Blu Transfer",
+      "priority": 140,
+      "match": {
+        "body_pattern": "بلو\\s*\\n\\s*انتقال بلو به بلو[\\s\\S]{0,180}?مبلغ:\\s*([\\d,]+)\\s*ریال"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "transaction",
+        "extract": {
+          "amount": "$1",
+          "bank": "بلو"
+        }
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "bloo-pol-debit-balance-01",
+      "name": "Bloo POL Payment Debit",
+      "priority": 140,
+      "match": {
+        "body_pattern": "بلو\\s*\\n\\s*انتقال پل[\\s\\S]{0,80}?([\\d,]+)\\s*ریال از حساب شما پرید[\\s\\S]{0,60}?موجودی:\\s*([\\d,]+)\\s*ریال"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "transaction",
+        "extract": {
+          "amount": "$1",
+          "balance": "$2",
+          "type": "debit",
+          "bank": "بلو"
+        }
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "bloo-pol-receive-credit-01",
+      "name": "Bloo POL Receive Credit",
+      "priority": 140,
+      "match": {
+        "body_pattern": "بلو\\s*\\n\\s*دریافت پل[\\s\\S]{0,80}?([\\d,]+)\\s*ریال به حساب شما نشست[\\s\\S]{0,60}?موجودی:\\s*([\\d,]+)\\s*ریال"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "transaction",
+        "extract": {
+          "amount": "$1",
+          "balance": "$2",
+          "type": "credit",
+          "bank": "بلو"
+        }
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "bloo-compensation-credit-01",
+      "name": "Bloo Outage Compensation",
+      "priority": 140,
+      "match": {
+        "body_pattern": "بلو\\s*\\n\\s*پوزش بابت اختلال[\\s\\S]{0,80}?([\\d,]+)\\s*ریال به حساب شما نشست[\\s\\S]{0,60}?موجودی:\\s*([\\d,]+)\\s*ریال"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "transaction",
+        "extract": {
+          "amount": "$1",
+          "balance": "$2",
+          "type": "credit",
+          "bank": "بلو"
+        }
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "bloo-interest-credit-01",
+      "name": "Bloo Monthly Interest Credit",
+      "priority": 140,
+      "match": {
+        "body_pattern": "بلو\\s*\\n\\s*سود شما[\\s\\S]{0,80}?([\\d,]+)\\s*ریال بابت سود ماهانه به حساب نشست[\\s\\S]{0,60}?موجودی:\\s*([\\d,]+)\\s*ریال"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "transaction",
+        "extract": {
+          "amount": "$1",
+          "balance": "$2",
+          "type": "credit",
+          "bank": "بلو"
+        }
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "bloo-cashback-credit-01",
+      "name": "Bloo Cashback Credit",
+      "priority": 140,
+      "match": {
+        "body_pattern": "بلو\\s*\\n\\s*برگشت پول[\\s\\S]{0,140}?([\\d,]+)\\s*ریال معادل[\\s\\S]{0,100}?به حساب شما برگشت[\\s\\S]{0,60}?موجودی:\\s*([\\d,]+)\\s*ریال"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "transaction",
+        "extract": {
+          "amount": "$1",
+          "balance": "$2",
+          "type": "credit",
+          "bank": "بلو"
+        }
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "bloo-loan-repayment-debit-01",
+      "name": "Bloo Loan Repayment Debit",
+      "priority": 140,
+      "match": {
+        "body_pattern": "بلو\\s*\\n\\s*بازپرداخت وام[\\s\\S]{0,120}?([\\d,]+)\\s*ریال از حساب شما[\\s\\S]{0,80}?پرید[\\s\\S]{0,60}?موجودی:\\s*([\\d,]+)\\s*ریال"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "transaction",
+        "extract": {
+          "amount": "$1",
+          "balance": "$2",
+          "type": "debit",
+          "bank": "بلو"
+        }
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "bloo-topup-debit-01",
+      "name": "Bloo Airtime Top-up Debit",
+      "priority": 140,
+      "match": {
+        "body_pattern": "بلو\\s*\\n\\s*شارژ شدی[\\s\\S]{0,80}?([\\d,]+)\\s*ریال بابت شارژ[\\s\\S]{0,80}?از حساب شما پرید"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "transaction",
+        "extract": {
+          "amount": "$1",
+          "type": "debit",
+          "bank": "بلو"
+        }
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "bloo-online-purchase-debit-01",
+      "name": "Bloo Online Services Debit",
+      "priority": 140,
+      "match": {
+        "body_pattern": "بلو\\s*\\n\\s*آنلاین شدی![\\s\\S]{0,160}?([\\d,]+)\\s*ریال بابت[\\s\\S]{0,120}?از حساب شما پرید"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "transaction",
+        "extract": {
+          "amount": "$1",
+          "type": "debit",
+          "bank": "بلو"
+        }
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "bloo-pin-changed-01",
+      "name": "Bloo PIN Changed",
+      "priority": 200,
+      "match": {
+        "body_pattern": "بلو\\s*\\n\\s*دوست عزیز، رمز شما با موفقیت تغییر یافت"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "bank_alert"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "bloo-card-lifecycle-01",
+      "name": "Bloo Card (BluCart) Lifecycle",
+      "priority": 200,
+      "match": {
+        "body_pattern": "بلوکارت شما[\\s\\S]{0,60}?(?:ثبت شد|ارسال شد|فعال شد|غیرفعال شد)"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "bank_alert"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
     }
   ]
 }

@@ -1,12 +1,12 @@
 {
-  "version": "1.0",
+  "version": "1.1",
   "rules": [
     {
       "id": "digikala-promo-01",
       "name": "Digikala Marketing / Offers",
       "priority": 100,
       "match": {
-        "sender_pattern": "5000333|5000340885523|DIGIKALA|DGKL"
+        "sender_pattern": "(?i)DIGIKALA|DGKL|5000333|5000340885523"
       },
       "action": {
         "category": "promotional",

@@ -1,5 +1,5 @@
 {
-  "version": "1.0",
+  "version": "1.1",
   "rules": [
     {
       "id": "snapp-driver-debt-01",
@@ -47,6 +47,48 @@
       },
       "contributed_by": "faripoorasl",
       "created_at": "2026-11-17T00:00:00Z"
+    },
+    {
+      "id": "snapp-pay-bill-01",
+      "name": "SnappPay Credit Service Bill",
+      "priority": 215,
+      "match": {
+        "body_pattern": "سرویس اعتباری اسنپ[\\u200c ]?پی"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "bill"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "snapp-toll-debt-01",
+      "name": "Highway Toll Debt Notice",
+      "priority": 215,
+      "match": {
+        "body_pattern": "بدهی آزادراهی"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "bill"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "snapp-driver-sheba-01",
+      "name": "Driver Payroll Sheba Setup",
+      "priority": 150,
+      "match": {
+        "body_pattern": "درآمد شما به حساب بانکی زیر واریز خواهد شد"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "general"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
     }
   ]
 }

@@ -1,12 +1,12 @@
 {
-  "version": "1.0",
+  "version": "1.1",
   "rules": [
     {
       "id": "irancell-pack-purchase-01",
       "name": "Irancell Pack Purchase (هزینه فعال شد)",
       "priority": 230,
       "match": {
-        "sender_pattern": "IRANCELL|\\*4444#",
+        "sender_pattern": "(?i)IRANCELL|\\*4444#",
         "body_pattern": "بسته[\\s\\S]{0,60}?هزینه\\s*([\\d,]+)\\s*ریال[\\s\\S]{0,100}?فعال شد"
       },
       "action": {
@@ -26,7 +26,7 @@
       "name": "Irancell Recharge Credit",
       "priority": 230,
       "match": {
-        "sender_pattern": "IRANCELL|\\*4444#",
+        "sender_pattern": "(?i)IRANCELL|\\*4444#",
         "body_pattern": "مبلغ\\s*([\\d,]+)\\s*ریال\\s*به\\s*اعتبار\\s*حساب\\s*اصلی\\s*شما\\s*اضافه\\s*شد"
       },
       "action": {
@@ -46,7 +46,7 @@
       "name": "Irancell Bill / Blocked Service Notice",
       "priority": 220,
       "match": {
-        "sender_pattern": "IRANCELL|\\*4444#",
+        "sender_pattern": "(?i)IRANCELL|\\*4444#",
         "body_pattern": "(?:صورتحساب|صورت ?حساب|بدهي|بدهی)"
       },
       "action": {
@@ -61,7 +61,7 @@
       "name": "Irancell Marketing / Offers",
       "priority": 100,
       "match": {
-        "sender_pattern": "IRANCELL|\\*4444#",
+        "sender_pattern": "(?i)IRANCELL|\\*4444#",
         "guards_none": [
           "otp_mention"
         ]
@@ -72,6 +72,21 @@
       },
       "contributed_by": "faripoorasl",
       "created_at": "2026-11-17T00:00:00Z"
+    },
+    {
+      "id": "irancell-sim-reactivated-01",
+      "name": "Irancell SIM Reactivated",
+      "priority": 150,
+      "match": {
+        "sender_pattern": "(?i)IRANCELL|\\*4444#",
+        "body_pattern": "فعالسازی مجدد سیم کارت شما با موفقیت"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "general"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
     }
   ]
 }

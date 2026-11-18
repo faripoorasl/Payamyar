@@ -1,12 +1,12 @@
 {
-  "version": "1.0",
+  "version": "1.1",
   "rules": [
     {
       "id": "policefata-notice-01",
       "name": "Cyber Police Warning",
       "priority": 220,
       "match": {
-        "sender_pattern": "POLICEFATA"
+        "sender_pattern": "(?i)POLICE\\s*FATA"
       },
       "action": {
         "category": "important",

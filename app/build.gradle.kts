@@ -30,8 +30,8 @@ android {
         applicationId = "app.clearsms"
         minSdk = 23
         targetSdk = 35
-        versionCode = 78
-        versionName = "0.25.0-fa.3"
+        versionCode = 79
+        versionName = "0.26.0-fa.4"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -157,6 +157,15 @@ android {
                 // untouched. Kept permanently for hunting CI-only hangs.
                 if (project.hasProperty("ciRepro")) {
                     test.jvmArgs("-XX:ActiveProcessorCount=2")
+                }
+                // Air-gapped / rate-limited environments: pre-fetch the
+                // android-all runtime jars into a local directory and point
+                // Robolectric at it instead of Maven Central at test runtime
+                // (ROBOLECTRIC_DEPENDENCY_DIR=<dir>; implies offline mode).
+                val robolectricDir = System.getenv("ROBOLECTRIC_DEPENDENCY_DIR")
+                if (robolectricDir != null) {
+                    test.systemProperty("robolectric.offline", "true")
+                    test.systemProperty("robolectric.dependency.dir", robolectricDir)
                 }
             }
         }

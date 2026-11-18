@@ -1,5 +1,5 @@
 {
-  "version": "1.4",
+  "version": "1.5",
   "rules": [
     {
       "id": "amex-stmt-01",
@@ -9005,7 +9005,7 @@
       "name": "Bloo Savings Box To Account Credit",
       "priority": 148,
       "match": {
-        "body_pattern": "مبلغ\\s*([\\d,]+) ریال از باکس پس انداز به حساب شما نشست[\\s\\S]{0,60}?موجودی حساب:\\s*([\\d,]+) ریال"
+        "body_pattern": "مبلغ\\s*([\\d,]+)\\s*ریال از باکس پس انداز به حساب (?:شما )?نشست[\\s\\S]{0,60}?موجودی حساب:\\s*([\\d,]+)\\s*ریال"
       },
       "action": {
         "category": "important",
@@ -9025,7 +9025,7 @@
       "name": "Bloo Account To Savings Box Debit",
       "priority": 148,
       "match": {
-        "body_pattern": "مبلغ\\s*([\\d,]+) ریال از حساب شما به باکس پس انداز (?:رفت|انتقال)[\\s\\S]{0,60}?موجودی حساب:\\s*([\\d,]+) ریال"
+        "body_pattern": "مبلغ\\s*([\\d,]+)\\s*ریال از حساب شما به باکس پس انداز (?:رفت|انتقال)[\\s\\S]{0,60}?موجودی حساب:\\s*([\\d,]+)\\s*ریال"
       },
       "action": {
         "category": "important",
@@ -9045,7 +9045,7 @@
       "name": "Bloo Deposit (واریز پول)",
       "priority": 140,
       "match": {
-        "body_pattern": "بلو\\s*\\n\\s*واریز پول[\\s\\S]{0,80}?([\\d,]+) ریال به حساب شما نشست"
+        "body_pattern": "بلو\\s*\\n\\s*واریز پول[\\s\\S]{0,80}?([\\d,]+)\\s*ریال به حساب شما نشست"
       },
       "action": {
         "category": "important",
@@ -9064,7 +9064,7 @@
       "name": "Bloo Deposit With Balance",
       "priority": 145,
       "match": {
-        "body_pattern": "بلو\\s*\\n\\s*واریز پول[\\s\\S]{0,80}?([\\d,]+) ریال به حساب شما نشست[\\s\\S]{0,60}?موجودی:\\s*([\\d,]+) ریال"
+        "body_pattern": "بلو\\s*\\n\\s*واریز پول[\\s\\S]{0,80}?([\\d,]+)\\s*ریال به حساب شما نشست[\\s\\S]{0,60}?موجودی:\\s*([\\d,]+)\\s*ریال"
       },
       "action": {
         "category": "important",
@@ -9084,7 +9084,7 @@
       "name": "Bloo Withdrawal (برداشت پول)",
       "priority": 140,
       "match": {
-        "body_pattern": "بلو\\s*\\n\\s*برداشت پول[\\s\\S]{0,80}?([\\d,]+) ریال از حساب شما پرید"
+        "body_pattern": "بلو\\s*\\n\\s*برداشت پول[\\s\\S]{0,80}?([\\d,]+)\\s*ریال از حساب شما پرید"
       },
       "action": {
         "category": "important",
@@ -9103,7 +9103,7 @@
       "name": "Bloo Withdrawal With Balance",
       "priority": 145,
       "match": {
-        "body_pattern": "بلو\\s*\\n\\s*برداشت پول[\\s\\S]{0,80}?([\\d,]+) ریال از حساب شما پرید[\\s\\S]{0,60}?موجودی:\\s*([\\d,]+) ریال"
+        "body_pattern": "بلو\\s*\\n\\s*برداشت پول[\\s\\S]{0,80}?([\\d,]+)\\s*ریال از حساب شما پرید[\\s\\S]{0,60}?موجودی:\\s*([\\d,]+)\\s*ریال"
       },
       "action": {
         "category": "important",
@@ -9123,7 +9123,7 @@
       "name": "Bloo Round-up Box Debit",
       "priority": 146,
       "match": {
-        "body_pattern": "بلو\\s*\\n\\s*(?:رندباکس|برداشت رُند)[\\s\\S]{0,90}?([\\d,]+) ریال از حساب شما پرید"
+        "body_pattern": "بلو\\s*\\n\\s*(?:رندباکس|برداشت رُند)[\\s\\S]{0,90}?([\\d,]+)\\s*ریال از حساب شما پرید"
       },
       "action": {
         "category": "important",
@@ -9142,7 +9142,7 @@
       "name": "Bloo Round-up Box Debit With Balance",
       "priority": 147,
       "match": {
-        "body_pattern": "بلو\\s*\\n\\s*(?:رندباکس|برداشت رُند)[\\s\\S]{0,90}?([\\d,]+) ریال از حساب شما پرید[\\s\\S]{0,90}?موجودی:\\s*([\\d,]+) ریال"
+        "body_pattern": "بلو\\s*\\n\\s*(?:رندباکس|برداشت رُند)[\\s\\S]{0,90}?([\\d,]+)\\s*ریال از حساب شما پرید[\\s\\S]{0,90}?موجودی:\\s*([\\d,]+)\\s*ریال"
       },
       "action": {
         "category": "important",
@@ -9162,7 +9162,7 @@
       "name": "Bloo Transfer Notice",
       "priority": 120,
       "match": {
-        "body_pattern": "بلو\\s*\\n\\s*انتقال[\\s\\S]{0,60}?مبلغ:\\s*([\\d,]+) ریال"
+        "body_pattern": "بلو\\s*\\n\\s*انتقال[\\s\\S]{0,180}?مبلغ:\\s*([\\d,]+)\\s*ریال"
       },
       "action": {
         "category": "important",
@@ -9450,7 +9450,7 @@
       "name": "Saman Bank Portal Login",
       "priority": 200,
       "match": {
-        "sender_pattern": "9999920000|SAMAN",
+        "sender_pattern": "(?i)SAMAN|99999200",
         "body_pattern": "ورود به درگاه بانکي"
       },
       "action": {
@@ -9465,7 +9465,7 @@
       "name": "Saman Bank Generic Notice",
       "priority": 100,
       "match": {
-        "sender_pattern": "9999920000|SAMAN"
+        "sender_pattern": "(?i)SAMAN|99999200"
       },
       "action": {
         "category": "important",
@@ -9479,7 +9479,7 @@
       "name": "Saman Bank Dynamic Password",
       "priority": 350,
       "match": {
-        "sender_pattern": "9999920000|SAMAN",
+        "sender_pattern": "(?i)SAMAN|99999200",
         "body_pattern": "رمز\\s*(\\d{4,8})(?!\\d)"
       },
       "action": {
@@ -9528,7 +9528,7 @@
       "name": "Digikala Marketing / Offers",
       "priority": 100,
       "match": {
-        "sender_pattern": "5000333|5000340885523|DIGIKALA|DGKL"
+        "sender_pattern": "(?i)DIGIKALA|DGKL|5000333|5000340885523"
       },
       "action": {
         "category": "promotional",
@@ -9571,7 +9571,7 @@
       "name": "Azki Marketing / Offers",
       "priority": 100,
       "match": {
-        "sender_pattern": "AZKI"
+        "sender_pattern": "(?i)AZKI"
       },
       "action": {
         "category": "promotional",
@@ -9585,21 +9585,7 @@
       "name": "Doctoreto Marketing / Offers",
       "priority": 100,
       "match": {
-        "sender_pattern": "DOCTORETO"
-      },
-      "action": {
-        "category": "promotional",
-        "sub_category": "offer"
-      },
-      "contributed_by": "faripoorasl",
-      "created_at": "2026-11-17T00:00:00Z"
-    },
-    {
-      "id": "mydigikala-promo-01",
-      "name": "MyDigikala Marketing / Offers",
-      "priority": 100,
-      "match": {
-        "sender_pattern": "MYDIGIKALA"
+        "sender_pattern": "(?i)DOCTORETO"
       },
       "action": {
         "category": "promotional",
@@ -9613,7 +9599,7 @@
       "name": "Technolife Marketing / Offers",
       "priority": 100,
       "match": {
-        "sender_pattern": "TECHNOLIFE"
+        "sender_pattern": "(?i)TECHNOLIFE"
       },
       "action": {
         "category": "promotional",
@@ -9910,10 +9896,11 @@
       "name": "Official Broadcast Notice (IRAN / PISHGIRI / 114)",
       "priority": 100,
       "match": {
-        "sender_pattern": "IRAN$|PISHGIRI|CRA\\.IR|KHAMENEI|PRESIDENT|BADRAQ|(?:113|114)$"
+        "sender_pattern": "(?i)IRAN$|PISHGIRI|CRA\\.IR|KHAMENEI|PRESIDENT|BADRAQ|BAZRESI|(?:113|114)$"
       },
       "action": {
-        "category": "informational"
+        "category": "important",
+        "sub_category": "government"
       },
       "contributed_by": "faripoorasl",
       "created_at": "2026-11-17T00:00:00Z"
@@ -9923,7 +9910,7 @@
       "name": "Cyber Police Warning",
       "priority": 220,
       "match": {
-        "sender_pattern": "POLICEFATA"
+        "sender_pattern": "(?i)POLICE\\s*FATA"
       },
       "action": {
         "category": "important",
@@ -9937,7 +9924,7 @@
       "name": "E-Charge Generic Notice",
       "priority": 100,
       "match": {
-        "sender_pattern": "E-CHARGE"
+        "sender_pattern": "(?i)E-?CHARGE"
       },
       "action": {
         "category": "important",
@@ -9951,7 +9938,7 @@
       "name": "E-Charge Pack Payment",
       "priority": 230,
       "match": {
-        "sender_pattern": "E-CHARGE",
+        "sender_pattern": "(?i)E-?CHARGE",
         "body_pattern": "پرداخت بانکی[\\s\\S]{0,80}?هزینه\\s*([\\d,]+)\\s*ریال"
       },
       "action": {
@@ -9971,7 +9958,7 @@
       "name": "Irancell Bill / Blocked Service Notice",
       "priority": 220,
       "match": {
-        "sender_pattern": "IRANCELL|\\*4444#",
+        "sender_pattern": "(?i)IRANCELL|\\*4444#",
         "body_pattern": "(?:صورتحساب|صورت ?حساب|بدهي|بدهی)"
       },
       "action": {
@@ -9986,7 +9973,7 @@
       "name": "Irancell Pack Purchase (هزینه فعال شد)",
       "priority": 230,
       "match": {
-        "sender_pattern": "IRANCELL|\\*4444#",
+        "sender_pattern": "(?i)IRANCELL|\\*4444#",
         "body_pattern": "بسته[\\s\\S]{0,60}?هزینه\\s*([\\d,]+)\\s*ریال[\\s\\S]{0,100}?فعال شد"
       },
       "action": {
@@ -10006,7 +9993,7 @@
       "name": "Irancell Marketing / Offers",
       "priority": 100,
       "match": {
-        "sender_pattern": "IRANCELL|\\*4444#",
+        "sender_pattern": "(?i)IRANCELL|\\*4444#",
         "guards_none": [
           "otp_mention"
         ]
@@ -10023,7 +10010,7 @@
       "name": "Irancell Recharge Credit",
       "priority": 230,
       "match": {
-        "sender_pattern": "IRANCELL|\\*4444#",
+        "sender_pattern": "(?i)IRANCELL|\\*4444#",
         "body_pattern": "مبلغ\\s*([\\d,]+)\\s*ریال\\s*به\\s*اعتبار\\s*حساب\\s*اصلی\\s*شما\\s*اضافه\\s*شد"
       },
       "action": {
@@ -10043,7 +10030,7 @@
       "name": "MCI Bill Notice",
       "priority": 210,
       "match": {
-        "sender_pattern": "HAMRAH|989914|MCI|988989",
+        "sender_pattern": "(?i)HAMRAH|989914|MCI|988989",
         "body_pattern": "(?:صورتحساب|صورت ?حساب|بدهی|بدهي)"
       },
       "action": {
@@ -10058,7 +10045,7 @@
       "name": "MCI Bill Reminder (قابل پرداخت)",
       "priority": 220,
       "match": {
-        "sender_pattern": "HAMRAH|989914|MCI|988989",
+        "sender_pattern": "(?i)HAMRAH|989914|MCI|988989",
         "body_pattern": "قابل پرداخت:\\s*([\\d,]+)\\s*ريال"
       },
       "action": {
@@ -10076,7 +10063,7 @@
       "name": "MCI Bill Payment Received",
       "priority": 230,
       "match": {
-        "sender_pattern": "HAMRAH|989914|MCI|988989",
+        "sender_pattern": "(?i)HAMRAH|989914|MCI|988989",
         "body_pattern": "پرداخت شما به مبلغ\\s*([\\d,]+)\\s*ریال دریافت شد"
       },
       "action": {
@@ -10096,7 +10083,7 @@
       "name": "MCI Marketing / Offers",
       "priority": 100,
       "match": {
-        "sender_pattern": "HAMRAH|989914|MCI|988989",
+        "sender_pattern": "(?i)HAMRAH|989914|MCI|988989",
         "guards_none": [
           "otp_mention"
         ]
@@ -10966,6 +10953,592 @@
       },
       "contributed_by": "clearsms",
       "created_at": "2026-10-06T00:00:00Z"
+    },
+    {
+      "id": "bloo-p2p-transfer-01",
+      "name": "Bloo Blu-to-Blu Transfer",
+      "priority": 140,
+      "match": {
+        "body_pattern": "بلو\\s*\\n\\s*انتقال بلو به بلو[\\s\\S]{0,180}?مبلغ:\\s*([\\d,]+)\\s*ریال"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "transaction",
+        "extract": {
+          "amount": "$1",
+          "bank": "بلو"
+        }
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "bloo-pol-debit-balance-01",
+      "name": "Bloo POL Payment Debit",
+      "priority": 140,
+      "match": {
+        "body_pattern": "بلو\\s*\\n\\s*انتقال پل[\\s\\S]{0,80}?([\\d,]+)\\s*ریال از حساب شما پرید[\\s\\S]{0,60}?موجودی:\\s*([\\d,]+)\\s*ریال"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "transaction",
+        "extract": {
+          "amount": "$1",
+          "balance": "$2",
+          "type": "debit",
+          "bank": "بلو"
+        }
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "bloo-pol-receive-credit-01",
+      "name": "Bloo POL Receive Credit",
+      "priority": 140,
+      "match": {
+        "body_pattern": "بلو\\s*\\n\\s*دریافت پل[\\s\\S]{0,80}?([\\d,]+)\\s*ریال به حساب شما نشست[\\s\\S]{0,60}?موجودی:\\s*([\\d,]+)\\s*ریال"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "transaction",
+        "extract": {
+          "amount": "$1",
+          "balance": "$2",
+          "type": "credit",
+          "bank": "بلو"
+        }
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "bloo-compensation-credit-01",
+      "name": "Bloo Outage Compensation",
+      "priority": 140,
+      "match": {
+        "body_pattern": "بلو\\s*\\n\\s*پوزش بابت اختلال[\\s\\S]{0,80}?([\\d,]+)\\s*ریال به حساب شما نشست[\\s\\S]{0,60}?موجودی:\\s*([\\d,]+)\\s*ریال"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "transaction",
+        "extract": {
+          "amount": "$1",
+          "balance": "$2",
+          "type": "credit",
+          "bank": "بلو"
+        }
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "bloo-interest-credit-01",
+      "name": "Bloo Monthly Interest Credit",
+      "priority": 140,
+      "match": {
+        "body_pattern": "بلو\\s*\\n\\s*سود شما[\\s\\S]{0,80}?([\\d,]+)\\s*ریال بابت سود ماهانه به حساب نشست[\\s\\S]{0,60}?موجودی:\\s*([\\d,]+)\\s*ریال"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "transaction",
+        "extract": {
+          "amount": "$1",
+          "balance": "$2",
+          "type": "credit",
+          "bank": "بلو"
+        }
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "bloo-cashback-credit-01",
+      "name": "Bloo Cashback Credit",
+      "priority": 140,
+      "match": {
+        "body_pattern": "بلو\\s*\\n\\s*برگشت پول[\\s\\S]{0,140}?([\\d,]+)\\s*ریال معادل[\\s\\S]{0,100}?به حساب شما برگشت[\\s\\S]{0,60}?موجودی:\\s*([\\d,]+)\\s*ریال"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "transaction",
+        "extract": {
+          "amount": "$1",
+          "balance": "$2",
+          "type": "credit",
+          "bank": "بلو"
+        }
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "bloo-loan-repayment-debit-01",
+      "name": "Bloo Loan Repayment Debit",
+      "priority": 140,
+      "match": {
+        "body_pattern": "بلو\\s*\\n\\s*بازپرداخت وام[\\s\\S]{0,120}?([\\d,]+)\\s*ریال از حساب شما[\\s\\S]{0,80}?پرید[\\s\\S]{0,60}?موجودی:\\s*([\\d,]+)\\s*ریال"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "transaction",
+        "extract": {
+          "amount": "$1",
+          "balance": "$2",
+          "type": "debit",
+          "bank": "بلو"
+        }
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "bloo-topup-debit-01",
+      "name": "Bloo Airtime Top-up Debit",
+      "priority": 140,
+      "match": {
+        "body_pattern": "بلو\\s*\\n\\s*شارژ شدی[\\s\\S]{0,80}?([\\d,]+)\\s*ریال بابت شارژ[\\s\\S]{0,80}?از حساب شما پرید"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "transaction",
+        "extract": {
+          "amount": "$1",
+          "type": "debit",
+          "bank": "بلو"
+        }
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "bloo-online-purchase-debit-01",
+      "name": "Bloo Online Services Debit",
+      "priority": 140,
+      "match": {
+        "body_pattern": "بلو\\s*\\n\\s*آنلاین شدی![\\s\\S]{0,160}?([\\d,]+)\\s*ریال بابت[\\s\\S]{0,120}?از حساب شما پرید"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "transaction",
+        "extract": {
+          "amount": "$1",
+          "type": "debit",
+          "bank": "بلو"
+        }
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "bloo-pin-changed-01",
+      "name": "Bloo PIN Changed",
+      "priority": 200,
+      "match": {
+        "body_pattern": "بلو\\s*\\n\\s*دوست عزیز، رمز شما با موفقیت تغییر یافت"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "bank_alert"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "bloo-card-lifecycle-01",
+      "name": "Bloo Card (BluCart) Lifecycle",
+      "priority": 200,
+      "match": {
+        "body_pattern": "بلوکارت شما[\\s\\S]{0,60}?(?:ثبت شد|ارسال شد|فعال شد|غیرفعال شد)"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "bank_alert"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "saman-scam-warning-01",
+      "name": "Saman Scam Warning",
+      "priority": 210,
+      "match": {
+        "body_pattern": "بانک سامان[\\s\\S]{0,40}?مشتری گرامی\\s*هشدار"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "bank_alert"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "digipay-credit-bill-01",
+      "name": "Digipay Credit Service Bill",
+      "priority": 215,
+      "match": {
+        "body_pattern": "سرویس اعتباری دیجی[\\u200c ]?پی"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "bill"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "digipay-wallet-recharge-01",
+      "name": "Digipay Wallet Recharged",
+      "priority": 215,
+      "match": {
+        "body_pattern": "شارژ دوباره اعتبار دیجی[\\u200c ]?پی[\\s\\S]{0,120}?اعتبار قابل مصرف:\\s*([\\d,]+)\\s*ریال"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "transaction",
+        "extract": {
+          "amount": "$1"
+        }
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "digipay-wallet-paid-01",
+      "name": "Digipay Debt Paid And Wallet Recharged",
+      "priority": 215,
+      "match": {
+        "body_pattern": "پرداخت بدهی و شارژ اعتبار دیجی[\\u200c ]?پی"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "transaction"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "missedcall-promo-01",
+      "name": "Missed Call Service Promo",
+      "priority": 100,
+      "match": {
+        "sender_pattern": "(?i)MISSED\\s*CALL"
+      },
+      "action": {
+        "category": "promotional",
+        "sub_category": "offer"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "mahak-charity-01",
+      "name": "Mahak Charity Appeal",
+      "priority": 100,
+      "match": {
+        "body_pattern": "نیکوکار گرامی محک"
+      },
+      "action": {
+        "category": "promotional",
+        "sub_category": "offer"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "tejarat-promo-01",
+      "name": "Tejarat Bank Marketing",
+      "priority": 100,
+      "match": {
+        "sender_pattern": "(?i)TEJARAT"
+      },
+      "action": {
+        "category": "promotional",
+        "sub_category": "offer"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "parsian-promo-01",
+      "name": "Parsian Bank Marketing",
+      "priority": 100,
+      "match": {
+        "sender_pattern": "(?i)PARSIAN"
+      },
+      "action": {
+        "category": "promotional",
+        "sub_category": "offer"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "pasargad-promo-01",
+      "name": "Pasargad Bank Marketing",
+      "priority": 100,
+      "match": {
+        "sender_pattern": "(?i)PASARGAD"
+      },
+      "action": {
+        "category": "promotional",
+        "sub_category": "offer"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "snapp-pay-bill-01",
+      "name": "SnappPay Credit Service Bill",
+      "priority": 215,
+      "match": {
+        "body_pattern": "سرویس اعتباری اسنپ[\\u200c ]?پی"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "bill"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "snapp-toll-debt-01",
+      "name": "Highway Toll Debt Notice",
+      "priority": 215,
+      "match": {
+        "body_pattern": "بدهی آزادراهی"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "bill"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "snapp-driver-sheba-01",
+      "name": "Driver Payroll Sheba Setup",
+      "priority": 150,
+      "match": {
+        "body_pattern": "درآمد شما به حساب بانکی زیر واریز خواهد شد"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "general"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "tapsi-driver-income-01",
+      "name": "Tapsi Driver Income Notice",
+      "priority": 140,
+      "match": {
+        "body_pattern": "سفیر عزیز[\\s\\S]{0,80}?درآمد خالص کسب کردید"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "transaction"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "tapsi-device-login-01",
+      "name": "Tapsi New Device Login",
+      "priority": 200,
+      "match": {
+        "body_pattern": "وارد حساب تپسی شدید[\\s\\S]{0,100}?دستگاه قبلی از حسابتان خارج شد"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "bank_alert"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "mudi-notice-01",
+      "name": "MUDI Tax Portal Notice",
+      "priority": 110,
+      "match": {
+        "body_pattern": "مودی گرامی|مودي گرامي|مؤدی گرامی|مؤدي گرامي",
+        "guards_none": [
+          "otp_mention"
+        ]
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "government"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "tax-org-notice-01",
+      "name": "Tax Organization Notice",
+      "priority": 110,
+      "match": {
+        "body_pattern": "سازمان امور مالیاتی",
+        "guards_none": [
+          "otp_mention"
+        ]
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "government"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "tamin-notice-01",
+      "name": "Social Security Organization Notice",
+      "priority": 110,
+      "match": {
+        "body_pattern": "سازمان تامین اجتماعی|سازمان تأمین اجتماعی",
+        "guards_none": [
+          "otp_mention"
+        ]
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "government"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "gas-portal-notice-01",
+      "name": "National Gas Company Portal Notice",
+      "priority": 110,
+      "match": {
+        "body_pattern": "شرکت ملی گاز ایران",
+        "guards_none": [
+          "otp_mention"
+        ]
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "government"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "blood-bank-notice-01",
+      "name": "Blood Transfusion Organization Notice",
+      "priority": 110,
+      "match": {
+        "body_pattern": "انتقال خون",
+        "guards_none": [
+          "otp_mention"
+        ]
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "government"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "justice-prevention-notice-01",
+      "name": "Judiciary / Police Public Notices",
+      "priority": 110,
+      "match": {
+        "body_pattern": "معاونت اجتماعی و پیشگیری از وقوع جرم|معاونت فرهنگی و اجتماعی فراجا|فراجا|پلیس راهنمایی و رانندگی|پلیس راهور|پلیس امنیت اقتصادی|وزارت اطلاعات",
+        "guards_none": [
+          "otp_mention"
+        ]
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "government"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "behzisti-notice-01",
+      "name": "Welfare Organization Notice",
+      "priority": 110,
+      "match": {
+        "body_pattern": "سازمان بهزیستی",
+        "guards_none": [
+          "otp_mention"
+        ]
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "government"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "sabt-notice-01",
+      "name": "Property Registration Organization Notice",
+      "priority": 110,
+      "match": {
+        "body_pattern": "سازمان ثبت اسناد و املاک",
+        "guards_none": [
+          "otp_mention"
+        ]
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "government"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "irancell-sim-reactivated-01",
+      "name": "Irancell SIM Reactivated",
+      "priority": 150,
+      "match": {
+        "sender_pattern": "(?i)IRANCELL|\\*4444#",
+        "body_pattern": "فعالسازی مجدد سیم کارت شما با موفقیت"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "general"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "mci-hamrah-wallet-debit-01",
+      "name": "HamraheMan Avano Wallet Debit",
+      "priority": 225,
+      "match": {
+        "body_pattern": "مبلغ\\s*([\\d,]+)\\s*ریال بابت خرید از همراه من[\\s\\S]{0,60}?از کیف پول اوانو کسر گردید"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "transaction",
+        "extract": {
+          "amount": "$1",
+          "type": "debit"
+        }
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "mci-hamrah-login-01",
+      "name": "HamraheMan Portal Login",
+      "priority": 200,
+      "match": {
+        "body_pattern": "وارد سامانه همراه من گردید"
+      },
+      "action": {
+        "category": "important",
+        "sub_category": "general"
+      },
+      "contributed_by": "faripoorasl",
+      "created_at": "2026-11-18T00:00:00Z"
     }
   ]
 }
