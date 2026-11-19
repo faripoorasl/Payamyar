@@ -90,6 +90,8 @@ import app.clearsms.domain.model.StartDestination
 import app.clearsms.domain.model.SwipeAction
 import app.clearsms.domain.model.SwipeDeadZone
 import app.clearsms.domain.model.ThemeMode
+import app.clearsms.domain.model.AppLanguageMode
+import app.clearsms.AppLanguage
 import app.clearsms.domain.model.TimeFormat
 import app.clearsms.ui.alerts.displayName
 import app.clearsms.ui.common.BackupFrequency
@@ -111,6 +113,7 @@ import kotlinx.coroutines.launch
 
 private enum class SettingsDialog {
     THEME,
+    LANGUAGE,
     INBOX_PILL_ORDER,
     INBOX_VISIBLE_PILLS,
     FINANCE_PILL_ORDER,
@@ -676,6 +679,24 @@ private fun SettingsRowsHost(
                 onSelect = {
                     viewModel.setTheme(it)
                     dialog = null
+                },
+                onDismiss = { dialog = null },
+            )
+        }
+
+        SettingsDialog.LANGUAGE -> {
+            // The current selection is read straight from the language pref
+            // (not the settings DataStore): AppLanguage owns that file, and
+            // applying a pick recreates the activity (or the system does, on
+            // Android 13+), so no live state plumbing is needed.
+            val languageContext = androidx.compose.ui.platform.LocalContext.current
+            RadioDialog(
+                title = stringResource(R.string.settings_language),
+                options = AppLanguageMode.entries.map { it to languageLabel(it) },
+                selected = AppLanguage.mode(languageContext),
+                onSelect = {
+                    dialog = null
+                    AppLanguage.apply(languageContext, it)
                 },
                 onDismiss = { dialog = null },
             )
@@ -1450,6 +1471,16 @@ private fun settingsRowEntries(
                 SettingsItem.TIME_FORMAT -> {
                     row(section, title, timeFormatLabel(state.timeFormat)) {
                         openDialog(SettingsDialog.TIME_FORMAT)
+                    }
+                }
+
+                // fa fork: the in-app display language. Read directly from
+                // AppLanguage's pref - a pick recreates the activity, so no
+                // DataStore plumbing is involved.
+                SettingsItem.LANGUAGE -> {
+                    val languageContext = androidx.compose.ui.platform.LocalContext.current
+                    row(section, title, languageLabel(AppLanguage.mode(languageContext))) {
+                        openDialog(SettingsDialog.LANGUAGE)
                     }
                 }
 
@@ -2684,6 +2715,20 @@ private fun themeLabel(mode: ThemeMode): String =
         ThemeMode.SYSTEM -> stringResource(R.string.theme_system)
         ThemeMode.LIGHT -> stringResource(R.string.theme_light)
         ThemeMode.DARK -> stringResource(R.string.theme_dark)
+    }
+
+/**
+ * Label of an App language option. The language names are deliberately NOT
+ * localized resources: a user looking for their language must find it
+ * written the way speakers write it ("فارسی", "English"), whichever
+ * language the app currently renders in. Only "System default" translates.
+ */
+@Composable
+private fun languageLabel(mode: AppLanguageMode): String =
+    when (mode) {
+        AppLanguageMode.SYSTEM -> stringResource(R.string.settings_language_system)
+        AppLanguageMode.PERSIAN -> "فارسی"
+        AppLanguageMode.ENGLISH -> "English"
     }
 
 @Composable

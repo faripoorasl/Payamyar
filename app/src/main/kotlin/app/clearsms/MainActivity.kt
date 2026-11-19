@@ -1,5 +1,6 @@
 package app.clearsms
 
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
@@ -39,6 +40,17 @@ import javax.inject.Inject
 class MainActivity : FragmentActivity() {
     @Inject
     lateinit var balanceVisibility: BalanceVisibility
+
+    /**
+     * In-app language (Settings → Appearance → App language): resources must
+     * resolve in the pinned language before setContent, so the base context
+     * is wrapped here. A no-op unless a language is pinned - on Android 13+
+     * the system per-app locale applies first and AppLanguage.wrap never
+     * fights it.
+     */
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLanguage.wrap(newBase))
+    }
 
     /**
      * Intents that arrive while this activity is already alive - a

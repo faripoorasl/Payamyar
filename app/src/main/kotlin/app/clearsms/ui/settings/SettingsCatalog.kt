@@ -162,6 +162,13 @@ enum class SettingsItem(
     // Appearance (GitHub #158): 12/24-hour clock for every time the app
     // writes; the default follows the phone.
     TIME_FORMAT(SettingsSection.APPEARANCE, R.string.settings_time_format),
+
+    // In-app display language (fa fork): pin the app to Persian or English
+    // regardless of the phone's system language. Closes the Appearance
+    // section: a display choice like the rows above it, read at
+    // attachBaseContext time so every screen - not just Settings - renders
+    // in the picked language.
+    LANGUAGE(SettingsSection.APPEARANCE, R.string.settings_language),
     DELIVERY_REPORTS(SettingsSection.NOTIFICATIONS, R.string.settings_delivery_reports),
     NOTIFICATION_ACTIONS(SettingsSection.NOTIFICATIONS, R.string.settings_notification_actions),
     TRANSACTION_NOTIFICATIONS(SettingsSection.NOTIFICATIONS, R.string.settings_transaction_notifications),

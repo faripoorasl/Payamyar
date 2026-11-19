@@ -1,6 +1,7 @@
 package app.clearsms
 
 import android.app.Application
+import android.content.Context
 import android.util.Log
 import androidx.hilt.work.HiltWorkerFactory
 import androidx.work.Configuration
@@ -30,6 +31,20 @@ class ClearSmsApplication :
     Configuration.Provider {
     @Inject
     lateinit var workerFactory: HiltWorkerFactory
+
+    /**
+     * In-app language (Settings → Appearance → App language): the
+     * application context is what notifications, shortcuts and workers
+     * resolve their strings against, so it must carry the pinned language
+     * too. This is the only hook that runs before anything else - the pref
+     * read is synchronous and a no-op when no language is pinned. On
+     * Android 13+ the system per-app locale does the same job; the wrap
+     * only re-affirms it (and carries a choice made on an older Android
+     * across an OS upgrade).
+     */
+    override fun attachBaseContext(base: Context) {
+        super.attachBaseContext(AppLanguage.wrap(base))
+    }
 
     @Inject
     lateinit var undoManager: UndoManager

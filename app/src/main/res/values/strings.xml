@@ -405,6 +405,8 @@
     <string name="time_format_system">Follow system</string>
     <string name="time_format_12_hour">12-hour (2:05 pm)</string>
     <string name="time_format_24_hour">24-hour (14:05)</string>
+    <string name="settings_language">App language</string>
+    <string name="settings_language_system">System default</string>
     <string name="settings_show_transaction_details">Show extracted message details</string>
     <string name="settings_message_sort_order">Sort messages by</string>
     <string name="settings_message_sort_received">Time received</string>

@@ -177,6 +177,9 @@ class SettingsCatalogTest {
                 // are written - display choices, so they live with Theme.
                 "Message text size",
                 "Time format",
+                // fa fork: the in-app display language, last display choice
+                // of the section - it re-renders the whole app when picked.
+                "App language",
             ).inOrder()
         assertThat(bySection["Notifications"])
             .containsExactly(
@@ -366,10 +369,12 @@ class SettingsCatalogTest {
                 // the 12/24-hour clock, shipped together.
                 "Message text size",
                 "Time format",
+                // fa fork: the in-app display language (fa fork release fa.5).
+                "App language",
             )
         val allTitles = SettingsItem.entries.map(::title)
 
-        // No row lost, none dropped: 32 survivors + 31 additions = 63 rows.
+        // No row lost, none dropped: 32 survivors + 32 additions = 64 rows.
         // The split into sub-screens moved rows; it added and removed none.
         assertThat(allTitles.sorted()).isEqualTo((preReorgRows + newRows).sorted())
         // No duplicates: "Pill order" and "Visible pills" legitimately appear

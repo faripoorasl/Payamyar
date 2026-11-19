@@ -5,6 +5,7 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.lifecycle.lifecycleScope
+import app.clearsms.AppLanguage
 import app.clearsms.data.prefs.SettingsRepository
 import app.clearsms.ui.settings.DirectCall
 import dagger.hilt.android.AndroidEntryPoint
@@ -40,6 +41,15 @@ import javax.inject.Inject
 class CallActionActivity : ComponentActivity() {
     @Inject
     lateinit var settings: SettingsRepository
+
+    /**
+     * In-app language (Settings → Appearance → App language): keep the
+     * pinned language on this translucent hop too, for consistency with the
+     * rest of the app (it shows no text itself, but the wrap is free).
+     */
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLanguage.wrap(newBase))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
