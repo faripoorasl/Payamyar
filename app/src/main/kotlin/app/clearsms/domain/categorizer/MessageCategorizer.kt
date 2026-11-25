@@ -235,7 +235,28 @@ class MessageCategorizer(
                                 },
                         secondaryCategory = Category.PROMOTIONAL,
                     )
-                PromoVerdict.NONE -> {}
+                PromoVerdict.NONE -> {
+                    // fa.8 first-time-number tier: UNKNOWN here means no
+                    // rule, no directory entry AND no contact matched (the
+                    // contact lookup runs in the priority chain before this
+                    // point, and PERSONAL never enters invariant 6). For
+                    // such a sender even a SHORT pitch is an ad - the
+                    // lenient tier files it under PROMOTIONAL so
+                    // advertising from a number that has never written
+                    // before stops landing in the personal inbox. Same
+                    // demotion shape as PURE above; the invariants below
+                    // still rescue an OTP / transaction / bill the parsers
+                    // may have missed, and the financial-evidence rescue
+                    // stays behind its marketing-pitch veto.
+                    if (result.category == Category.UNKNOWN && promoDetector.isFirstTimeSenderPitch(evalBody)) {
+                        return result.copy(
+                            category = Category.PROMOTIONAL,
+                            subCategory = SubCategory.OFFER,
+                            extracted = result.extracted - TRANSACTION_EXTRACT_KEYS,
+                            typed = result.typed - TRANSACTION_EXTRACT_KEYS,
+                        )
+                    }
+                }
             }
         }
 

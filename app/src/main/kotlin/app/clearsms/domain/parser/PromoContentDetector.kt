@@ -72,6 +72,39 @@ class PromoContentDetector {
         }
     }
 
+    /**
+     * Lenient second tier for FIRST-TIME senders (fa.8).
+     *
+     * The calibrated pitch threshold behind [verdict] (ultra >= 2, or
+     * ultra + 2 supporting groups, or 4 supporting groups) needs a
+     * substantial marketing block, which a registry sender's long-format
+     * ad satisfies. A first-time number - no rule, no directory entry, no
+     * contact - sends SHORT ads ("خرید شارژ با تخفیف ویژه", "20% تخفیف فقط
+     * امروز") whose one or two distinct marketing groups never reach that
+     * bar, so the message stayed UNKNOWN and landed in the personal inbox.
+     * This tier asks only for one near-certain offer marker or two
+     * distinct marketing groups, and keeps the same veto: advisory and
+     * security wording never reads as an ad. The categorizer consults it
+     * ONLY for results that fell through to UNKNOWN, so contact texts and
+     * directory senders are untouched, and the post-invariants still
+     * rescue a real OTP, transaction or bill that slipped past the parsers.
+     */
+    fun isFirstTimeSenderPitch(body: String): Boolean {
+        if (VETO.find(body) != null) return false
+        // A COMPLETED money movement or an activation confirmation reported
+        // by a first-time number is service correspondence, not an ad - the
+        // transaction parser reads only English, so this veto is what keeps
+        // a Persian "پرداخت شد" confirmation out of the Ads pill. Offers
+        // that merely QUOTE money (loan ads, bundle prices, "فعالسازی" as a
+        // call to action) do not match these completed forms and stay
+        // pitchable. Safety-first: an unknown sender's financial notice
+        // rests in the inbox where the user sees it.
+        if (MOVEMENT_COMPLETED.find(body) != null) return false
+        val ultra = countMatches(ULTRA, body)
+        val strong = countMatches(STRONG, body)
+        return ultra >= 1 || strong >= 2
+    }
+
     /** Distinct marker groups matched by [regexes] in [body]. */
     private fun countMatches(
         regexes: List<Regex>,
@@ -145,6 +178,17 @@ class PromoContentDetector {
                 Regex("بسته"),
                 Regex("ریال"),
                 Regex("invite|reward|gift|coupon|cashback|discount|promo|offer|deal|subscribe|unlimited|download"),
+            )
+
+        /**
+         * COMPLETED money movement / service-confirmation forms. In the
+         * first-time-sender tier these veto the pitch: a body that reports
+         * a deposit, a payment, a deduction or a package activation is a
+         * service notice, however much marketing vocabulary surrounds it.
+         */
+        private val MOVEMENT_COMPLETED =
+            Regex(
+                "واریز شد|پرداخت شد|برداشت شد|کسر شد|فعال شد|خرید شما|موجودی",
             )
 
         /**
