@@ -142,6 +142,8 @@ class PromoContentDetector {
                 Regex("وام"),
                 Regex("قرعه"),
                 Regex("دعوت"),
+                Regex("بسته"),
+                Regex("ریال"),
                 Regex("invite|reward|gift|coupon|cashback|discount|promo|offer|deal|subscribe|unlimited|download"),
             )
 

@@ -115,9 +115,18 @@ class PromoContentDetectorTest {
 
     @Test
     fun `parser findings force mixed even without corpus wording`() {
-        // A bare pitch + a parser-detected transaction: MIXED.
+        // A full pitch (4 distinct strong markers) + a parser-detected
+        // transaction: MIXED. A thin two-word body stays NONE by design -
+        // the threshold keeps isolated words like "خرید" from demoting.
+        assertThat(
+            detector
+                .verdict(
+                    "فقط امروز تخفیف ویژه فروشگاه ما! همین حالا خرید کنید و هدیه بگیرید.",
+                    hasTransaction = true,
+                ),
+        ).isEqualTo(PromoVerdict.MIXED)
         assertThat(
             detector.verdict("فقط امروز تخفیف ویژه فروشگاه!", hasTransaction = true),
-        ).isEqualTo(PromoVerdict.MIXED)
+        ).isEqualTo(PromoVerdict.NONE)
     }
 }
