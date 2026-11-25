@@ -155,7 +155,11 @@ import java.time.ZoneId
         // fork's Ads-pill membership for MIXED bodies (a bill/transaction
         // that also carries a marketing block, fa.7). Pure addition; every
         // pre-upgrade row reads as single-category.
-//        AutoMigration(from = 24, to = 25),  [two-phase schema export]
+        // v24 -> v25: adds messages.secondaryCategory (nullable) - the fa
+        // fork's Ads-pill membership for MIXED bodies (a bill/transaction
+        // that also carries a marketing block, fa.7). Pure addition; every
+        // pre-upgrade row reads as single-category.
+        AutoMigration(from = 24, to = 25),
     ],
 )
 @TypeConverters(Converters::class)
