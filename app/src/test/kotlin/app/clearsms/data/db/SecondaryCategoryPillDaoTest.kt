@@ -7,6 +7,7 @@ import androidx.test.core.app.ApplicationProvider
 import app.clearsms.domain.model.Category
 import app.clearsms.domain.model.SubCategory
 import com.google.common.truth.Truth.assertThat
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Before
@@ -70,7 +71,7 @@ class SecondaryCategoryPillDaoTest {
         }
 
     @Test
-    fun `mixed row answers both the Important and the Ads pill`() =
+    fun `mixed row answers both the Important and the Ads pill`(): Unit =
         runBlocking {
             dao.insertAll(
                 listOf(
@@ -102,10 +103,10 @@ class SecondaryCategoryPillDaoTest {
                 ),
             )
 
-            val adsPill = dao.observeInbox(Category.PROMOTIONAL, unreadOnly = false)
+            val adsPill = dao.observeInbox(Category.PROMOTIONAL, unreadOnly = false).first()
             assertThat(adsPill.map { it.id }).containsExactly(1L, 2L)
 
-            val importantPill = dao.observeInbox(Category.IMPORTANT, unreadOnly = false)
+            val importantPill = dao.observeInbox(Category.IMPORTANT, unreadOnly = false).first()
             assertThat(importantPill.map { it.id }).containsExactly(1L, 3L)
 
             // The paged variant (both sort keys) honours the same membership.
@@ -114,7 +115,7 @@ class SecondaryCategoryPillDaoTest {
         }
 
     @Test
-    fun `select-all thread ids follow the same membership`() =
+    fun `select-all thread ids follow the same membership`(): Unit =
         runBlocking {
             dao.insertAll(
                 listOf(
