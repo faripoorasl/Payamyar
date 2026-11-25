@@ -73,7 +73,14 @@ class BrandResolutionTest {
         brands.forEach { brand ->
             assertThat(parseBrandColor(brand.color)).isNotNull()
             assertThat(brand.monogram.length).isIn(1..3)
-            assertThat(brand.senders).isNotEmpty()
+            // Every brand needs one resolution path: a registered sender ID
+            // or an alias - name-driven brands (the Persian entries added in
+            // the fa line, e.g. بلوبانک/اُکالا) arrive from senders no
+            // registry lists, so BrandCatalog resolves them by whole-word
+            // alias against the display name. An entry with neither could
+            // never resolve and is a schema bug.
+            assertThat(brand.senders.isNotEmpty() || brand.aliases.isNotEmpty()).isTrue()
+            brand.senders.forEach { assertThat(normalizeSenderId(it)).isNotEmpty() }
         }
     }
 

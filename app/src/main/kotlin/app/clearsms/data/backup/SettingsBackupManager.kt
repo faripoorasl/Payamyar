@@ -232,6 +232,8 @@ class SettingsBackupManager(
     private val appVersion: String,
     private val userRules: UserRuleStore,
     private val ruleImporter: RuleImporter,
+    /** Restore read budget; see [BoundedInputStream]. Tests pass a tiny budget. */
+    private val maxRestoreBytes: Long = BoundedInputStream.MAX_SETTINGS_BACKUP_BYTES,
 ) {
     /**
      * Serializes every set, non-excluded preference and every user rule to
@@ -310,7 +312,7 @@ class SettingsBackupManager(
     suspend fun importFrom(input: InputStream): SettingsRestoreResult {
         val document =
             try {
-                json.decodeFromStream(JsonObject.serializer(), input)
+                json.decodeFromStream(JsonObject.serializer(), BoundedInputStream(input, maxRestoreBytes))
             } catch (e: Exception) {
                 throw IllegalArgumentException("Not a valid settings backup file", e)
             }

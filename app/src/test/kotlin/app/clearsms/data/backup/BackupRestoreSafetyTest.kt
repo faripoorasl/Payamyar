@@ -272,4 +272,23 @@ class BackupRestoreSafetyTest {
             assertThat(text).contains("Mine")
             assertThat(text).doesNotContain("generic-otp")
         }
+
+    @Test
+    fun `restore refuses a stream beyond the size budget as an ordinary invalid file`() {
+        // A pick that never ends (a renamed binary, a broken download) must
+        // surface as the ordinary "not a valid backup file" error, not an OOM.
+        val endless =
+            object : InputStream() {
+                override fun read(): Int = '{'.code
+            }
+        val tiny = BackupManager(db, json, maxRestoreBytes = 64L)
+
+        val e =
+            assertThrows(IllegalArgumentException::class.java) {
+                runBlocking { tiny.importFrom(endless) }
+            }
+
+        assertThat(e).hasMessageThat().isEqualTo("Not a valid backup file")
+        assertThat(e.cause).isInstanceOf(BackupTooLargeException::class.java)
+    }
 }

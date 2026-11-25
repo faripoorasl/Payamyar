@@ -39,6 +39,11 @@ class BackupManager(
     private val json: Json,
     /** Bumped after a restore replaces the user rules; see [RulesRevision]. */
     private val rulesRevision: RulesRevision = RulesRevision(),
+    /**
+     * Restore read budget; see [BoundedInputStream]. Production callers
+     * take the default; tests pass a tiny budget to prove the guard.
+     */
+    private val maxRestoreBytes: Long = BoundedInputStream.MAX_DATABASE_BACKUP_BYTES,
 ) {
     /**
      * Serializes all tables to [output] as JSON. The stream is not closed.
@@ -105,7 +110,7 @@ class BackupManager(
     suspend fun importFrom(input: InputStream): RestoreResult {
         val document =
             try {
-                json.decodeFromStream(BackupDocument.serializer(), input)
+                json.decodeFromStream(BackupDocument.serializer(), BoundedInputStream(input, maxRestoreBytes))
             } catch (e: Exception) {
                 throw IllegalArgumentException("Not a valid backup file", e)
             }

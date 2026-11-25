@@ -67,4 +67,16 @@ class BackupDirectoryGateTest {
         assertThat(backupDirectoryDisplayName(null)).isNull()
         assertThat(backupDirectoryDisplayName("")).isNull()
     }
+
+    @Test
+    fun `a tree uri with a broken percent escape degrades to the not-set placeholder`() {
+        // URLDecoder throws on an invalid escape; the display row must show
+        // its placeholder instead of crashing, whatever a settings restore
+        // could ever put in the stored tree uri.
+        assertThat(
+            backupDirectoryDisplayName(
+                "content://com.android.externalstorage.documents/tree/primary%zz%3ADocuments",
+            ),
+        ).isNull()
+    }
 }

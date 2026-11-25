@@ -77,7 +77,14 @@ object BackupDirectoryGate {
  */
 fun backupDirectoryDisplayName(treeUriString: String?): String? {
     if (treeUriString.isNullOrBlank()) return null
-    val decoded = java.net.URLDecoder.decode(treeUriString.substringAfterLast("/tree/"), Charsets.UTF_8.name())
+    // A percent-escape that is not valid UTF-8 makes URLDecoder throw; the
+    // tree URI normally comes from the system picker, but restore from a
+    // file must never be able to crash this row, so a broken escape just
+    // degrades to the "not set" placeholder.
+    val decoded =
+        runCatching {
+            java.net.URLDecoder.decode(treeUriString.substringAfterLast("/tree/"), Charsets.UTF_8.name())
+        }.getOrNull() ?: return null
     val documentId = decoded.substringAfterLast(':')
     val leaf = documentId.trimEnd('/').substringAfterLast('/')
     return leaf.ifBlank { decoded.ifBlank { null } }
