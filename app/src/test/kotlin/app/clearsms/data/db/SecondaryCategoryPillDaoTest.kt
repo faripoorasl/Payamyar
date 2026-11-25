@@ -111,7 +111,7 @@ class SecondaryCategoryPillDaoTest {
 
             // The paged variant (both sort keys) honours the same membership.
             val pagedAds = firstPage(dao.pagingInbox(Category.PROMOTIONAL, unreadOnly = false))
-            assertThat(pagedAds.map { it.id }).containsExactly(2L, 1L)
+            assertThat(pagedAds.map { it.message.id }).containsExactly(2L, 1L)
         }
 
     @Test
