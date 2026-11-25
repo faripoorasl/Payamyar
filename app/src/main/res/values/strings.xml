@@ -783,6 +783,7 @@
     <string name="action_forward_message">Forward</string>
     <string name="action_share_message">Share</string>
     <string name="action_mark_read_unread">Mark read/unread</string>
+    <string name="action_mark_all_read">Mark all as read</string>
     <string name="action_pin">Pin</string>
     <string name="action_unpin">Unpin</string>
     <string name="selection_selected">Selected</string>

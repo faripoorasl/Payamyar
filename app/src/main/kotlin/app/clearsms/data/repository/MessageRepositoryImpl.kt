@@ -496,6 +496,8 @@ class MessageRepositoryImpl(
         }
     }
 
+    override suspend fun unreadThreadIds(): List<Long> = messageDao.unreadThreadIds()
+
     /**
      * Cancels the notifications belonging to messages that just became read:
      * their per-message notifications unconditionally, and each owning

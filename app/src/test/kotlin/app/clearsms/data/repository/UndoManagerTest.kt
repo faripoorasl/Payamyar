@@ -333,6 +333,8 @@ class UndoManagerTest {
 
         override suspend fun unreadCountInThreads(threadIds: List<Long>): Int = 0
 
+        override suspend fun unreadThreadIds(): List<Long> = emptyList()
+
         override suspend fun insertIncoming(
             sender: String,
             body: String,

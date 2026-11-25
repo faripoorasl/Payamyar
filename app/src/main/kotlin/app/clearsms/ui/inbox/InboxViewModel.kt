@@ -605,6 +605,22 @@ class InboxViewModel
             }
         }
 
+        /**
+         * The one-tap "mark all as read" (fa fork, fa.6 - the Google
+         * Messages option): every non-archived thread that still holds an
+         * unread message is marked read - internal DB, provider read sync
+         * and shade-notification cancel all ride [setReadForThreads]. The
+         * badge and the unread filter clear themselves from the Room flows,
+         * so no state write is needed here. Nothing selected: the action
+         * lives on the app bar, independent of the selection bar.
+         */
+        fun markAllRead() {
+            viewModelScope.launch(ioDispatcher) {
+                val ids = messageRepository.unreadThreadIds()
+                messageRepository.setReadForThreads(ids, read = true)
+            }
+        }
+
         /** Pins when anything selected is unpinned, otherwise unpins - same shape as [toggleReadSelected]. */
         fun togglePinSelected() {
             val ids = selectionState.value.selected.toList()

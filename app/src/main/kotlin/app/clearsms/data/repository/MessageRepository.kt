@@ -253,6 +253,14 @@ interface MessageRepository {
         read: Boolean,
     )
 
+    /**
+     * Thread ids that still hold a live, non-archived unread message - the
+     * input of the mark-all-read action (fa fork). Pair with
+     * [setReadForThreads] `read = true` to clear every unread badge in one
+     * tap, notifications and provider sync included.
+     */
+    suspend fun unreadThreadIds(): List<Long>
+
     suspend fun archiveThreads(
         threadIds: List<Long>,
         archived: Boolean = true,

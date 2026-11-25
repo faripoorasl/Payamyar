@@ -192,6 +192,8 @@ class RecategorizeWorkerTest {
 
             override suspend fun unreadCountInThreads(threadIds: List<Long>): Int = 0
 
+            override suspend fun unreadThreadIds(): List<Long> = emptyList()
+
             override suspend fun archive(
                 messageId: Long,
                 archived: Boolean,

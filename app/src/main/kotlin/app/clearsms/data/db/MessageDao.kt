@@ -44,6 +44,27 @@ interface MessageDao {
         unreadOnly: Boolean,
     ): Flow<List<MessageEntity>>
 
+    /**
+     * Thread ids that still contain at least one live, non-archived unread
+     * message - the input of the mark-all-read action (fa fork, fa.6).
+     *
+     * Deliberately ANY unread message, not the unread REPRESENTATIVE: the
+     * badge is a subset of these, so this is guaranteed to clear every
+     * unread badge, and "mark all as read" reading older unread messages
+     * inside a thread whose newest one is read is what the user asked for.
+     * [setReadForThreads] then marks the whole threads read (internal DB,
+     * provider sync and notification cancel included).
+     */
+    @Query(
+        """
+        SELECT DISTINCT threadId FROM messages
+        WHERE deletedAt IS NULL
+          AND isArchived = 0
+          AND isRead = 0
+        """,
+    )
+    suspend fun unreadThreadIds(): List<Long>
+
     @Query("SELECT * FROM messages WHERE threadId = :threadId AND deletedAt IS NULL ORDER BY timestamp ASC")
     fun observeThread(threadId: Long): Flow<List<MessageEntity>>
 

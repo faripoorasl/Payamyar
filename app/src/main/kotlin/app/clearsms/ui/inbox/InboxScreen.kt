@@ -25,6 +25,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.DoneAll
 import androidx.compose.material.icons.automirrored.outlined.Label
 import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material.icons.outlined.Archive
@@ -353,6 +354,22 @@ fun InboxScreen(
                                 label = stringResource(R.string.action_compose),
                                 onClick = onCompose,
                                 icon = Icons.Outlined.Edit,
+                            )
+                        }
+                        // "Mark all as read" (fa fork, fa.6 - the Google
+                        // Messages option): one tap clears every unread badge
+                        // and cancels the shade notifications behind them.
+                        // Hidden while totalUnread is 0 - a button that can
+                        // do nothing is noise; its appearance IS the cue
+                        // that something is unread. Gated on LOADED too: the
+                        // class-default count would flash it on cold start
+                        // before the first settings read, like the Unread
+                        // switch above (issue #63).
+                        if (state.loaded && state.totalUnread > 0) {
+                            TooltipIconButton(
+                                label = stringResource(R.string.action_mark_all_read),
+                                onClick = viewModel::markAllRead,
+                                icon = Icons.Outlined.DoneAll,
                             )
                         }
                         SearchSettingsActions(onSearch = onSearch, onSettings = onSettings)

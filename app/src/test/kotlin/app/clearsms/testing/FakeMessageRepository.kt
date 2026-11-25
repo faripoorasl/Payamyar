@@ -174,6 +174,11 @@ open class FakeMessageRepository : MessageRepository {
         read: Boolean,
     ) = Unit
 
+    /** Threads the next [unreadThreadIds] call reports (mark-all-read input). */
+    var unreadThreadIdsResult: List<Long> = emptyList()
+
+    override suspend fun unreadThreadIds(): List<Long> = unreadThreadIdsResult
+
     override suspend fun archiveThreads(
         threadIds: List<Long>,
         archived: Boolean,

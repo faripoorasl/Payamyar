@@ -660,6 +660,7 @@
     <string name="action_forward_message">بازفرست</string>
     <string name="action_share_message">اشتراک</string>
     <string name="action_mark_read_unread">خوانده/نخوانده</string>
+    <string name="action_mark_all_read">علامت‌گذاری همه به‌عنوان خوانده‌شده</string>
     <string name="action_pin">سنجاق کردن</string>
     <string name="action_unpin">برداشتن سنجاق</string>
     <string name="selection_selected">انتخاب‌شده</string>

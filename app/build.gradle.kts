@@ -30,8 +30,8 @@ android {
         applicationId = "app.clearsms"
         minSdk = 23
         targetSdk = 35
-        versionCode = 80
-        versionName = "0.27.0-fa.5"
+        versionCode = 81
+        versionName = "0.28.0-fa.6"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
