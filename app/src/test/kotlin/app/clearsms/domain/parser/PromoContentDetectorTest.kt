@@ -23,7 +23,7 @@ class PromoContentDetectorTest {
         val body =
             "همراه اول: بسته اینترنت 20 گیگابایت همه‌روزه فقط 120000 تومان! " +
                 "تا پایان ماه فعالسازی با تخفیف ویژه. لینک: example.ir/gig20"
-        assertThat(detector.verdict(body)).isEqualTo(PromoContentDetector.PromoVerdict.PURE)
+        assertThat(detector.verdict(body)).isEqualTo(PromoVerdict.PURE)
     }
 
     @Test
@@ -31,13 +31,13 @@ class PromoContentDetectorTest {
         val body =
             "بانک نمونه | به شما 100 میلیون تومان عیدی میدهد! فقط چند روز تا " +
                 "قرعه کشی سور اسفند فرصت دارید. نحوه شرکت: اپلیکیشن بانک نمونه"
-        assertThat(detector.verdict(body)).isEqualTo(PromoContentDetector.PromoVerdict.PURE)
+        assertThat(detector.verdict(body)).isEqualTo(PromoVerdict.PURE)
     }
 
     @Test
     fun `shopping-center prize wheel is pure`() {
         val body = "هدیه مركز خرید به مناسبت روز پدر | از گردونه شانس | https://example.com/lw/"
-        assertThat(detector.verdict(body)).isEqualTo(PromoContentDetector.PromoVerdict.PURE)
+        assertThat(detector.verdict(body)).isEqualTo(PromoVerdict.PURE)
     }
 
     // ------------------------------------------------------------------
@@ -50,7 +50,7 @@ class PromoContentDetectorTest {
         val body =
             "مشترک گرامی، بدهی قبض تلفن شما 480367 ریال است. مهلت پرداخت: 6 دی. " +
                 "همین حالا بسته اینترنت 10 گیگابایت را فقط 99000 تومان خریداری کنید: example.ir/d10"
-        assertThat(detector.verdict(body)).isEqualTo(PromoContentDetector.PromoVerdict.MIXED)
+        assertThat(detector.verdict(body)).isEqualTo(PromoVerdict.MIXED)
     }
 
     @Test
@@ -60,7 +60,7 @@ class PromoContentDetectorTest {
                 "از حساب شما پرید. موجودی: 249,175,097 ریال"
         assertThat(
             detector.verdict(body, hasTransaction = true),
-        ).isEqualTo(PromoContentDetector.PromoVerdict.MIXED)
+        ).isEqualTo(PromoVerdict.MIXED)
     }
 
     @Test
@@ -68,7 +68,7 @@ class PromoContentDetectorTest {
         val body =
             "پلاک «ایران50-798د73» با 104000 ریال بدهی آزادراهی | تا 12 امشب از " +
                 "کد تخفیف یکبارمصرف عوارض آزادراهی استفاده کنید."
-        assertThat(detector.verdict(body)).isEqualTo(PromoContentDetector.PromoVerdict.MIXED)
+        assertThat(detector.verdict(body)).isEqualTo(PromoVerdict.MIXED)
     }
 
     @Test
@@ -76,7 +76,7 @@ class PromoContentDetectorTest {
         val body =
             "85 درصد حجم سرویس اینترنت شما مصرف شده است. در صورت نداشتن بسته " +
                 "ترافیکی، سرعت سرویس شما کاهش می‌یابد."
-        assertThat(detector.verdict(body)).isEqualTo(PromoContentDetector.PromoVerdict.MIXED)
+        assertThat(detector.verdict(body)).isEqualTo(PromoVerdict.MIXED)
     }
 
     // ------------------------------------------------------------------
@@ -88,21 +88,21 @@ class PromoContentDetectorTest {
         val body =
             "شهروند گرامی؛ اعلام برنده شدن در قرعه کشی، شگرد کلاهبرداران برای " +
                 "خالی کردن حساب شماست. قرائت کد ارسالی برای افراد دیگر برابر با هک حساب بانکی تان است."
-        assertThat(detector.verdict(body)).isEqualTo(PromoContentDetector.PromoVerdict.NONE)
+        assertThat(detector.verdict(body)).isEqualTo(PromoVerdict.NONE)
     }
 
     @Test
     fun `bank security alert with app link is none`() {
         val body =
             "بانک نمونه | اخذ/تغییر رمز کاربر | نام کاربر: 0083816356 | لینک ورود به اینترنت بانک: https://ibn.example.ir"
-        assertThat(detector.verdict(body)).isEqualTo(PromoContentDetector.PromoVerdict.NONE)
+        assertThat(detector.verdict(body)).isEqualTo(PromoVerdict.NONE)
     }
 
     @Test
     fun `plain bill reminder is none`() {
         val body =
             "بدهی پیشین خط شما تا پایان دی ماه 289798 ریال است. مهلت پرداخت تا 6 دی."
-        assertThat(detector.verdict(body)).isEqualTo(PromoContentDetector.PromoVerdict.NONE)
+        assertThat(detector.verdict(body)).isEqualTo(PromoVerdict.NONE)
     }
 
     @Test
@@ -110,7 +110,7 @@ class PromoContentDetectorTest {
         val body =
             "امروز سررسید بازپرداخت قسط اعتبار شماست. با خوش‌حسابی، امتیاز اعتباری " +
                 "بیشتری بگیر. مشاهده و پرداخت اقساط: https://tara.example.com"
-        assertThat(detector.verdict(body)).isEqualTo(PromoContentDetector.PromoVerdict.NONE)
+        assertThat(detector.verdict(body)).isEqualTo(PromoVerdict.NONE)
     }
 
     @Test
@@ -118,6 +118,6 @@ class PromoContentDetectorTest {
         // A bare pitch + a parser-detected transaction: MIXED.
         assertThat(
             detector.verdict("فقط امروز تخفیف ویژه فروشگاه!", hasTransaction = true),
-        ).isEqualTo(PromoContentDetector.PromoVerdict.MIXED)
+        ).isEqualTo(PromoVerdict.MIXED)
     }
 }
