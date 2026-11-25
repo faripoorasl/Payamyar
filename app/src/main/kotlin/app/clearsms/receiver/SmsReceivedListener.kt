@@ -58,7 +58,7 @@ class SmsReceivedListener : BroadcastReceiver() {
             count("delivery", delivery),
             count("pdus", SmsReceiver.pduCount(intent)),
             flag("sim", subscriptionId != null),
-            // false = listener path (the SMS_DELIVER receiver logs true).
+            // false = listener branch (SMS_RECEIVED; the SMS_DELIVER receiver logs true).
             flag("deliver", false),
         )
         val parts = SmsReceiver.extractParts(intent, receivedAtMs = receivedAtMs)

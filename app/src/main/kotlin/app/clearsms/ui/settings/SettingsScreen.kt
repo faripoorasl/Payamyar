@@ -2727,8 +2727,10 @@ private fun themeLabel(mode: ThemeMode): String =
 private fun languageLabel(mode: AppLanguageMode): String =
     when (mode) {
         AppLanguageMode.SYSTEM -> stringResource(R.string.settings_language_system)
-        AppLanguageMode.PERSIAN -> "فارسی"
-        AppLanguageMode.ENGLISH -> "English"
+        // The native names live in string resources too (they are identical
+        // in every locale - a language must always be readable in itself).
+        AppLanguageMode.PERSIAN -> stringResource(R.string.settings_language_persian_native)
+        AppLanguageMode.ENGLISH -> stringResource(R.string.settings_language_english_native)
     }
 
 @Composable

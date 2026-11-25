@@ -344,6 +344,8 @@
     <string name="time_format_24_hour">۲۴ ساعته (۱۴:۰۵)</string>
     <string name="settings_language">زبان برنامه</string>
     <string name="settings_language_system">پیش‌فرض سیستم</string>
+    <string name="settings_language_persian_native">فارسی</string>
+    <string name="settings_language_english_native">English</string>
     <string name="settings_show_transaction_details">نمایش جزئیات استخراج‌شده پیام</string>
     <string name="settings_message_sort_order">مرتب‌سازی پیام‌ها بر اساس</string>
     <string name="settings_message_sort_received">زمان دریافت</string>

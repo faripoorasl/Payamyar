@@ -65,17 +65,30 @@ class SmsReceiver : BroadcastReceiver() {
         // message lost before the provider write leaves no trace at all.
         // Only the PDU count and the SIM presence travel - never a PDU.
         val delivery = DELIVERIES.incrementAndGet()
-        Diag.i(
-            TAG,
-            if (isDeliver) "deliver received" else "listener received",
-            count("delivery", delivery),
-            count("pdus", pduCount(intent)),
-            flag("sim", subscriptionId != null),
-            // flag("deliver") = the SMS_DELIVER path when true, the
-            // SMS_RECEIVED listener path when false; pairs with the message
-            // text above for the mode-machine-readable split.
-            flag("deliver", isDeliver),
-        )
+        // flag("deliver") = the SMS_DELIVER path when true, the
+        // SMS_RECEIVED listener path when false; pairs with the message
+        // text above for the mode-machine-readable split. The event is a
+        // constant literal per branch (Diag convention): no interpolated
+        // or conditional event strings.
+        if (isDeliver) {
+            Diag.i(
+                TAG,
+                "deliver received",
+                count("delivery", delivery),
+                count("pdus", pduCount(intent)),
+                flag("sim", subscriptionId != null),
+                flag("deliver", isDeliver),
+            )
+        } else {
+            Diag.i(
+                TAG,
+                "listener received",
+                count("delivery", delivery),
+                count("pdus", pduCount(intent)),
+                flag("sim", subscriptionId != null),
+                flag("deliver", isDeliver),
+            )
+        }
         // Received time is stamped ONCE, here, for every part of this
         // broadcast: it is when this device got the message (provider DATE).
         val parts = extractParts(intent, receivedAtMs = receivedAtMs)
