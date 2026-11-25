@@ -9,6 +9,8 @@ import app.clearsms.domain.parser.FaText
 import app.clearsms.domain.parser.GuardId
 import app.clearsms.domain.parser.GuardLibrary
 import app.clearsms.domain.parser.OtpParser
+import app.clearsms.domain.parser.PromoContentDetector
+import app.clearsms.domain.parser.PromoVerdict
 import app.clearsms.domain.parser.ReminderParser
 import app.clearsms.domain.parser.ScamDetector
 import app.clearsms.domain.parser.TransactionParser
@@ -32,6 +34,7 @@ class MessageCategorizer(
     private val transactionParser: TransactionParser = TransactionParser(),
     private val reminderParser: ReminderParser = ReminderParser(),
     private val scamDetector: ScamDetector = ScamDetector(),
+    private val promoDetector: PromoContentDetector = PromoContentDetector(),
 ) {
     fun categorize(
         sender: String,
@@ -183,6 +186,59 @@ class MessageCategorizer(
             }
         }
 
+        // fa.7 invariant 6: CONTENT wins over sender-based marketing. The
+        // priority chain is sender-first (user rules, bundled rules, the
+        // directory), and an operator / bank / aggregator legitimately bills,
+        // warns and advertises from ONE short code - so its ads arrive
+        // sender-filed under IMPORTANT (or UNKNOWN for codes no rule knows).
+        // The body decides:
+        // - PURE pitch (advertising with no money movement or obligation
+        //   detected by the parsers, the financial-evidence guard or the
+        //   detector's own obligation vocabulary) demotes to PROMOTIONAL -
+        //   the reverse of invariant 4, which this may not abuse: a
+        //   demotion requires the body to hold NO financial content at all.
+        //   Transaction-ish rule extracts are dropped with it, so a demoted
+        //   ad can never derive a phantom transaction row downstream.
+        // - MIXED (the user's canonical case: a bill announcement that also
+        //   sells an internet bundle) keeps its financial category and gains
+        //   secondaryCategory = PROMOTIONAL, so the SAME message also
+        //   surfaces under the Ads pill. The pill queries match either
+        //   category; bill reminders and transactions still derive.
+        // - NONE leaves everything alone: reminders with loyalty phrasing,
+        //   FATA advisories quoting lottery wording (the detector's veto)
+        //   and security alerts with app links keep their stage category.
+        // User "always spam" pins outrank this (SPAM is untouched), and
+        // SCAM-flagged results returned earlier.
+        if (result.category == Category.IMPORTANT || result.category == Category.UNKNOWN) {
+            val hasTx = transactionParser.parse(sender, evalBody) != null
+            val hasBill =
+                result.subCategory == SubCategory.BILL ||
+                    reminderParser.parse(sender, evalBody, anchor) != null
+            val hasEvidence = GuardLibrary.matches(GuardId.FINANCIAL_EVIDENCE, evalBody)
+            when (promoDetector.verdict(evalBody, hasTx, hasBill, hasEvidence)) {
+                PromoVerdict.PURE ->
+                    return result.copy(
+                        category = Category.PROMOTIONAL,
+                        subCategory = SubCategory.OFFER,
+                        extracted = result.extracted - TRANSACTION_EXTRACT_KEYS,
+                        typed = result.typed - TRANSACTION_EXTRACT_KEYS,
+                    )
+                PromoVerdict.MIXED ->
+                    return result.copy(
+                        category = Category.IMPORTANT,
+                        subCategory =
+                            result.subCategory
+                                ?: when {
+                                    hasBill -> SubCategory.BILL
+                                    hasTx -> SubCategory.TRANSACTION
+                                    else -> SubCategory.GENERAL
+                                },
+                        secondaryCategory = Category.PROMOTIONAL,
+                    )
+                PromoVerdict.NONE -> {}
+            }
+        }
+
         // Invariants 1, 2 and 4 apply to the two junk categories alike:
         // Spam must be no better than Promotional at hiding a real code or
         // a real money movement (invariant 5).
@@ -210,6 +266,9 @@ class MessageCategorizer(
             return result.copy(
                 category = Category.IMPORTANT,
                 subCategory = result.subCategory ?: SubCategory.TRANSACTION,
+                // A promoted mixed body (ad sender quoting a real movement)
+                // keeps its Ads-pill membership - fa.7.
+                secondaryCategory = Category.PROMOTIONAL,
             )
         }
 
@@ -226,7 +285,12 @@ class MessageCategorizer(
         if ((result.subCategory == SubCategory.BILL || reminderParser.parse(sender, evalBody, anchor) != null) &&
             !GuardLibrary.matches(GuardId.SALES_OFFER, evalBody)
         ) {
-            return result.copy(category = Category.IMPORTANT, subCategory = SubCategory.BILL)
+            return result.copy(
+                category = Category.IMPORTANT,
+                subCategory = SubCategory.BILL,
+                // Bill + pitch in one body: the Ads pill shows it too - fa.7.
+                secondaryCategory = Category.PROMOTIONAL,
+            )
         }
 
         // Invariant 4: financial content is never PROMOTIONAL, even when no

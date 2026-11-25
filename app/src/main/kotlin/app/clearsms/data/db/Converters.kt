@@ -16,6 +16,11 @@ class Converters {
     @TypeConverter
     fun toCategory(value: String): Category = Category.valueOf(value)
 
+    /** Nullable variant for [MessageEntity.secondaryCategory] (fa.7). */
+    fun fromNullableCategory(value: Category?): String? = value?.name
+
+    fun toNullableCategory(value: String?): Category? = value?.let(Category::valueOf)
+
     @TypeConverter
     fun fromSubCategory(value: SubCategory?): String? = value?.name
 

@@ -34,7 +34,7 @@ interface MessageDao {
         SELECT m.* FROM messages m
         ${LatestPerThreadSql.JOIN_BY_RECEIVED}
         WHERE m.isArchived = 0
-          AND (:category IS NULL OR m.category = :category)
+          AND (:category IS NULL OR m.category = :category OR m.secondaryCategory = :category)
           AND (:unreadOnly = 0 OR m.isRead = 0)
         ORDER BY m.timestamp DESC
         """,
@@ -86,7 +86,7 @@ interface MessageDao {
         LEFT JOIN drafts d ON d.threadId = m.threadId
         LEFT JOIN thread_pins p ON p.normalizedSender = m.normalizedSender
         WHERE m.isArchived = 0
-          AND (:category IS NULL OR m.category = :category)
+          AND (:category IS NULL OR m.category = :category OR m.secondaryCategory = :category)
           AND (:unreadOnly = 0 OR m.isRead = 0)
         ORDER BY (p.pinnedAt IS NOT NULL) DESC, m.timestamp DESC
         """,
@@ -117,7 +117,7 @@ interface MessageDao {
         LEFT JOIN drafts d ON d.threadId = m.threadId
         LEFT JOIN thread_pins p ON p.normalizedSender = m.normalizedSender
         WHERE m.isArchived = 0
-          AND (:category IS NULL OR m.category = :category)
+          AND (:category IS NULL OR m.category = :category OR m.secondaryCategory = :category)
           AND (:unreadOnly = 0 OR m.isRead = 0)
         ORDER BY (p.pinnedAt IS NOT NULL) DESC, COALESCE(m.dateSent, m.timestamp) DESC, m.id DESC
         """,
@@ -222,7 +222,7 @@ interface MessageDao {
         SELECT m.threadId FROM messages m
         ${LatestPerThreadSql.JOIN_BY_RECEIVED}
         WHERE m.isArchived = 0
-          AND (:category IS NULL OR m.category = :category)
+          AND (:category IS NULL OR m.category = :category OR m.secondaryCategory = :category)
           AND (:unreadOnly = 0 OR m.isRead = 0)
         ORDER BY m.timestamp DESC
         """,
@@ -325,7 +325,7 @@ interface MessageDao {
         JOIN messages_fts ON m.id = messages_fts.rowid
         WHERE messages_fts MATCH :match
           AND m.deletedAt IS NULL
-          AND (:category IS NULL OR m.category = :category)
+          AND (:category IS NULL OR m.category = :category OR m.secondaryCategory = :category)
           AND (:cutoffMs IS NULL OR m.timestamp >= :cutoffMs)
         ORDER BY m.timestamp DESC
         """,
@@ -349,7 +349,7 @@ interface MessageDao {
         WHERE (m.id IN (SELECT rowid FROM messages_fts WHERE messages_fts MATCH :match)
                OR m.sender IN (:senders))
           AND m.deletedAt IS NULL
-          AND (:category IS NULL OR m.category = :category)
+          AND (:category IS NULL OR m.category = :category OR m.secondaryCategory = :category)
           AND (:cutoffMs IS NULL OR m.timestamp >= :cutoffMs)
         ORDER BY m.timestamp DESC
         """,

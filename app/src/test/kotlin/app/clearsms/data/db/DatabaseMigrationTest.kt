@@ -73,6 +73,27 @@ class DatabaseMigrationTest {
         }
     }
 
+    @Test
+    fun `migrate 24 to 25 adds nullable secondaryCategory keeping data`() {
+        helper.createDatabase(TEST_DB, 24).apply {
+            execSQL(
+                """
+                INSERT INTO messages (threadId, sender, normalizedSender, body, timestamp,
+                                      isRead, isArchived, category, isBlockedSender)
+                VALUES (1, 'AX-TEST', 'TEST', 'hello', 1000, 0, 0, 'IMPORTANT', 0)
+                """.trimIndent(),
+            )
+            close()
+        }
+
+        val db = helper.runMigrationsAndValidate(TEST_DB, 25, true)
+
+        db.query("SELECT COUNT(*) FROM messages WHERE secondaryCategory IS NULL").use { cursor ->
+            assertThat(cursor.moveToFirst()).isTrue()
+            assertThat(cursor.getInt(0)).isEqualTo(1)
+        }
+    }
+
     private companion object {
         const val TEST_DB = "migration-test.db"
     }

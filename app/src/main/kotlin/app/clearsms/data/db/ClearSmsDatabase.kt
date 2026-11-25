@@ -29,7 +29,7 @@ import java.time.ZoneId
         ThreadPinEntity::class,
         AttachmentEntity::class,
     ],
-    version = 24,
+    version = 25,
     exportSchema = true,
     autoMigrations = [
         // v1 -> v2: adds the (threadId, timestamp) index for paged queries.
@@ -151,6 +151,11 @@ import java.time.ZoneId
         // providers number rows independently. Pure addition: existing rows
         // get NULL, which the unique index exempts.
         AutoMigration(from = 23, to = 24),
+        // v24 -> v25: adds messages.secondaryCategory (nullable) - the fa
+        // fork's Ads-pill membership for MIXED bodies (a bill/transaction
+        // that also carries a marketing block, fa.7). Pure addition; every
+        // pre-upgrade row reads as single-category.
+//        AutoMigration(from = 24, to = 25),  [two-phase schema export]
     ],
 )
 @TypeConverters(Converters::class)

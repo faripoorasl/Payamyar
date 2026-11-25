@@ -46,6 +46,14 @@ data class MessageEntity(
     @ColumnInfo(defaultValue = "0") val isArchived: Boolean = false,
     val category: Category,
     val subCategory: SubCategory? = null,
+    /**
+     * Secondary pill membership (fa fork, fa.7): PROMOTIONAL for a MIXED
+     * body - a real bill / transaction that also carries a marketing block -
+     * so the row surfaces under the Ads pill in addition to [category].
+     * Null for every pure message. Nullable ADD COLUMN: covered by the
+     * 24 -> 25 auto-migration.
+     */
+    val secondaryCategory: Category? = null,
     val extractedOtp: String? = null,
     val extractedDataJson: String? = null,
     @ColumnInfo(defaultValue = "0") val isBlockedSender: Boolean = false,

@@ -12,4 +12,11 @@ data class CategorizationResult(
      */
     val typed: Map<String, ExtractedValue> = emptyMap(),
     val matchedRuleId: String? = null,
+    /**
+     * Secondary pill membership (fa fork, fa.7): set when a MIXED body - a
+     * real bill or transaction that ALSO carries a marketing block - must
+     * surface under the Ads pill in addition to its primary [category].
+     * Only [Category.PROMOTIONAL] today; null for every pure message.
+     */
+    val secondaryCategory: Category? = null,
 )
