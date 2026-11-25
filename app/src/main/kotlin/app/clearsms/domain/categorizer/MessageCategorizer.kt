@@ -23,8 +23,12 @@ import java.time.LocalDate
  * 2. bundled (builtin) rules,
  * 3. sender ID directory,
  * 4. content-based regex fallback (OTP / transaction / reminder / scam),
- * 5. contact lookup (contacts → PERSONAL),
- * 6. UNKNOWN.
+ * 5. UNKNOWN.
+ *
+ * fa.9: the contact decision is FIRST and absolute. Every message a
+ * contact sends is PERSONAL regardless of its content - an OTP, a
+ * transaction alert or a pitch forwarded by a contact stays personal -
+ * so no later stage ever re-classifies it.
  */
 class MessageCategorizer(
     private val ruleEngine: RuleEngine,
@@ -82,6 +86,14 @@ class MessageCategorizer(
         builtinRules: List<RuleDefinition>,
         anchor: LocalDate,
     ): CategorizationResult {
+        // fa.9: contacts are personal, content aside. Decided before the
+        // rules so neither a user rule, the directory, the parsers nor the
+        // scam heuristics can reclassify a contact's message - the user's
+        // instruction is that everything a contact sends is personal.
+        if (contactLookup.isContact(sender)) {
+            return CategorizationResult(category = Category.PERSONAL)
+        }
+
         ruleEngine.evaluate(userRules, sender, evalBody, anchor)?.let { return it }
         ruleEngine.evaluate(builtinRules, sender, evalBody, anchor)?.let { return it }
 
@@ -93,10 +105,6 @@ class MessageCategorizer(
         }
 
         contentFallback(sender, evalBody, anchor)?.let { return it }
-
-        if (contactLookup.isContact(sender)) {
-            return CategorizationResult(category = Category.PERSONAL)
-        }
 
         return CategorizationResult(category = Category.UNKNOWN)
     }

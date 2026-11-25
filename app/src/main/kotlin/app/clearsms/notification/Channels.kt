@@ -10,7 +10,19 @@ import app.clearsms.R
 /** Notification channel ids and one-shot channel registration. */
 object Channels {
     const val OTP = "otp"
-    const val MESSAGES = "messages"
+
+    /**
+     * Personal/important-message notifications (fa.9). Versioned like
+     * [PROMOTIONS]: the v0.x channel shipped as `messages` with
+     * IMPORTANCE_DEFAULT (silent banner). The user's fa.9 decision is that
+     * personal messages POP UP, so the replacement id is created
+     * IMPORTANCE_HIGH - re-creating `messages` with a higher importance is
+     * ignored, importance is user-owned once a channel exists. Users who
+     * prefer silence can demote messages_v2 in system settings.
+     */
+    const val MESSAGES = "messages_v2"
+
+    private const val LEGACY_MESSAGES = "messages"
 
     /**
      * Promotions category id.
@@ -47,7 +59,20 @@ object Channels {
      * do not come here at all: the flag routes to [SECURITY] first.
      */
     const val SPAM = "spam"
-    const val TRANSACTIONS = "transactions"
+    /**
+     * Parsed finance notifications (fa.9). Versioned like [PROMOTIONS]: the
+     * v0.x channel shipped as `transactions` with IMPORTANCE_DEFAULT and a
+     * comment that parsed transaction alerts "must not heads-up". The
+     * user's fa.9 decision overrides exactly that: bank transactions POP
+     * UP, so the replacement id is created IMPORTANCE_HIGH. The channel is
+     * one finance surface (transactions, balance alerts, bill reminders
+     * share it), so they all surface heads-up; a user who wants only the
+     * in-app surface demotes transactions_v2 or turns the finance toggle
+     * off in settings.
+     */
+    const val TRANSACTIONS = "transactions_v2"
+
+    private const val LEGACY_TRANSACTIONS = "transactions"
     const val SECURITY = "security"
     const val SUMMARY = "summary"
     const val SYNC = "sync"
@@ -61,6 +86,11 @@ object Channels {
         // genuinely start blocked; deleting the old one avoids a duplicate,
         // still-enabled Promotions entry in system settings.
         manager.deleteNotificationChannel(LEGACY_PROMOTIONS)
+        // fa.9 importance upgrades ship as new ids - the old channels are
+        // deleted so users aren't left with duplicate "Messages" and
+        // "Transactions" entries in system settings.
+        manager.deleteNotificationChannel(LEGACY_MESSAGES)
+        manager.deleteNotificationChannel(LEGACY_TRANSACTIONS)
         manager.createNotificationChannels(
             listOf(
                 // HIGH importance so OTPs show as heads-up notifications.
@@ -75,10 +105,12 @@ object Channels {
                     description = context.getString(R.string.channel_otp_desc)
                     lockscreenVisibility = Notification.VISIBILITY_PRIVATE
                 },
+                // HIGH (fa.9): personal messages POP UP - heads-up on every
+                // Android that supports it. See the [MESSAGES] version note.
                 NotificationChannel(
                     MESSAGES,
                     context.getString(R.string.channel_messages),
-                    NotificationManager.IMPORTANCE_DEFAULT,
+                    NotificationManager.IMPORTANCE_HIGH,
                 ).apply { description = context.getString(R.string.channel_messages_desc) },
                 // Promotions are OFF by default and controlled solely from
                 // Android's notification settings for the app - there is no
@@ -113,12 +145,13 @@ object Channels {
                     context.getString(R.string.channel_spam),
                     NotificationManager.IMPORTANCE_NONE,
                 ).apply { description = context.getString(R.string.channel_spam_desc) },
-                // DEFAULT (not HIGH) on purpose: parsed transaction alerts
-                // are informative, not urgent, and must not heads-up.
+                // HIGH (fa.9): bank transactions POP UP - the fa.0 decision
+                // ("informative, must not heads-up") is reversed by the
+                // user's explicit fa.9 request. See [TRANSACTIONS].
                 NotificationChannel(
                     TRANSACTIONS,
                     context.getString(R.string.channel_transactions),
-                    NotificationManager.IMPORTANCE_DEFAULT,
+                    NotificationManager.IMPORTANCE_HIGH,
                 ).apply { description = context.getString(R.string.channel_transactions_desc) },
                 NotificationChannel(
                     SECURITY,

@@ -60,7 +60,7 @@ import javax.inject.Singleton
  *
  * Notifications are grouped under one shade group so a burst of bank
  * messages collapses instead of spamming, on a dedicated DEFAULT-importance
- * "transactions" channel (deliberately not heads-up).
+ * "transactions" channel (heads-up since fa.9 - user decision).
  */
 @Singleton
 class TransactionNotifier
