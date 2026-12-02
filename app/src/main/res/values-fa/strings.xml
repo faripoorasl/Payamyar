@@ -201,7 +201,7 @@
     <string name="rules_import">درون‌ریزی قواعد</string>
     <string name="rules_export">برون‌بری قواعد</string>
     <string name="rules_share">اشتراک قواعد با سازنده</string>
-    <string name="rules_share_subject">همکاری در قواعد Clear SMS</string>
+    <string name="rules_share_subject">همکاری در قواعد پیام‌یار</string>
     <string name="rules_import_success">قواعد درون‌ریزی شد</string>
     <string name="rules_import_failed">این فایل یک سند قواعد معتبر نیست</string>
     <string name="rule_wizard_title">ساخت قاعده</string>
@@ -218,18 +218,18 @@
     <string name="rule_wizard_test_match">می‌گیرد ← %1$s %2$s</string>
     <string name="rule_wizard_test_no_match">نمی‌گیرد</string>
     <string name="rule_wizard_test_invalid">الگوی نامعتبر: %1$s</string>
-    <string name="onboarding_welcome_title">به Clear SMS خوش آمدی</string>
+    <string name="onboarding_welcome_title">به پیام‌یار خوش آمدی</string>
     <string name="onboarding_welcome_body">صندوق ورودی منظم. پیام‌ها دسته‌بندی می‌شوند، تراکنش‌ها ردیابی می‌شوند و رمزها بی‌درنگ دیده می‌شوند — همه روی همین گوشی. بدون سرور، بدون تبلیغ، بدون ردیابی.</string>
     <string name="onboarding_get_started">شروع کن</string>
     <string name="onboarding_permissions_title">مجوزها</string>
-    <string name="onboarding_permissions_body">Clear SMS برای مرتب‌سازی پیام‌ها به دسترسی پیامک، و برای شناختن آشنایانت به دسترسی مخاطبین نیاز دارد. هیچ چیزی از گوشی‌ات بیرون نمی‌رود.</string>
+    <string name="onboarding_permissions_body">پیام‌یار برای مرتب‌سازی پیام‌ها به دسترسی پیامک، و برای شناختن آشنایانت به دسترسی مخاطبین نیاز دارد. هیچ چیزی از گوشی‌ات بیرون نمی‌رود.</string>
     <string name="onboarding_grant_permissions">دادن مجوزها</string>
-    <string name="onboarding_default_sms_title">Clear SMS را پیامک پیش‌فرض کن</string>
-    <string name="onboarding_default_sms_body">برای دریافت و ارسال پیام‌ها، Clear SMS باید پیامک پیش‌فرض تو باشد. هر وقت بخواهی می‌توانی برگردانی.</string>
+    <string name="onboarding_default_sms_title">پیام‌یار را پیامک پیش‌فرض کن</string>
+    <string name="onboarding_default_sms_body">برای دریافت و ارسال پیام‌ها، پیام‌یار باید پیامک پیش‌فرض تو باشد. هر وقت بخواهی می‌توانی برگردانی.</string>
     <string name="onboarding_set_default">تنظیم به‌عنوان پیش‌فرض</string>
     <string name="onboarding_set_default_manual">تنظیم دستی از تنظیمات سیستم</string>
     <string name="onboarding_restricted_title">اندروید دسترسی این برنامه را محدود کرده</string>
-    <string name="onboarding_restricted_body">برنامه‌هایی که خارج از استور نصب می‌شوند تا وقتی خودتان تأیید نکنید مجوزهای پیامکی‌شان قفل است (همان پیام «App was denied access»). در تنظیمات ← برنامه‌ها ← Clear SMS روی منوی ⋮ در گوشهٔ بالا بزنید و «اجازهٔ تنظیمات محدودشده» (Allow restricted settings) را انتخاب کنید، بعد دوباره «تنظیم به‌عنوان پیش‌فرض» را امتحان کنید.</string>
+    <string name="onboarding_restricted_body">برنامه‌هایی که خارج از استور نصب می‌شوند تا وقتی خودتان تأیید نکنید مجوزهای پیامکی‌شان قفل است (همان پیام «App was denied access»). در تنظیمات ← برنامه‌ها ← پیام‌یار روی منوی ⋮ در گوشهٔ بالا بزنید و «اجازهٔ تنظیمات محدودشده» (Allow restricted settings) را انتخاب کنید، بعد دوباره «تنظیم به‌عنوان پیش‌فرض» را امتحان کنید.</string>
     <string name="onboarding_open_app_info">باز کردن صفحهٔ برنامه در تنظیمات</string>
     <string name="onboarding_sync_title">مرتب‌سازی صندوق ورودی</string>
     <string name="onboarding_sync_body">پیام‌های موجودت درون‌ریزی و دسته‌بندی می‌شوند. این کار در پس‌زمینه ادامه دارد.</string>
@@ -396,7 +396,7 @@
     <string name="settings_transaction_notifications">اعلان‌های تراکنش</string>
     <string name="settings_transaction_notifications_summary">به‌جای متن خام پیام، مبلغ تجزیه‌شده را نشان بده</string>
     <string name="settings_system_notifications">شخصی‌سازی اعلان‌ها</string>
-    <string name="settings_system_notifications_summary">تنظیمات اندروید برای Clear SMS باز می‌شود — صدا، لرزش و اهمیت هر دسته آنجاست</string>
+    <string name="settings_system_notifications_summary">تنظیمات اندروید برای پیام‌یار باز می‌شود — صدا، لرزش و اهمیت هر دسته آنجاست</string>
     <string name="settings_system_notifications_no_handler">این گوشی صفحه‌ای برای تنظیمات اعلان ندارد</string>
     <string name="settings_swipe_right">عملیات کشیدن به راست</string>
     <string name="settings_swipe_left">عملیات کشیدن به چپ</string>
@@ -477,8 +477,8 @@
     <string name="settings_section_support">پشتیبانی</string>
     <string name="settings_donate_paypal">پی‌پال</string>
     <string name="settings_donate_paypal_summary">اگر برنامه برایت مفید است، می‌توانی از طریق پی‌پال حمایت کنی</string>
-    <string name="settings_donate_upi">UPI</string>
-    <string name="settings_donate_upi_summary">حمایت از توسعه برنامه با پرداخت UPI</string>
+    <string name="settings_donate_upi">حمایت مالی</string>
+    <string name="settings_donate_upi_summary">اگر برنامه برایتان مفید است، می‌توانید توسعهٔ آن را با هدیه‌ای کوچک حمایت کنید (زرین‌پال)</string>
     <string name="settings_star_on_github">ستاره در گیت‌هاب</string>
     <string name="settings_star_on_github_summary">رایگان است و یک ثانیه طول می‌کشد — ستاره‌ها به دیگران برای پیدا کردن برنامه کمک می‌کند</string>
     <string name="settings_link_no_handler">برنامه‌ای برای باز کردن این پیوند پیدا نشد</string>
@@ -514,7 +514,7 @@
     <string name="settings_search_close">بستن جست‌وجو</string>
     <string name="settings_search_empty">تنظیمی با «%1$s» پیدا نشد</string>
     <string name="privacy_ondevice_title">همه پردازش روی دستگاه خودت انجام می‌شود</string>
-    <string name="privacy_ondevice_body">دسته‌بندی، استخراج رمز و تجزیه تراکنش‌ها تماماً روی همین گوشی اجرا می‌شود. Clear SMS سروری ندارد و در زمان اجرا هیچ تماس شبکه‌ای نمی‌زند. پیام‌هایت هرگز هیچ‌ج آپلود، اشتراک یا تحلیل نمی‌شوند.</string>
+    <string name="privacy_ondevice_body">دسته‌بندی، استخراج رمز و تجزیه تراکنش‌ها تماماً روی همین گوشی اجرا می‌شود. پیام‌یار سروری ندارد و در زمان اجرا هیچ تماس شبکه‌ای نمی‌زند. پیام‌هایت هرگز هیچ‌ج آپلود، اشتراک یا تحلیل نمی‌شوند.</string>
     <string name="privacy_no_network_title">بدون آمارگیری، بدون ردیابی، بدون تبلیغ</string>
     <string name="privacy_no_network_body">برنامه هیچ SDK آماری، گزارشگر خرابیِ ارسال‌کننده داده، چارچوب تبلیغاتی یا سرویس اختصاصی ندارد.</string>
     <string name="privacy_backups_title">پشتیبان‌ها مال خودت هستند</string>
@@ -623,7 +623,7 @@
     <string name="alerts_filter_bill">قبض</string>
     <string name="alerts_filter_subscription">اشتراک</string>
     <string name="alerts_filter_deposit">سپرده</string>
-    <string name="inbox_default_sms_banner">Clear SMS پیامک پیش‌فرض تو نیست — پیامک‌ها هنوز اینجا می‌رسند، اما MMS و صندوق کامل نقش پیش‌فرض می‌خواهند</string>
+    <string name="inbox_default_sms_banner">پیام‌یار پیامک پیش‌فرض تو نیست — پیامک‌ها هنوز اینجا می‌رسند، اما MMS و صندوق کامل نقش پیش‌فرض می‌خواهند</string>
     <string name="inbox_default_sms_dismiss">بستن</string>
     <string name="inbox_default_sms_open_settings">باز کردن تنظیمات</string>
     <string name="rule_wizard_title_edit">ویرایش قاعده</string>
@@ -649,7 +649,7 @@
     <string name="bin_delete_forever">حذف همیشگی</string>
     <string name="bin_empty_bin">خالی کردن سطل</string>
     <string name="bin_restored">پیام بازیابی شد</string>
-    <string name="bin_restored_app_only">فقط در Clear SMS بازیابی شد — بازنویسی در مخزن پیامک سیستم ممکن نشد</string>
+    <string name="bin_restored_app_only">فقط در پیام‌یار بازیابی شد — بازنویسی در مخزن پیامک سیستم ممکن نشد</string>
     <string name="bin_delete_forever_title">حذف همیشگی؟</string>
     <string name="bin_delete_forever_message">این پیام برای همیشه برداشته می‌شود. قابل بازگشت نیست.</string>
     <string name="bin_empty_confirm_title">سطل بازیافت خالی شود؟</string>
@@ -771,4 +771,5 @@
         <item quantity="one">%d مورد بایگانی شد</item>
         <item quantity="other">%d مورد بایگانی شد</item>
     </plurals>
+    <string name="launcher_label">پیام‌یار</string>
 </resources>

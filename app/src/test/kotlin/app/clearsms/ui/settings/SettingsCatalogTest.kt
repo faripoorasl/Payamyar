@@ -235,7 +235,7 @@ class SettingsCatalogTest {
         // The CATALOG keeps all three rows (PayPal is hidden at render time by
         // PAYPAL_DONATION_ENABLED, see the Support tests below); the free
         // GitHub star trails the two payment rows.
-        assertThat(bySection["Support"]).containsExactly("UPI", "Paypal", "Star on GitHub").inOrder()
+        assertThat(bySection["Support"]).containsExactly("Support Payamyar", "Paypal", "Star on GitHub").inOrder()
         // Permissions, Privacy policy and Licenses moved INSIDE About, after
         // the two rows that were already there; the diagnostic-log report
         // sits between them, next to Source code (the other row about the
@@ -307,7 +307,7 @@ class SettingsCatalogTest {
                 "Default Finance filter",
                 "Source code",
                 "Paypal",
-                "UPI",
+                "Support Payamyar",
                 "Back up settings",
                 "Restore settings",
                 // Messages section, right after Archived: the recycle bin
@@ -498,7 +498,7 @@ class SettingsCatalogTest {
     @Test
     fun `search over the catalog finds every Support row`() {
         assertThat(search("paypal")).containsExactly(SettingsItem.PAYPAL)
-        assertThat(search("upi")).contains(SettingsItem.UPI)
+        assertThat(search("payamyar")).contains(SettingsItem.UPI)
         assertThat(search("star github")).containsExactly(SettingsItem.STAR_ON_GITHUB)
     }
 
@@ -524,7 +524,7 @@ class SettingsCatalogTest {
     }
 
     @Test
-    fun `Support shows UPI and Star on GitHub and NOT PayPal while the flag is off`() {
+    fun `Support shows the donate row and Star on GitHub and NOT PayPal while the flag is off`() {
         // The shipped state: the constant is off, so the default argument
         // hides PayPal without any user-visible explanation.
         assertThat(PAYPAL_DONATION_ENABLED).isFalse()
@@ -535,7 +535,7 @@ class SettingsCatalogTest {
     }
 
     @Test
-    fun `flipping the PayPal flag back restores the row between UPI and Star on GitHub`() {
+    fun `flipping the PayPal flag back restores the donate row between Support and Star on GitHub`() {
         // Re-enabling is a one-line change of PAYPAL_DONATION_ENABLED; this
         // pins that the disabled path has not rotted (row, string, URL intact).
         assertThat(supportRows(paypalEnabled = true))
@@ -589,7 +589,7 @@ class SettingsCatalogTest {
         assertThat(sourceBranch).contains("R.string.url_source_code")
         // The resource is the repository, and it resolves through ExternalLinks
         // like every other link row (snackbar, not crash, when nothing handles it).
-        assertThat(context.getString(R.string.url_source_code)).isEqualTo("https://github.com/itsluminous/ClearSMS")
+        assertThat(context.getString(R.string.url_source_code)).isEqualTo("https://github.com/faripoorasl/Payamyar")
         assertThat(context.resources.getIdentifier("url_star_on_github", "string", context.packageName)).isEqualTo(0)
     }
 

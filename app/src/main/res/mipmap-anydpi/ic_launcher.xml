@@ -1,37 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Legacy (pre-API 26) launcher icon: teal seed disc carrying the outlined
-     bubble mark. Uses a flat low-alpha fill instead of a gradient because
-     VectorDrawable gradients require API 24 and minSdk is 23. -->
+<!-- Legacy (pre-API 26) launcher icon for Payamyar: indigo seed disc carrying
+     the solid bubble mark with its three sorted message lines. Uses flat
+     fills only because VectorDrawable gradients require API 24 and minSdk
+     is 23. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
     <path
-        android:fillColor="#FF006A60"
+        android:fillColor="#FF4F46E5"
         android:pathData="M54,54 m-50,0 a50,50 0 1 1 100,0 a50,50 0 1 1 -100,0" />
     <path
-        android:fillColor="#2EFFFFFF"
-        android:pathData="M43,36 h22 a9,9 0 0 1 9,9 v12 a9,9 0 0 1 -9,9 H47 l-9.3,8.2 q-2.3,2 -3.7,-0.8 V45 a9,9 0 0 1 9,-9 z" />
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M47.5,36 H66.5 A10,10 0 0 1 76.5,46 V58 A10,10 0 0 1 66.5,68 H54 L43.8,77.1 Q41,79.4 39.2,76.9 A2.8,2.8 0 0 1 37.5,74.6 V46 A10,10 0 0 1 47.5,36 Z" />
     <path
-        android:strokeColor="#FFFFFFFF"
-        android:strokeWidth="7"
-        android:strokeLineJoin="round"
-        android:fillColor="#00000000"
-        android:pathData="M43,36 h22 a9,9 0 0 1 9,9 v12 a9,9 0 0 1 -9,9 H47 l-9.3,8.2 q-2.3,2 -3.7,-0.8 V45 a9,9 0 0 1 9,-9 z" />
-    <path
-        android:strokeColor="#FFFFFFFF"
+        android:strokeColor="#FF4F46E5"
         android:strokeWidth="5"
         android:strokeLineCap="round"
-        android:pathData="M42,44 h24" />
+        android:pathData="M44,45.5 h20" />
     <path
-        android:strokeColor="#FFFFFFFF"
+        android:strokeColor="#FF4F46E5"
         android:strokeWidth="5"
         android:strokeLineCap="round"
-        android:pathData="M42,52 h17" />
+        android:pathData="M44,52.5 h13" />
     <path
-        android:strokeColor="#FFC5CAE9"
+        android:strokeColor="#FFFFC53D"
         android:strokeWidth="5"
         android:strokeLineCap="round"
-        android:pathData="M42,60 h10" />
+        android:pathData="M44,59.5 h6.5" />
 </vector>

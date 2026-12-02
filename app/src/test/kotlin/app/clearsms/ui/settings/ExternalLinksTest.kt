@@ -28,7 +28,7 @@ class ExternalLinksTest {
     fun `source code row builds a browser view intent from the string resource`() {
         val intent = ExternalLinks.intent(context.getString(R.string.url_source_code))
         assertThat(intent.action).isEqualTo(Intent.ACTION_VIEW)
-        assertThat(intent.dataString).isEqualTo("https://github.com/itsluminous/ClearSMS")
+        assertThat(intent.dataString).isEqualTo("https://github.com/faripoorasl/Payamyar")
     }
 
     @Test
@@ -39,18 +39,18 @@ class ExternalLinksTest {
     }
 
     @Test
-    fun `upi row builds a upi pay intent from the string resource`() {
+    fun `donate row builds a browser view intent from the string resource`() {
         val intent = ExternalLinks.intent(context.getString(R.string.url_donate_upi))
         assertThat(intent.action).isEqualTo(Intent.ACTION_VIEW)
-        assertThat(intent.data?.scheme).isEqualTo("upi")
-        assertThat(intent.dataString).isEqualTo("upi://pay?pa=electricprakash@axisb&cn=ClearSMS")
+        assertThat(intent.data?.scheme).isEqualTo("https")
+        assertThat(intent.dataString).isEqualTo("https://zarinp.al/payamyar")
     }
 
     @Test
     fun `version row builds the release notes url from the build versionName`() {
         val url = context.getString(R.string.url_release_notes, BuildConfig.VERSION_NAME)
         assertThat(url)
-            .isEqualTo("https://github.com/itsluminous/ClearSMS/releases/tag/v${BuildConfig.VERSION_NAME}")
+            .isEqualTo("https://github.com/faripoorasl/Payamyar/releases/tag/v${BuildConfig.VERSION_NAME}")
         // The placeholder must be fully consumed - never a literal %1$s in the link.
         assertThat(url).doesNotContain("%")
         assertThat(BuildConfig.VERSION_NAME).isNotEmpty()

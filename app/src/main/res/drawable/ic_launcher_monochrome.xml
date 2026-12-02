@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Monochrome launcher layer for Android 13+ themed icons: the same outlined
-     bubble and three staggered lines as the foreground, in a single solid
-     color with no gradients (the system applies its own tint). -->
+<!-- Monochrome (themed icon) variant of the Payamyar mark: the same bubble
+     and sorted lines rendered as white strokes only. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
@@ -9,23 +8,23 @@
     android:viewportHeight="108">
     <path
         android:strokeColor="#FFFFFFFF"
-        android:strokeWidth="7"
+        android:strokeWidth="6"
         android:strokeLineJoin="round"
         android:fillColor="#00000000"
-        android:pathData="M43,36 h22 a9,9 0 0 1 9,9 v12 a9,9 0 0 1 -9,9 H47 l-9.3,8.2 q-2.3,2 -3.7,-0.8 V45 a9,9 0 0 1 9,-9 z" />
+        android:pathData="M47.5,36 H66.5 A10,10 0 0 1 76.5,46 V58 A10,10 0 0 1 66.5,68 H54 L43.8,77.1 Q41,79.4 39.2,76.9 A2.8,2.8 0 0 1 37.5,74.6 V46 A10,10 0 0 1 47.5,36 Z" />
     <path
         android:strokeColor="#FFFFFFFF"
         android:strokeWidth="5"
         android:strokeLineCap="round"
-        android:pathData="M42,44 h24" />
+        android:pathData="M44,45.5 h20" />
     <path
         android:strokeColor="#FFFFFFFF"
         android:strokeWidth="5"
         android:strokeLineCap="round"
-        android:pathData="M42,52 h17" />
+        android:pathData="M44,52.5 h13" />
     <path
         android:strokeColor="#FFFFFFFF"
         android:strokeWidth="5"
         android:strokeLineCap="round"
-        android:pathData="M42,60 h10" />
+        android:pathData="M44,59.5 h6.5" />
 </vector>

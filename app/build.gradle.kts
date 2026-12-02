@@ -27,11 +27,11 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "app.clearsms"
+        applicationId = "ir.payamyar.app"
         minSdk = 23
         targetSdk = 35
-        versionCode = 84
-        versionName = "0.29.2-fa.9"
+        versionCode = 1
+        versionName = "1.1.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -213,7 +213,7 @@ androidComponents {
         variant.outputs.forEach { output ->
             (output as? com.android.build.api.variant.impl.VariantOutputImpl)
                 ?.outputFileName
-                ?.set("ClearSMS$suffix.apk")
+                ?.set("Payamyar$suffix.apk")
         }
     }
 }

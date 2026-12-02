@@ -69,3 +69,31 @@ and distribution of the files, not the marks themselves. The marks remain
 the property of their owners and are bundled solely to identify message
 senders in the user's own inbox - never for endorsement, and never
 fetched over the network at runtime.
+
+--------------------------------------------------------------------------
+
+Payamyar (Persian edition) fork notice
+Copyright 2026 Fariborz (faripoorasl)
+
+This distribution is a modified fork of Clear SMS, licensed under the
+Apache License 2.0 (see LICENSE). Modifications include: rebranding
+(name, launcher icon, application identity ir.payamyar.app), full
+Persian localization, content-based promotion classification with
+Persian-market rules, contact-first personal categorization, heads-up
+popups for personal and banking messages, a mark-all-as-read action,
+and bilingual (Persian/English) documentation. The complete change list
+is documented in CHANGES.md at the repository root. All copyright,
+patent, trademark and attribution notices from the original work,
+including the two MIT notices above, are retained.
+
+---
+
+یادداشت نسخهٔ فارسی «پیام‌یار»
+
+این توزیع، نسخهٔ تغییر‌یافته‌ای از Clear SMS است که تحت لایسنس Apache 2.0
+منتشر می‌شود. تغییرات شامل ریبرند (نام، آیکون، شناسهٔ برنامه)، فارسی‌سازی
+کامل رابط کاربری، دسته‌بندی محتوامحور تبلیغات برای پیامک‌های ایرانی،
+اولویت مخاطبین در دستهٔ شخصی، پاپ‌آپ پیام‌های شخصی و تراکنش‌های بانکی،
+دکمهٔ علامت‌گذاری همه به‌عنوان خوانده‌شده و مستندات دوزبانه است. فهرست
+کامل تغییرات در CHANGES.md آمده و همهٔ یادکردهای اصلی، از جمله دو
+اتریبیوشن MIT بالا، حفظ شده‌اند.

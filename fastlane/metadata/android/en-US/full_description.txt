@@ -1,38 +1,59 @@
-Clear SMS is an open-source, privacy-first SMS app that automatically organizes your inbox - completely offline, on your device.
+پیام‌یار — پیام‌رسان هوشمند، آفلاین و متن‌باز برای اندروید
 
-<b>Smart inbox</b><ul>
-<li>Messages are automatically sorted into Important, Promotional, Personal, OTP and Unknown using a transparent, regex-based rules engine - no ML black box, every rule is human-readable JSON you can inspect and edit.</li>
-<li>390+ community-maintained rules plus a 715k sender-ID directory.</li>
-<li>Full-text search with category and time filters, heuristic scam-awareness flagging.</li>
+<b>صندوق پیام هوشمند</b>
+پیام‌ها به‌طور خودکار در دسته‌های «مهم»، «تبلیغات»، «شخصی»، «OTP» و «نامشخص» مرتب می‌شوند. موتور دسته‌بندی شفاف و قاعده‌محور است؛ هیچ جعبه‌سیاهی در کار نیست و همهٔ قواعد JSON خوانا و قابل‌ویرایش‌اند.
+<ul>
+<li>تشخیص تبلیغات بر پایهٔ خودِ متن پیام (نه شمارهٔ فرستنده) — پیام ترکیبیِ «قبض + تبلیغ» به دو دستهٔ درست تقسیم می‌شود.</li>
+<li>پیام‌های مخاطبین همیشه در دستهٔ «شخصی» می‌نشینند، بدون توجه به محتوا.</li>
+<li>پاپ‌آپ فوری برای پیام‌های شخصی و تراکنش‌های بانکی.</li>
+<li>بیش از ۳۹۰ قاعدهٔ مشارکتی به‌همراه دایرکتوری ۷۱۵هزار شناسهٔ فرستنده و جست‌وجوی متنی کامل.</li>
 </ul>
 
-<b>Finance dashboard</b><ul>
-<li>Debit/credit transactions are extracted from bank SMS into accounts, credit cards and spend summaries with hand-rolled charts.</li>
-<li>Balance tracking with an optional biometric balance lock.</li>
+<b>داشبورد مالی</b>
+تراکنش‌های واریز و برداشت از پیامک بانکی استخراج و به حساب‌ها، کارت‌ها و خلاصهٔ هزینه‌ها تبدیل می‌شود — با نمودارهای کاملاً محلی و قفل اثرانگشتی برای نمایش موجودی.
+
+<b>قبض‌ها و هشدارها</b>
+سررسید قبض، قسط، بیمه و کارت اعتباری در یک نمای یکپارچه؛ به‌همراه سفرهای قطار و هواپیما و پیگیری مرسولات.
+
+<b>پیام‌رسانی کامل</b>
+ارسال و دریافت SMS و MMS (با فشرده‌سازی تصویر روی دستگاه)، پاسخ سریع، و دکمهٔ «علامت‌گذاری همه به‌عنوان خوانده‌شده».
+
+<b>فارسی و راست‌به‌چپ</b>
+ترجمهٔ کامل فارسی، انتخابگر زبان درون‌برنامه‌ای (فارسی/انگلیسی/سیستم) و پشتیبانی کامل RTL.
+
+<b>حریم خصوصی واقعی</b>
+دسته‌بندی، استخراج OTP و تحلیل تراکنش‌ها کاملاً روی همین گوشی انجام می‌شود. پیام‌یار هیچ سروری ندارد، مجوز اینترنت نمی‌خواهد و در زمان اجرا هیچ تماس شبکه‌ای نمی‌زند؛ پیام‌های شما هرگز بارگذاری یا به‌اشتراک گذاشته نمی‌شوند.
+
+<b>حمایت مالی</b>
+اگر پیام‌یار برایتان مفید است، می‌توانید توسعهٔ آن را از طریق زرین‌پال حمایت کنید: https://zarinp.al/payamyar
+
+---
+
+Payamyar — a smart, offline, open-source SMS app for Android
+
+<b>Smart inbox</b>
+Messages are automatically sorted into Important, Promotional, Personal, OTP and Unknown using a transparent, rule-based engine - no black box, every rule is human-readable JSON you can inspect and edit.
+<ul>
+<li>Promotions are detected from the message content, not the sender number - a bill+ad combo message splits into its two right categories.</li>
+<li>Phone-book contacts always land in Personal, regardless of content.</li>
+<li>Heads-up popups for personal messages and bank transactions.</li>
+<li>390+ community rules plus a 715k sender-ID directory and full-text search.</li>
 </ul>
 
-<b>Bills and alerts</b><ul>
-<li>Upcoming bills, autopay, insurance and credit-card due dates in one Alerts view.</li>
-<li>Train and flight journeys, package deliveries with courier and tracking id.</li>
-</ul>
+<b>Finance dashboard</b>
+Debit/credit transactions are extracted from bank SMS into accounts, cards and spend summaries - with fully local charts and an optional biometric balance lock.
 
-<b>Messaging</b><ul>
-<li>Full SMS send and receive (default-SMS-app role), MMS send and receive with on-device image compression.</li>
-<li>Dual-SIM support, message scheduling, drafts, delivery reports, pinned conversations.</li>
-<li>Recycle bin with 30-day retention, undo for delete and archive, blocked senders and keywords.</li>
-</ul>
+<b>Bills and alerts</b>
+Upcoming bills, installments, insurance and credit-card due dates in one view, plus train/flight journeys and parcel tracking.
 
-<b>OTP handling</b><ul>
-<li>Big, copyable OTP notifications, optional auto-copy and configurable auto-delete.</li>
-</ul>
+<b>Full messaging</b>
+SMS and MMS send/receive with on-device image compression, quick reply, and a Mark-all-as-read button.
 
-<b>Private by design</b><ul>
-<li>No INTERNET permission - no servers, no telemetry, no analytics, no trackers.</li>
-<li>No Firebase, no Play Services - pure AOSP compatible.</li>
-<li>Local backup and restore for messages and settings; your data never leaves your device.</li>
-<li>The only network activity is the Android system's own MMS transaction with your carrier - inherent to how MMS works.</li>
-</ul>
+<b>Persian and RTL</b>
+100% Persian translation, an in-app language picker (Persian / English / system) and full RTL support.
 
-<b>Material You</b> - dynamic color on Android 12+, light/dark/system themes.
+<b>Real privacy</b>
+Categorization, OTP extraction and transaction parsing run entirely on this phone. Payamyar has no servers, requests no INTERNET permission and makes no network calls at runtime; your messages are never uploaded or shared.
 
-Categorization rules are maintained by the community and bundled into every release. Contribute rules or report gaps at the project repository.
+<b>Donate</b>
+If Payamyar is useful to you, you can support its development via ZarinPal: https://zarinp.al/payamyar

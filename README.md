@@ -1,237 +1,166 @@
-# Clear SMS
+# پیام‌یار — Payamyar
 
-[![Android CI](https://github.com/itsluminous/ClearSMS/actions/workflows/android.yml/badge.svg)](https://github.com/itsluminous/ClearSMS/actions/workflows/android.yml)
-[![Latest release](https://img.shields.io/github/v/release/itsluminous/ClearSMS?sort=semver)](https://github.com/itsluminous/ClearSMS/releases/latest)
-[![F-Droid](https://img.shields.io/f-droid/v/app.clearsms?logo=f-droid&color=1976d2)](https://f-droid.org/packages/app.clearsms/)
-[![Downloads](https://img.shields.io/github/downloads/itsluminous/ClearSMS/total?logo=github&label=downloads&color=success)](https://github.com/itsluminous/ClearSMS/releases)
-[![Rules](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fitsluminous%2FClearSMS%2Fmain%2Fapp%2Fsrc%2Fmain%2Fassets%2Fdefault_rules.json&query=%24.rules.length&label=rules&color=teal)](rules/)
-[![Stars](https://img.shields.io/github/stars/itsluminous/ClearSMS?style=flat&color=gold)](https://github.com/itsluminous/ClearSMS/stargazers)
-[![Forks](https://img.shields.io/github/forks/itsluminous/ClearSMS?style=flat&color=blue)](https://github.com/itsluminous/ClearSMS/forks)
+<div dir="rtl">
 
-**Clear SMS** is an open-source, privacy-first SMS app for Android that automatically
-organizes your inbox. It categorizes messages (Important / Promotional / Personal / OTP / Spam),
-extracts transactions into a personal finance dashboard, surfaces bill reminders, and
-handles OTPs intelligently - all completely offline, on your device.
+[![CI](https://github.com/faripoorasl/Payamyar/actions/workflows/android.yml/badge.svg)](https://github.com/faripoorasl/Payamyar/actions/workflows/android.yml)
+[![Latest release](https://img.shields.io/github/v/release/faripoorasl/Payamyar?sort=semver)](https://github.com/faripoorasl/Payamyar/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/faripoorasl/Payamyar/total?logo=github&label=downloads&color=success)](https://github.com/faripoorasl/Payamyar/releases)
+[![Stars](https://img.shields.io/github/stars/faripoorasl/Payamyar?style=flat&color=gold)](https://github.com/faripoorasl/Payamyar/stargazers)
 
-<a href="https://github.com/itsluminous/ClearSMS/releases/latest">
-  <img alt="Get it on GitHub" height="80"
+<p align="center">
+  <img width="240" alt="دریافت از گیت‌هاب"
        src="docs/badges/get-it-on-github.png" />
-</a>
-<a href="https://f-droid.org/packages/app.clearsms/">
-  <img alt="Get it on F-Droid" height="80"
-       src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png" />
-</a>
-<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22app.clearsms%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fitsluminous%2FClearSMS%22%2C%22author%22%3A%22itsluminous%22%2C%22name%22%3A%22Clear%20SMS%22%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%7D%22%7D">
-  <img alt="Get it on Obtainium" height="80"
+&nbsp;
+  <img width="240" alt="دریافت با Obtainium"
        src="docs/badges/get-it-on-obtainium.png" />
-</a>
+</p>
 
-## Screenshots
+**پیام‌یار** یک پیام‌رسان پیامکِ هوشمند، کاملاً آفلاین و متن‌باز برای اندروید است که صندوق پیام‌های شما را خودکار مرتب می‌کند: پیام‌های شخصی، تراکنش‌های بانکی، قبض‌ها، کدهای یک‌بارمصرف (OTP) و تبلیغات را دسته‌بندی می‌کند، تراکنش‌ها را به یک داشبورد مالی شخصی تبدیل می‌کند و یادآور قبض‌ها را نشان می‌دهد — همهٔ این‌ها روی خود گوشی و بدون ارسال حتی یک بایت داده به بیرون.
 
-| Smart inbox | Finance | Alerts |
-| :---: | :---: | :---: |
-| ![Inbox](docs/screenshots/inbox.png) | ![Finance dashboard](docs/screenshots/finance.png) | ![Alerts](docs/screenshots/alerts.png) |
+این پروژه، نسخهٔ شخصی‌سازی‌شدهٔ فارسیِ پروژهٔ متن‌باز [Clear SMS](https://github.com/itsluminous/ClearSMS) است که تحت لایسنس Apache 2.0 منتشر می‌شود؛ فهرست کامل تغییرات نسبت به نسخهٔ اصلی در فایل [CHANGES.md](CHANGES.md) آمده است.
 
-| Account detail | Settings | Search |
-| :---: | :---: | :---: |
-| ![Account detail](docs/screenshots/account-detail.png) | ![Settings](docs/screenshots/settings.png) | ![Search](docs/screenshots/search.png) |
+| ![صندوق پیام](docs/screenshots/inbox.png) | ![داشبورد مالی](docs/screenshots/finance.png) | ![هشدارها](docs/screenshots/alerts.png) |
+| --- | --- | --- |
+| ![جزئیات حساب](docs/screenshots/account-detail.png) | ![تنظیمات](docs/screenshots/settings.png) | ![جستجو](docs/screenshots/search.png) |
+| ![اعلان تراکنش](docs/screenshots/notifications.png) | ![اعلان OTP](docs/screenshots/otp-notification.png) | ![قفل اثر انگشتی](docs/screenshots/balance-lock.png) |
+| ![حالت تاریک](docs/screenshots/dark-inbox.png) | | |
 
-| Parsed notifications | OTP notification | Balance lock | Dark theme |
-| :---: | :---: | :---: | :---: |
-| ![Parsed transaction notifications](docs/screenshots/notifications.png) | ![OTP notification](docs/screenshots/otp-notification.png) | ![Biometric balance lock](docs/screenshots/balance-lock.png) | ![Dark theme](docs/screenshots/dark-inbox.png) |
+## ✨ ویژگی‌ها
 
-## Features
+- **صندوق پیام هوشمند** — پیام‌ها به‌طور خودکار در دسته‌های «مهم»، «تبلیغات»، «شخصی»، «OTP» و «نامشخص» مرتب می‌شوند. موتور دسته‌بندی شفاف و مبتنی بر قاعده است؛ هیچ جعبه‌سیاهی در کار نیست و همهٔ قواعد به‌صورت JSON خوانا و قابل‌ویرایش‌اند. برای پیامک‌های ایرانی، تشخیص بر پایهٔ خودِ متن پیام انجام می‌شود: تبلیغات (تخفیف، بستهٔ اینترنت، لینک‌های کوتاه و...) جدا می‌شوند و اگر یک پیام هم‌زمان قبض و تبلیغ باشد، هر بخش به دستهٔ خودش می‌رود.
+- **پیام‌های مخاطبین همیشه شخصی‌اند** — هر پیامی که از مخاطبین دفترچهٔ تلفن برسد، فارغ از محتوایش، در دستهٔ «شخصی» قرار می‌گیرد.
+- **پاپ‌آپ پیام‌های مهم** — پیام‌های شخصی و تراکنش‌های بانکی به‌صورت اعلان فوری (heads-up) روی صفحه نمایش داده می‌شوند.
+- **داشبورد مالی** — تراکنش‌های واریز و برداشت از پیامک بانکی استخراج و به حساب‌ها، کارت‌ها و خلاصهٔ هزینه‌ها تبدیل می‌شود، با نمودارهای کاملاً محلی.
+- **قبض‌ها و هشدارها** — سررسید قبض، قسط، بیمه و کارت اعتباری در یک نمای «هشدارها» جمع می‌شود؛ به‌همراه سفرهای قطار و هواپیما و وضعیت مرسولات پستی.
+- **پیام‌رسانی کامل** — ارسال و دریافت SMS و MMS (با فشرده‌سازی تصویر روی دستگاه)، پاسخ سریع، و ارسال مجدد پیامک‌ها به برنامهٔ پیام‌رسان سیستم در صورت نیاز.
+- **دکمهٔ «علامت‌گذاری همه به‌عنوان خوانده‌شده»** — درست مثل Google Messages، با یک لمس همهٔ پیام‌ها خوانده می‌شوند.
+- **رابط کاربری کاملاً فارسی** — ترجمهٔ ۱۰۰ درصدی فارسی، انتخاب زبان درون‌برنامه‌ای (فارسی / انگلیسی / پیش‌فرض سیستم) و پشتیبانی کامل از راست‌به‌چپ.
+- **حریم خصوصی واقعی** — بدون مجوز اینترنت، بدون Firebase، بدون سرویس‌های گوگل؛ هیچ داده‌ای از گوشی خارج نمی‌شود.
+- **بکاپ و بازیابی** — پشتیبان‌گیری و بازیابی تنظیمات و داده‌ها به‌صورت فایل، کاملاً محلی.
 
-- **Smart inbox** - messages are automatically sorted into Important, Promotional,
-  Personal, Unknown, OTP, and Spam using a transparent, regex-based rules engine (no ML black box).
-- **MMS receive & send** - picture messages download automatically and can be
-  sent from the compose bar (attach from the photo picker, camera, or any
-  file; images are compressed to carrier limits on-device). MMS already on
-  the phone is imported too - received and sent - so picture messages that
-  arrived, or that you sent from another app, before Clear SMS became your
-  default app still show up. Both directions
-  ride the Android system's MMS service, over the carrier network only - see
-  Privacy Principles. Image bubbles, a full-screen viewer, and attachment
-  files stored app-privately. You can also share an image straight from your
-  gallery into a new message. Where a carrier has switched MMS off entirely,
-  the compose bar's "+" menu drops its attachment rows rather than offering
-  a send that can only fail (its insert-a-contact row stays, since that is
-  text). Group MMS is attributed to its sender; a
-  dedicated group-conversation UI is not built yet, and MMS delivery reports
-  are not supported (sent messages cap at "Sent").
-- **Finance dashboard** - debit/credit transactions are extracted from bank SMS into
-  accounts, credit cards, and spend summaries with hand-rolled Compose charts.
-- **Bills & reminders** - upcoming bills and payment due dates in one Alerts view.
-- **OTP handling** - big, copyable OTP notifications, optional auto-copy, and
-  configurable auto-delete (24h / 3d / 7d / never).
-- **Scam awareness** - heuristic flagging of likely scam/fraud messages.
-- **Material You** - dynamic color on Android 12+, with a curated teal/indigo palette
-  on older devices. Light, dark, and system themes.
-- **Community rules** - categorization rules are plain JSON, bundled with the app and
-  maintained by the community in this repository.
+## 📲 دانلود و نصب
 
-## Feature checklist
+۱. آخرین APK را از صفحهٔ [Releases](https://github.com/faripoorasl/Payamyar/releases) دانلود کنید (فایل `Payamyar-x.y.z.apk`).
+۲. روی اندروید ۶ به بالا اجرا می‌شود؛ روی **گلکسی A05s با اندروید ۱۳ و ۱۴** آزمایش شده است. APK از نوع universal است و روی همهٔ معماری‌ها (arm64-v8a و...) نصب می‌شود.
+۳. برای نصب، اجازهٔ «نصب برنامه‌های ناشناس» را به مرورگر یا فایل‌منیجر خود بدهید.
+۴. هنگام نخستین اجرا، برنامه را به‌عنوان **پیام‌رسان پیش‌فرض** تنظیم کنید تا دریافت و ارسال پیام درست کار کند.
+۵. نکتهٔ سامسونگ: اگر پیام «App was denied access» دیدید، به «تنظیمات ← برنامه‌ها ← پیام‌یار» بروید، از منوی ⋮ گزینهٔ **Allow restricted settings** را فعال کنید و دوباره «تنظیم به‌عنوان پیش‌فرض» را بزنید.
+۶. اگر پیش‌تر نسخهٔ دیگری از ClearSMS یا پیام‌یار را نصب داشته‌اید: نسخهٔ 1.1.1 با شناسهٔ تازه (`ir.payamyar.app`) منتشر شده و می‌تواند کنار نسخهٔ قبلی نصب شود. برای انتقال داده‌ها، در برنامهٔ قبلی از **تنظیمات ← پشتیبان‌گیری** فایل پشتیبان بسازید و در پیام‌یار با **بازیابی** آن را برگردانید. سپس نسخهٔ قبلی را حذف کنید.
 
-Everything shipped, and what's on the roadmap:
+## 🔄 تغییرات نسبت به نسخهٔ اصلی
 
-**Messaging**
-- [x] SMS send & receive (default-SMS-app role, catch-up import when the role is regained)
-- [x] MMS receive (auto-download, image bubbles, full-screen viewer, retry on failure), including a catch-up import of MMS already on the phone - messages that arrived before Clear SMS became the default app, or while another app held the role, are read out of the shared system store with their text and images. MMS *sent* from another app are imported too, as your own messages, shown as Sent (no delivery report exists for them, so Delivered is never claimed); drafts, queued and failed sends are left alone
-- [x] Photo / Camera / Any file hidden from the compose bar's "+" menu on a SIM whose carrier config says MMS is switched off, so an attachment is never offered where it can only fail
-- [x] Insert a contact as plain text: "+" → Contact opens the system's own phone-number picker and puts "Name: number" into the message at the cursor (no vCard, no MMS; works whether or not the carrier supports MMS, and the name goes through "strip accents" like any typed text)
-- [x] Turn off sending picture messages yourself (Settings → Messages → Send picture messages) - for a carrier that has dropped MMS without saying so in its config; receiving is unaffected
-- [x] MMS send (photo picker / camera / any file, SIM-aware; images are compressed on-device to fit the sending SIM's carrier size limit, and anything that still will not fit is refused before the carrier is ever contacted)
-- [x] Dual-SIM (per-recipient SIM memory, SIM tags on messages); the compose bar shows the slot that will send, long-press names it, and it takes the system's own SIM colour where that stays legible
-- [x] Message scheduling (long-press Send; survives reboots)
-- [x] Optional delay before sending, with a Cancel that puts the text back for editing (off by default; survives the app being killed)
-- [x] Opens `sms:`, `smsto:`, `mms:` and `mmsto:` links from other apps, with recipient and body prefilled
-- [x] Per-thread drafts with inbox preview
-- [x] A recipient who already has a conversation opens it: picking them from the suggestions pushes their thread over the composer (Back returns to the composer with everything still in it), and arriving with them prefilled - the contacts app's own message shortcut, an `sms:` link - replaces the composer with their thread. Typed text and attached images travel along, shown in the thread's compose bar without becoming its saved draft until edited. A recipient with no history stays on the compose screen
-- [x] The optional send delay applies wherever a message is sent - the new-message screen and a conversation share one send path - and its Cancel bar follows the message into the thread it created
-- [x] Expand the compose box to fill the screen for long messages (both the standalone composer and a conversation)
-- [x] Delivery status: Sending / Sent / Delivered (real reports only) / Not sent + retry (a failed MMS says why in the phone's own terms - no MMS connection, carrier MMS settings missing, refused by the carrier; a failed SMS says when the phone had no service, or when the phone's own premium-short-code guard blocked the send - and the diagnostic report records the raw platform result code); a single tick on sent and a double tick on delivered bubbles (never on failed, in-flight, scheduled or MMS-delivered), each announced to screen readers
-- [x] Share & forward selected messages; share text or images from other apps into a new message
-- [x] Selection bar with Copy, Delete, More details and Forward/Share, in an order you can rearrange (Settings → Messages → Message action order)
-- [x] Per-message details (type, to/from, sent & received time - the Sent row is omitted when the network reported no sent time - delivery time when a real report exists, a plain "Yes" when a report exists but no time was recorded, and failure reason)
-- [x] Replies to numeric short codes (the "reply WEITER to re-enable data" case); a short code you saved as a contact opens the composer directly, and an alphanumeric sender id explains that the phone cannot address a reply to a name instead of pretending the sender refuses them
-- [x] Tappable links, phone numbers and UPI payment links in messages (tapping a number opens the dialer; scam-flagged messages warn first)
-- [x] Undo for delete & archive (Gmail-style snackbar)
-- [x] Strip accents before sending, so one diacritic does not turn a single SMS into several (opt-in setting; applies silently, and only when it actually saves a message)
-- [x] Configurable swipe dead zone with a live translucent preview, for phones where scrolling triggered swipe actions
-- [x] Swipe-away in-app notification bars ("Message sent", schedule confirmations); swiping an UNDO bar keeps the deletion
-- [x] Recycle bin (on by default, 30-day retention, restore & delete-forever; tap a binned message to read it in full first)
-- [x] Call button in a conversation, and tap-the-name to view or create the contact (service senders explain themselves instead of doing nothing)
-- [x] Call action on message notifications, offered only for a number a person would dial (short codes and alphanumeric sender ids get no button, on the notification or in the conversation); by default it opens the dialer with the number filled in and you press call yourself
-- [x] Direct call (Settings → Messages, off by default; also a switch under Call in the notification-action picker): the Call button in a conversation and on a notification places the call immediately with no confirmation. One setting governs both surfaces. It needs the phone-call permission, which is asked for only when you switch it on - a denied request leaves the toggle off, a later revocation switches it back off, and a tap with the permission missing opens the dialer instead of doing nothing
-- [x] Pinned conversations
-- [x] Sort conversations and messages by the sender's network send time instead of the time the phone received them (Settings → Messages; the sent time is stored per message and falls back to the received time when the network reported none)
-- [x] Blocked senders & blocked keywords (both go straight to the bin, silently; blocking also bins the existing conversation)
-- [x] Mute a sender: messages still arrive and appear, but never notify (scam warnings still do); muted threads are marked in the inbox and conversation
-- [x] Launcher shortcuts (long-press the app icon, Android 7.1+): "New message" plus your pinned and most recent conversations with their inbox avatars, as many as the launcher's own budget allows; blocked, muted, binned and spam conversations never appear, and a shortcut disappears the moment its thread does. The conversation shortcuts can be turned off in Settings → Messages (the setting says plainly that names and photos are handed to the launcher and the share sheet)
-- [x] Direct Share targets (Android 10+): the same pinned and recent conversations appear in the system share sheet's direct-share row when another app shares text or a single picture; a pick opens the composer with that conversation prefilled and the content carried in, never auto-sent. Same shortcuts, same exclusions and the same single setting as the launcher shortcuts - only conversations with a number the phone can address are offered, since the composer cannot send to an alphanumeric sender id
-- [ ] Contact names (instead of bare numbers) in the blocked-senders list
-- [x] Conversation notifications (Android 11+): a message notification names its conversation shortcut, so it files under the system's Conversations section with per-conversation controls; when the shortcut is absent (setting off, outside the launcher's budget, excluded thread) the notification is posted exactly as before - a missing shortcut never delays or drops a message
-- [ ] Bubbles - would need a dedicated resizeable, embeddable conversation activity and a floating conversation UI on top of the shortcut plumbing
-- [ ] Group-MMS conversation UI (group messages currently attribute to their sender)
-- [ ] MMS delivery reports
-- [ ] Attachments persisted in drafts
-- [ ] Scheduling for messages with attachments (currently SMS-only)
-- [ ] Blocked keywords applied to MMS bodies
-- [ ] Video compression for MMS (oversized videos are refused with a clear
-      message; real transcoding needs MediaCodec/Media3 Transformer)
+- ریبرند کامل: نام تازه (پیام‌یار / Payamyar)، شناسهٔ برنامه (`ir.payamyar.app`)، آیکون تازه و لینک‌های به‌روزشده
+- ترجمهٔ کامل فارسی رابط کاربری و مستندات دوزبانه (فارسی/انگلیسی)
+- تشخیص تبلیغات بر پایهٔ محتوای پیام (نه شمارهٔ فرستنده) — از جمله تبلیغاتِ شماره‌های تازه‌ناشناس
+- دسته‌بندی پیام‌های مخاطبین به‌عنوان «شخصی» بدون توجه به محتوا
+- پاپ‌آپ (اعلان فوری) برای پیام‌های شخصی و تراکنش‌های بانکی
+- دکمهٔ «علامت‌گذاری همه به‌عنوان خوانده‌شده»
+- بهبودهای امنیتی (پایش‌گری محدودشدهٔ بازیابی پشتیبان، رمزگشایی امن نام پوشه‌ها و...)
+- فهرست کامل و تاریخ‌دار در [CHANGES.md](CHANGES.md)
 
-**Smart inbox**
-- [x] Automatic categorization: Important / Promotional / Personal / OTP / Unknown / Spam (466 community rules + 715k sender directory)
-- [x] Automatic full re-sort after an app update ships new rules, with a progress banner in the inbox
-- [x] A rule added from a message applies to that sender's existing messages at once (body-only rules point you at the full re-sort instead)
-- [x] One-step "Always sort as" rules from a message, no regex needed; the full editor explains any rejection
-- [x] Category filter pills: choose which are visible and drag them into the order you want, on the Inbox, Finance and Alerts tabs (tags hidden under single-category filters)
-- [x] Tap the title bar to jump back to the top of a long list
-- [x] Hide whole sections you do not use (Inbox, Finance or Alerts) from Settings - the tab disappears and its notifications stop; at least one stays on
-- [x] Full-text search with category & time filters, matching contact and sender names as well as message text
-- [x] Tapping a search result opens the conversation at that message and highlights it, however old it is
-- [x] Scam-awareness flagging
-- [x] Rule manager: search, enable/disable, tap-to-edit your rules, duplicate bundled ones
-- [x] Contact suggestions while typing a recipient (compose) or a sender to block
-- [ ] Alphabet fast-scroll in the contact list
+## 🌍 وضعیت ترجمه‌ها
 
-**Finance & alerts**
-- [x] Transactions extracted into accounts, cards & wallets with spend charts
-- [x] Balance tracking with biometric balance lock
-- [x] Amounts in the message's own currency - detected from the message, then from the SIM's country or the device locale, with a Settings override - and totals are never summed across currencies (each summary speaks one currency; other-currency rows are counted, not added)
-- [x] Bills, autopay, insurance & credit-card due reminders (CRED, BOBCARD statements and undated bills included)
-- [x] Train & flight journeys in Alerts (including compact Indian Railways PNR messages)
-- [x] Deliveries with courier & tracking id
-- [x] Time-aware alerts with a complete, restorable "Older" archive
-- [x] Cross-bank UPI duplicate collapsing; retirement contributions as credits
-- [ ] Conversation details screen (per-sender rename, category & finance view)
-- [ ] Per-conversation custom notifications
-
-**Notifications & OTP**
-- [x] Parsed transaction notifications with semantic colors and brand logos
-- [x] Big copyable OTP notifications, auto-copy, auto-delete policies, one-shot cleanup
-- [x] Always-visible Copy OTP button on OTP messages in a conversation
-- [x] Notifications clear when messages are read in-app (recycle-bin-aware actions)
-- [x] Missed-message notifications after signal loss or default-app switches
-- [x] Messages from unrecognised senders get their own notification category, on by default
-- [x] A Settings shortcut into Android's own per-category notification settings
-- [ ] App-wide biometric/PIN lock (today the lock covers Finance balances)
-
-**Data & privacy**
-- [x] Fully offline: no INTERNET permission (sole exception: the system's carrier MMS transaction)
-- [x] One opt-in permission, named honestly: CALL_PHONE is declared (Android allows no conditional declaration, so every install lists "make and manage phone calls") but requested only when you turn Direct call on, and never used while it is off
-- [x] Local backup & restore for messages AND settings (timestamped files, chosen folder, scheduled)
-- [x] Settings backup with security-sensitive keys excluded by design (the balance lock and Direct call never ride a file), and your own rules travel with it
-- [x] Share diagnostic logs from Settings when reporting a bug - the app records no message text, contacts, numbers, OTPs or account numbers, you preview the exact text first, and you choose whether sender IDs are masked
-- [x] Settings organised into sections, with search that reaches settings inside them
-- [ ] Encrypted backups
-
-## Privacy Principles
-
-- **Offline by design.** The app requests no INTERNET permission and makes no
-  network calls of its own - no servers, no telemetry, no analytics. The one
-  exception is inherent to MMS: retrieving a picture message is a transaction
-  the *Android system's* MMS service performs with your carrier's MMSC over
-  the carrier network. That transaction is how the MMS protocol works, never
-  leaves the carrier network, and involves no third party.
-- **Minimal permissions, and no permission used behind your back.** The
-  manifest asks for what a default SMS app needs, plus one opt-in: the
-  phone-call permission behind *Settings → Messages → Direct call*. Android
-  offers no way to declare a permission conditionally, so it appears in the
-  app's permission list for everyone - but it is requested only at the moment
-  you switch Direct call on, and while the toggle is off (the default) every
-  Call button opens the dialer prefilled, exactly as it would without the
-  permission.
-- **No proprietary dependencies.** No Firebase, no Play Services - pure AOSP compatible.
-- **Your data stays on your device.** Backups are local files you control.
-- **Transparent categorization.** Every rule is human-readable JSON you can inspect,
-  edit, export, and contribute back.
-
-## Building
-
-Requirements, the CI check commands, and notes on the release APK (R8-shrunk,
-not obfuscated, reproducible for F-Droid) are in [docs/building.md](docs/building.md).
-
-## Release signing (CI)
-
-How CI signs release APKs, which repository secrets to configure, and how a
-`v*` tag becomes a GitHub Release are in
-[docs/release-signing.md](docs/release-signing.md).
-
-## Contributing Rules
-
-Categorization rules are plain JSON under [`rules/`](rules/), bundled into the
-APK at build time. [docs/contributing-rules.md](docs/contributing-rules.md)
-covers the two ways to contribute (pull request, or *Settings → Rules → Share
-rules with developer* from the app), auditing your own inbox for missing rules
-with `scripts/audit_rule_coverage.py`, the sender ID database, the brand
-identity table, and the bundled sender logos. The JSON schema itself is in
-[CONTRIBUTING.md](CONTRIBUTING.md).
-
-## Translations
-
-The app ships in English and welcomes partial community translations -
-untranslated strings fall back to English automatically. How to translate
-(copy `values/` to `values-<code>/`, plural quantities, positional
-arguments, testing, and why it must be a pull request) is in
-[docs/translating.md](docs/translating.md). The table below is generated
-by `scripts/translation_status.py` and checked by a unit test.
+</div>
 
 <!-- translation-status:start -->
 <!-- Generated by scripts/translation_status.py - do not edit by hand. -->
 | Language | Code | Translated | Coverage |
 | --- | --- | ---: | ---: |
-| Hinglish | `b+hi+Latn` | 823 / 833 | 98% |
-| German | `de` | 823 / 833 | 98% |
-| Spanish | `es` | 823 / 833 | 98% |
-| Persian | `fa` | 833 / 833 | 100% |
-| Hindi | `hi` | 823 / 833 | 98% |
-| Polish | `pl` | 823 / 833 | 98% |
-| Russian | `ru` | 823 / 833 | 98% |
+| Hinglish | `b+hi+Latn` | 824 / 834 | 98% |
+| German | `de` | 824 / 834 | 98% |
+| Spanish | `es` | 824 / 834 | 98% |
+| Persian | `fa` | 834 / 834 | 100% |
+| Hindi | `hi` | 824 / 834 | 98% |
+| Polish | `pl` | 824 / 834 | 98% |
+| Russian | `ru` | 824 / 834 | 98% |
 
-Coverage counts strings the translation defines, out of 833 translatable items in English (each plural counted once); it measures presence, not quality. Regenerate with `python3 scripts/translation_status.py`.
+Coverage counts strings the translation defines, out of 834 translatable items in English (each plural counted once); it measures presence, not quality. Regenerate with `python3 scripts/translation_status.py`.
 <!-- translation-status:end -->
 
-## License
+<div dir="rtl">
 
-[Apache License 2.0](LICENSE)
+## 💖 حمایت مالی
+
+اگر «پیام‌یار» برایتان مفید است و مایلید از ادامهٔ توسعهٔ آن حمایت کنید، می‌توانید از طریق لینک زیر هدیه‌ای کوچک تقدیم کنید:
+
+**زرین‌پال:** [https://zarinp.al/payamyar](https://zarinp.al/payamyar)
+
+هر مبلغی — هرچند کوچک — انگیزهٔ ادامهٔ توسعه، رفع اشکال و افزودن قابلیت‌های تازه است. 🙏
+راه‌های دیگر حمایت: ستاره‌دادن به مخزن ⭐، گزارش اشکال و پیشنهاد قابلیت در بخش [Issues](https://github.com/faripoorasl/Payamyar/issues)، بهبود ترجمه‌ها و افزودن قواعد تازه برای بانک‌ها و سازمان‌های ایرانی.
+
+## 📜 مجوز و یادکردها
+
+این پروژه تحت [لایسنس Apache 2.0](LICENSE) منتشر می‌شود.
+
+بر پایهٔ پروژهٔ **Clear SMS** اثر Prakash ([itsluminous/ClearSMS](https://github.com/itsluminous/ClearSMS)) — با سپاس فراوان از نویسندهٔ اصلی و همهٔ مشارکت‌کنندگان. متن اتریبیوشن و یادکردهای لایسنس لوگوها در فایل [NOTICE](NOTICE) حفظ شده است.
+
+## 🛠 ساخت از سورس
+
+پیش‌نیازها و دستورهای ساخت در [docs/building.md](docs/building.md) آمده است؛ سایر صفحات:
+
+- [docs/release-signing.md](docs/release-signing.md) — امضای نسخهٔ منتشرشده
+- [docs/adding-rules.md](docs/adding-rules.md) — افزودن قواعد دسته‌بندی تازه
+- [docs/translating.md](docs/translating.md) — افزودن یا بهبود ترجمه‌ها
+- [docs/publishing-fdroid.md](docs/publishing-fdroid.md) — انتشار در F-Droid
+- [CONTRIBUTING.md](CONTRIBUTING.md) — راهنمای مشارکت
+
+---
+
+</div>
+
+# Payamyar (English)
+
+**Payamyar** is a smart, fully offline, open-source SMS app for Android that automatically organizes your inbox: it categorizes personal messages, bank transactions, bills, OTPs and promotions, turns transactions into a personal finance dashboard, and surfaces bill reminders — all completely on-device, with not a single byte of data leaving your phone.
+
+This project is the personalized Persian edition of the open-source [Clear SMS](https://github.com/itsluminous/ClearSMS) project, released under the Apache 2.0 license. The full list of changes compared to upstream lives in [CHANGES.md](CHANGES.md).
+
+## ✨ Features
+
+- **Smart inbox** — messages are automatically sorted into Important, Promotional, Personal, OTP and Unknown using a transparent, rule-based engine: no black box, every rule is human-readable JSON you can inspect and edit. For Iranian messages, detection is content-based: ads (discounts, data bundles, short links, ...) are separated, and a message that mixes a bill with an ad gets each part filed under its own category.
+- **Contacts are always personal** — any message from a phone-book contact lands in the Personal category regardless of its content.
+- **Heads-up popups** — personal messages and bank transactions pop up instantly as high-priority notifications.
+- **Finance dashboard** — debit/credit transactions are extracted from bank SMS into accounts, cards and spend summaries with fully local charts.
+- **Bills and alerts** — upcoming bills, installments, insurance and credit-card due dates in one Alerts view, plus train/flight journeys and parcel tracking.
+- **Full messaging** — SMS and MMS send/receive (default-SMS-app role) with on-device image compression, quick reply and system-store reinsertion.
+- **Mark all as read** — just like Google Messages, one tap marks everything read.
+- **Fully Persian UI** — 100% Persian translation, in-app language picker (Persian / English / system) and complete RTL support.
+- **Real privacy** — no INTERNET permission, no Firebase, no Google services; nothing ever leaves the phone.
+- **Backup & restore** — local, file-based backup and restore of settings and data.
+
+## 📲 Download & install
+
+1. Grab the latest APK from the [Releases](https://github.com/faripoorasl/Payamyar/releases) page (`Payamyar-x.y.z.apk`).
+2. Runs on Android 6+ (API 23); tested on a **Galaxy A05s with Android 13/14**. The APK is universal and installs on every ABI (arm64-v8a and friends).
+3. Allow "install unknown apps" for your browser or file manager.
+4. On first launch, set Payamyar as the **default SMS app** so receiving and sending work.
+5. Samsung note: if you see "App was denied access", open Settings → Apps → Payamyar, tap the ⋮ menu, enable **Allow restricted settings**, then retry "Set as default".
+6. Coming from another ClearSMS or Payamyar build: v1.1.1 ships a fresh identity (`ir.payamyar.app`) and can sit next to the old app. Use **Settings → Backup** in the old app, then **Restore** in Payamyar to move your data, and uninstall the old one afterwards.
+
+## 🌍 Translation status
+
+See the table above — Persian is at 100% coverage.
+
+## 💖 Donate
+
+If Payamyar is useful to you and you would like to support its development, a small gift goes a long way:
+
+**ZarinPal:** [https://zarinp.al/payamyar](https://zarinp.al/payamyar)
+
+Any amount keeps development, bug fixing and new features going. 🙏
+Other ways to help: star the repo ⭐, report bugs or propose features in [Issues](https://github.com/faripoorasl/Payamyar/issues), improve translations, and add categorization rules for Iranian banks and organizations.
+
+## 📜 License & notices
+
+This project is released under the [Apache License 2.0](LICENSE).
+
+Based on **Clear SMS** by Prakash ([itsluminous/ClearSMS](https://github.com/itsluminous/ClearSMS)) — many thanks to the original author and all contributors. The original copyright, patent and attribution notices are retained in [NOTICE](NOTICE).
+
+## 🛠 Building from source
+
+Requirements and build commands live in [docs/building.md](docs/building.md); other pages:
+
+- [docs/release-signing.md](docs/release-signing.md) — signing release builds
+- [docs/adding-rules.md](docs/adding-rules.md) — adding categorization rules
+- [docs/translating.md](docs/translating.md) — adding or improving translations
+- [docs/publishing-fdroid.md](docs/publishing-fdroid.md) — publishing to F-Droid
+- [CONTRIBUTING.md](CONTRIBUTING.md) — contribution guide
