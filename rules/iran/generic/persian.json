@@ -55,7 +55,7 @@
       "name": "Persian Generic Bill / Installment Reminder",
       "priority": 40,
       "match": {
-        "body_pattern": "(?:قسط|بدهی|بدهي|صورتحساب|صورت ?حساب|قبض)[\\s\\S]{0,120}?(?:مهلت|سررسید|پرداخت|تسویه)"
+        "body_pattern": "(?:قسط|بدهی|بدهی|صورتحساب|صورت ?حساب|قبض)[\\s\\S]{0,120}?(?:مهلت|سررسید|پرداخت|تسویه)"
       },
       "action": {
         "category": "important",
@@ -72,7 +72,7 @@
         "body_pattern": "لغو\\s*[0-9]{1,3}\\s*$",
         "body_must_not_contain": [
           "بدهی",
-          "بدهي",
+          "بدهی",
           "صورتحساب",
           "صورت حساب",
           "قبض",
@@ -81,6 +81,10 @@
           "پرداخت سریع",
           "سررسید",
           "مهلت پرداخت"
+        ],
+        "guards_none": [
+          "otp_mention",
+          "iran_service_data"
         ]
       },
       "action": {

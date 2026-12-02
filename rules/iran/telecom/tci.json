@@ -27,7 +27,7 @@
       "priority": 220,
       "match": {
         "sender_pattern": "(?i)MOKHABERAT",
-        "body_pattern": "(?:صورتحساب|صورت ?حساب|بدهی|بدهي)"
+        "body_pattern": "(?:صورتحساب|صورت ?حساب|بدهی|بدهی)"
       },
       "action": {
         "category": "important",

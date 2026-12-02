@@ -1,0 +1,12 @@
+Payamyar 1.1.2 - per-message content classification, tuned on a real 15,553-message Persian inbox.
+
+پیام‌یار ۱.۱.۲ — تشخیص تبلیغات بر اساس محتوای تک‌تک پیام‌ها (کالیبره‌شده روی ۱۵٬۵۵۳ پیامک واقعی):
+
+- An ad from a bank/operator/service now goes to Ads on its own; that sender's transactions, bills and alerts stay in Important
+- The لغو۱۱ footer, BNPL credit buys, instant loans, insurance sales, clinics, real-estate/travel price quotes, job ads, SMS panels, referral CTAs, courses, Black-Friday events, gold/investment pitches and percent-off figures are now recognized ad machinery
+- Service messages that carry a marketing tail (a bill with a discount-code line) stay Important AND surface under Ads
+- Security advisories, maintenance windows, usage/expiry notices and delivery notices never read as ads, even with a footer
+- Fixed 9 Persian bank rules that could never match (Arabic ي/ك in patterns vs normalized bodies), including Bank Melli withdrawal, Maskan deposits and MCI/TCI/Irancell bill amounts
+- Bundled rules document v1.6: 18 new sender-agnostic content-ad rules behind the iran_service_data guard
+
+Full install & default-SMS activation guide: docs/install-guide.md

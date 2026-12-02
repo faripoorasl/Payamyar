@@ -47,13 +47,14 @@
 ۳. برای نصب، اجازهٔ «نصب برنامه‌های ناشناس» را به مرورگر یا فایل‌منیجر خود بدهید.
 ۴. هنگام نخستین اجرا، برنامه را به‌عنوان **پیام‌رسان پیش‌فرض** تنظیم کنید تا دریافت و ارسال پیام درست کار کند.
 ۵. نکتهٔ سامسونگ: اگر پیام «App was denied access» دیدید، به «تنظیمات ← برنامه‌ها ← پیام‌یار» بروید، از منوی ⋮ گزینهٔ **Allow restricted settings** را فعال کنید و دوباره «تنظیم به‌عنوان پیش‌فرض» را بزنید.
-۶. اگر پیش‌تر نسخهٔ دیگری از ClearSMS یا پیام‌یار را نصب داشته‌اید: نسخهٔ 1.1.1 با شناسهٔ تازه (`ir.payamyar.app`) منتشر شده و می‌تواند کنار نسخهٔ قبلی نصب شود. برای انتقال داده‌ها، در برنامهٔ قبلی از **تنظیمات ← پشتیبان‌گیری** فایل پشتیبان بسازید و در پیام‌یار با **بازیابی** آن را برگردانید. سپس نسخهٔ قبلی را حذف کنید.
+۶. اگر پیش‌تر نسخهٔ دیگری از ClearSMS یا پیام‌یار را نصب داشته‌اید: برای انتقال داده‌ها، در برنامهٔ قبلی از **تنظیمات ← پشتیبان‌گیری** فایل پشتیبان بسازید و در پیام‌یار با **بازیابی** آن را برگردانید. سپس نسخهٔ قبلی را حذف کنید.
+۷. **به‌روزرسانی از ۱.۱.۱ به ۱.۱.۲ یا مهاجرت از ClearSMS:** کلید امضای ۱.۱.۱ در بازیافت محیط ساخت از بین رفت و از ۱.۱.۲ کلید تازه‌ای استفاده می‌شود؛ پس هنگام نصب روی نسخهٔ ۱.۱.۱ پیام «برنامه نصب نشد» می‌بینید — اول نسخهٔ قبلی را حذف، پشتیبان را برگردانید، سپس ۱.۱.۲ را نصب کنید.
 
 ## 🔄 تغییرات نسبت به نسخهٔ اصلی
 
 - ریبرند کامل: نام تازه (پیام‌یار / Payamyar)، شناسهٔ برنامه (`ir.payamyar.app`)، آیکون تازه و لینک‌های به‌روزشده
 - ترجمهٔ کامل فارسی رابط کاربری و مستندات دوزبانه (فارسی/انگلیسی)
-- تشخیص تبلیغات بر پایهٔ محتوای پیام (نه شمارهٔ فرستنده) — از جمله تبلیغاتِ شماره‌های تازه‌ناشناس
+- تشخیص تبلیغات بر پایهٔ محتوای پیام (نه شمارهٔ فرستنده) — از جمله تبلیغاتِ شماره‌های تازه‌ناشناس؛ اگر یک فرستندهٔ مهم تبلیغ بفرستد فقط همان پیام به «تبلیغات» می‌رود و پیام‌های خدماتی بعدی همان شماره در «مهم» می‌مانند (کالیبره‌شده روی پیکرهٔ ۱۵٬۵۵۳ پیامک واقعی — v1.1.2)
 - دسته‌بندی پیام‌های مخاطبین به‌عنوان «شخصی» بدون توجه به محتوا
 - پاپ‌آپ (اعلان فوری) برای پیام‌های شخصی و تراکنش‌های بانکی
 - دکمهٔ «علامت‌گذاری همه به‌عنوان خوانده‌شده»
@@ -118,7 +119,7 @@ This project is the personalized Persian edition of the open-source [Clear SMS](
 
 ## ✨ Features
 
-- **Smart inbox** — messages are automatically sorted into Important, Promotional, Personal, OTP and Unknown using a transparent, rule-based engine: no black box, every rule is human-readable JSON you can inspect and edit. For Iranian messages, detection is content-based: ads (discounts, data bundles, short links, ...) are separated, and a message that mixes a bill with an ad gets each part filed under its own category.
+- **Smart inbox** — messages are automatically sorted into Important, Promotional, Personal, OTP and Unknown using a transparent, rule-based engine: no black box, every rule is human-readable JSON you can inspect and edit. For Iranian messages, detection is content-based: ads (discounts, data bundles, short links, ...) are separated, and a message that mixes a bill with an ad gets each part filed under its own category. When a trusted sender advertises, only that single message moves to Ads - its transactions, bills and alerts stay in Important (calibrated on a real 15,553-message Persian inbox, v1.1.2).
 - **Contacts are always personal** — any message from a phone-book contact lands in the Personal category regardless of its content.
 - **Heads-up popups** — personal messages and bank transactions pop up instantly as high-priority notifications.
 - **Finance dashboard** — debit/credit transactions are extracted from bank SMS into accounts, cards and spend summaries with fully local charts.
@@ -138,7 +139,8 @@ This project is the personalized Persian edition of the open-source [Clear SMS](
 3. Allow "install unknown apps" for your browser or file manager.
 4. On first launch, set Payamyar as the **default SMS app** so receiving and sending work.
 5. Samsung note: if you see "App was denied access", open Settings → Apps → Payamyar, tap the ⋮ menu, enable **Allow restricted settings**, then retry "Set as default".
-6. Coming from another ClearSMS or Payamyar build: v1.1.1 ships a fresh identity (`ir.payamyar.app`) and can sit next to the old app. Use **Settings → Backup** in the old app, then **Restore** in Payamyar to move your data, and uninstall the old one afterwards.
+6. Coming from another ClearSMS or Payamyar build: use **Settings → Backup** in the old app, then **Restore** in Payamyar to move your data, and uninstall the old one afterwards.
+7. **Updating from v1.1.1 to v1.1.2:** the v1.1.1 signing key was lost in a build-environment recycle and v1.1.2 ships with a fresh key, so installing over v1.1.1 fails with "App not installed" — uninstall v1.1.1 first, restore your backup, then install v1.1.2.
 
 ## 🌍 Translation status
 

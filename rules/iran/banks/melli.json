@@ -27,7 +27,7 @@
       "priority": 300,
       "match": {
         "sender_pattern": "(?i)MELLI",
-        "body_pattern": "شناسه تاييد برداشت از حساب شما:(\\d+)[\\s\\S]{0,30}?مبلغ:([\\d,]+)"
+        "body_pattern": "شناسه تایید برداشت از حساب شما:(\\d+)[\\s\\S]{0,30}?مبلغ:([\\d,]+)"
       },
       "action": {
         "category": "important",

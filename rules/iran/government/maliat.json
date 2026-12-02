@@ -40,7 +40,7 @@
       "name": "MUDI Tax Portal Notice",
       "priority": 110,
       "match": {
-        "body_pattern": "مودی گرامی|مودي گرامي|مؤدی گرامی|مؤدي گرامي",
+        "body_pattern": "مودی گرامی|مودی گرامی|مؤدی گرامی|مؤدی گرامی",
         "guards_none": [
           "otp_mention"
         ]

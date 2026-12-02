@@ -27,7 +27,7 @@
       "priority": 200,
       "match": {
         "sender_pattern": "(?i)SAMAN|99999200",
-        "body_pattern": "ورود به درگاه بانکي"
+        "body_pattern": "ورود به درگاه بانکی"
       },
       "action": {
         "category": "important",

@@ -7,7 +7,7 @@
       "priority": 220,
       "match": {
         "sender_pattern": "(?i)DIGIPAY",
-        "body_pattern": "(?:قسط|بدهی|بدهي|سررسید)"
+        "body_pattern": "(?:قسط|بدهی|بدهی|سررسید)"
       },
       "action": {
         "category": "important",

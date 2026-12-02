@@ -27,7 +27,7 @@
       "priority": 220,
       "match": {
         "sender_pattern": "(?i)HAMRAH|989914|MCI|988989",
-        "body_pattern": "قابل پرداخت:\\s*([\\d,]+)\\s*ريال"
+        "body_pattern": "قابل پرداخت:\\s*([\\d,]+)\\s*ریال"
       },
       "action": {
         "category": "important",
@@ -45,7 +45,7 @@
       "priority": 210,
       "match": {
         "sender_pattern": "(?i)HAMRAH|989914|MCI|988989",
-        "body_pattern": "(?:صورتحساب|صورت ?حساب|بدهی|بدهي)"
+        "body_pattern": "(?:صورتحساب|صورت ?حساب|بدهی|بدهی)"
       },
       "action": {
         "category": "important",

@@ -71,7 +71,7 @@
       "priority": 200,
       "match": {
         "sender_pattern": "(?i)MELLAT",
-        "body_pattern": "به سامانه همراه بانك ملت خوش آمدید"
+        "body_pattern": "به سامانه همراه بانک ملت خوش آمدید"
       },
       "action": {
         "category": "important",

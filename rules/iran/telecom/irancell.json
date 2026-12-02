@@ -47,7 +47,7 @@
       "priority": 220,
       "match": {
         "sender_pattern": "(?i)IRANCELL|\\*4444#",
-        "body_pattern": "(?:صورتحساب|صورت ?حساب|بدهي|بدهی)"
+        "body_pattern": "(?:صورتحساب|صورت ?حساب|بدهی|بدهی)"
       },
       "action": {
         "category": "important",
