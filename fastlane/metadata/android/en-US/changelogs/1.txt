@@ -1,6 +1,11 @@
-Payamyar 1.1.1 (پیام‌یار)
+Payamyar 1.1.1 - the Persian edition of Clear SMS, now under its own identity.
 
-- Full rebrand of the ClearSMS fork: new name (Payamyar / پیام‌یار), new app identity (ir.payamyar.app) and a new launcher icon
-- Persian-first documentation: bilingual README and docs pages (fa + en)
-- In-app donate row now points to the maintainer's ZarinPal link
-- All Persian smart-inbox features carried over from the fa series (content-based promotion detection, contact-first categorization, heads-up popups, mark all as read, in-app language picker)
+- Fresh brand: Payamyar (ir.payamyar.app), new launcher icon, updated links
+- Full Persian UI and bilingual (fa/en) documentation
+- Content-based promotion detection for Iranian SMS, including first-time senders
+- Messages from contacts are always filed as Personal
+- Heads-up pop-ups for personal and bank-transaction messages
+- Mark all as read in the inbox
+- Apache-2.0 fork of Clear SMS; the full change list is in CHANGES.md
+
+Full install & default-SMS activation guide: docs/install-guide.md

@@ -3,9 +3,13 @@ name: Android CI
 on:
   push:
     branches: [main]
-    tags: ['v*']
   pull_request:
     branches: [main]
+
+# `tags: ['v*']` was removed on purpose. This fork's CI has no signing
+# secrets, so a tag-triggered release job would attach an UNSIGNED APK to a
+# GitHub Release and overwrite manual release notes. Releases here are
+# published manually from a locally signed build (docs/release-signing.md).
 
 jobs:
   check:

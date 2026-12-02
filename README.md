@@ -40,6 +40,8 @@
 
 ## 📲 دانلود و نصب
 
+📖 **راهنمای گام‌به‌گام نصب، مجوزها و فعال‌سازی پیام‌رسان پیش‌فرض:** [docs/install-guide.md](docs/install-guide.md)
+
 ۱. آخرین APK را از صفحهٔ [Releases](https://github.com/faripoorasl/Payamyar/releases) دانلود کنید (فایل `Payamyar-x.y.z.apk`).
 ۲. روی اندروید ۶ به بالا اجرا می‌شود؛ روی **گلکسی A05s با اندروید ۱۳ و ۱۴** آزمایش شده است. APK از نوع universal است و روی همهٔ معماری‌ها (arm64-v8a و...) نصب می‌شود.
 ۳. برای نصب، اجازهٔ «نصب برنامه‌های ناشناس» را به مرورگر یا فایل‌منیجر خود بدهید.
@@ -128,6 +130,8 @@ This project is the personalized Persian edition of the open-source [Clear SMS](
 - **Backup & restore** — local, file-based backup and restore of settings and data.
 
 ## 📲 Download & install
+
+📖 **Full step-by-step guide — install, permissions and default-SMS activation:** [docs/install-guide.md](docs/install-guide.md)
 
 1. Grab the latest APK from the [Releases](https://github.com/faripoorasl/Payamyar/releases) page (`Payamyar-x.y.z.apk`).
 2. Runs on Android 6+ (API 23); tested on a **Galaxy A05s with Android 13/14**. The APK is universal and installs on every ABI (arm64-v8a and friends).
