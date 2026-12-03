@@ -23,12 +23,21 @@ import java.time.LocalDate
  * 2. bundled (builtin) rules,
  * 3. sender ID directory,
  * 4. content-based regex fallback (OTP / transaction / reminder / scam),
- * 5. UNKNOWN.
+ * 5. default tier - IMPORTANT (fa.11; was UNKNOWN).
  *
  * fa.9: the contact decision is FIRST and absolute. Every message a
  * contact sends is PERSONAL regardless of its content - an OTP, a
  * transaction alert or a pitch forwarded by a contact stays personal -
  * so no later stage ever re-classifies it.
+ *
+ * fa.11 (user request): a message nothing matches - no rule, no directory
+ * entry, no contact, no content parser - lands in IMPORTANT rather than
+ * UNKNOWN, so the working inbox never silently shelves an unclassified
+ * message. The unknown drawers keep their meaning: UNKNOWN remains only
+ * where a user rule or the directory EXPLICITLY asks for it. The promo
+ * machinery still runs before the fold (invariant 6), so pure pitches and
+ * first-time-number ads from unmatched senders still go to PROMOTIONAL and
+ * only what survives every detector reaches the default tier.
  */
 class MessageCategorizer(
     private val ruleEngine: RuleEngine,
@@ -63,8 +72,24 @@ class MessageCategorizer(
         val evalBody = FaText.normalize(body).take(MAX_EVAL_BODY_LENGTH)
         return normalizeInformational(
             enforceInvariants(sender, evalBody, anchor, rawCategorize(sender, evalBody, userRules, builtinRules, anchor)),
-        )
+        ).let(::applyDefaultTier)
     }
+
+    /**
+     * fa.11 default tier: the content chain's final fallback - a bare
+     * UNKNOWN that no rule, directory entry or parser claimed - files as
+     * IMPORTANT. Detected shape-wise so an explicit choice is never
+     * overridden: a user rule carries its [CategorizationResult.matchedRuleId]
+     * and the directory has no UNKNOWN entries, so a leftover bare UNKNOWN
+     * after the invariants can only be the final fallback (invariant 6's
+     * PURE and first-time pitches have already turned the rest PROMOTIONAL).
+     */
+    private fun applyDefaultTier(result: CategorizationResult): CategorizationResult =
+        if (result.category == Category.UNKNOWN && result.matchedRuleId == null) {
+            result.copy(category = Category.IMPORTANT)
+        } else {
+            result
+        }
 
     /**
      * Final post-condition: no result ever leaves the categorizer as

@@ -4,7 +4,7 @@
 
 این فایل طبق بند 4(b) لایسنس Apache 2.0، تغییرات اعمال‌شده روی پروژهٔ اصلی [Clear SMS](https://github.com/itsluminous/ClearSMS) را مستند می‌کند.
 
-## نسخهٔ 1.1.2 — دسته‌بندی محتوایی تک‌پیام (fa.10)
+## نسخهٔ 1.1.2 — دسته‌بندی محتوایی تک‌پیام (fa.11)
 
 طبق اصل «دسته‌بندی بر اساس محتوای هر پیام، نه اعتبار شمارهٔ فرستنده»، مکانیزم تشخیص تبلیغ (fa.7) روی پیکرهٔ واقعی ۱۵٬۵۵۳ پیامک فارسی کالیبره شد؛ خروجی تحلیل خط‌به‌خط در گزارش جداگانه مستند است:
 
@@ -46,6 +46,26 @@
 # CHANGES — list of modifications vs upstream
 
 Per section 4(b) of the Apache 2.0 license, this file documents the changes applied to the original [Clear SMS](https://github.com/itsluminous/ClearSMS) project.
+
+## v1.1.3 — Persian-first defaults and Important-first categorization (fa.11)
+
+- **Persian is the default app language:** a device that has never picked a language now launches پیام‌یار in Persian on every Android version (the per-app locale on Android 13+ is supplied at attach time; the platform setting stays untouched until the user makes an explicit choice). "Persian / English / System default" all remain in Settings → Appearance → App language; an explicit "System default" is honoured permanently.
+- **The default category is Important:** a message that matches no user rule, no bundled rule, no sender-directory entry, no contact and no content parser now files under «مهم» instead of «نامشخص», so nothing unclassified silently leaves the working inbox. The advertising machinery runs before the fold, so pure pitches and first-time-number ads from unmatched senders still go to «تبلیغات».
+- **Explicit choices are never overridden:** a user rule or directory entry that files a sender as Unknown still keeps Unknown (the fold only applies to the final fallback), and user rules always keep their action.
+- **New default pill order:** مهم، شخصی، رمز یکبار مصرف، نامشخص — then تبلیغات و هرزنامه (Important, Personal, OTP, Unknown, Ads, Spam). Users who customized the order keep their own.
+- **Fixed the launcher "New message" shortcut:** the static shortcut still targeted the pre-rebrand `app.clearsms` package and could never open the composer on Payamyar installs; it now targets `ir.payamyar.app`.
+- **Recalibrated the ad detector's bundle SERVICE forms (fa.11):** the v1.1.2 service anchors matched the activation CTA and the "تا پایان ماه" deadline of genuine bundle OFFERS, filing two calibrated offers MIXED (kept in Important); the rule now names the service verbs (فعال شد/فعالسازی شد، منقضی، پایان رسید، اتمام) that offers never carry.
+- **Specific rules beat generic ones again:** the 18 sender-agnostic `iran-content-ad-*` rules (v1.1.2) outranked the fa.4 brand promo rules (ایرانسل، آسکی، دیجی‌کالا، تکنولایف، دکتردکتر) because of their higher priority; they now rank below every sender-specific rule, and the bundled rules document moved to v1.7.
+- **Versioning:** versionName `1.1.3`, versionCode `3`.
+- **Tests:** first-time-sender and default-tier tests updated; new regressions pin the default tier and the explicit-Unknown carve-out; the full suite (3,449 tests) runs green — the 7 latent failures shipped inside v1.1.2 are fixed.
+
+## v1.1.2 — per-message content classification
+
+- **Sender-independent ad detection (the user's core principle):** classification is decided by the content of each single message, never by the sender's reputation; only the individual ad message moves to Ads (under its own sender name and shortcode) while that sender's transactions, bills and alerts stay Important. Calibrated against a real 15,553-message Persian inbox corpus.
+- **Complete Iranian ad machinery:** لغو۱۱ footer, BNPL credit buys, instant loans, insurance sales, clinics, real-estate/travel price quotes, job ads, SMS panels, referral CTAs, store openings, courses/webinars, Black-Friday, gold/investment pitches, percent-off figures and promo codes.
+- **Mixed messages** (a bill or transaction with a marketing tail) stay Important AND surface under the Ads pill.
+- **Service content protected from false demotion:** balance/remaining with amount, bill & payment IDs, SMS fees, orders & tracking codes, tolls & fines, power cuts, data-exhaustion warnings, tariffs, usage/expiry notices, server maintenance, Sheba/fuel quota.
+- **Fixed 9 Persian bank rules** that could never match (Arabic ي/ك in patterns vs normalized bodies), including Bank Melli withdrawal, Maskan deposits and MCI/TCI/Irancell bill amounts; bundled rules document v1.6 with 18 new sender-agnostic content-ad rules.
 
 ## v1.1.1 — rebrand and standalone release
 

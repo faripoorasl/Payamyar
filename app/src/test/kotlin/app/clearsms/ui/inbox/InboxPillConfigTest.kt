@@ -70,8 +70,10 @@ class InboxPillConfigTest {
                 InboxPill.OTP,
                 InboxPill.PERSONAL,
                 InboxPill.IMPORTANT,
-                InboxPill.PROMOTIONAL,
+                // Unlisted pills append in declaration order - fa.11 reordered
+                // the declaration to Unknown before Ads.
                 InboxPill.UNKNOWN,
+                InboxPill.PROMOTIONAL,
             ).inOrder()
         // Hiding never rewrote the order: un-hiding puts SCAM back in place.
         assertThat(shownAgain.visible).isEqualTo(shown.visible)

@@ -27,7 +27,7 @@ import java.io.File
  * 4. OTP codes never become ads, even with an unsubscribe footer.
  * 5. Anti-scam advisories quoting lottery wording stay IMPORTANT.
  *
- * These run against the REAL bundled asset (default_rules.json v1.6, which
+ * These run against the REAL bundled asset (default_rules.json v1.7, which
  * now carries the sender-agnostic iran-content-ad-* rules behind the
  * `iran_service_data` rule guard).
  */

@@ -87,10 +87,12 @@ class FirstTimeSenderPromoTest {
     // region nothing the tier is not for changes category
 
     @Test
-    fun `plain personal text from a first-time number stays unknown`() {
+    fun `plain personal text from a first-time number files under the default tier`() {
+        // fa.11: nothing the tier is for means nothing matched anywhere, so
+        // the message reaches the default tier - IMPORTANT now, not UNKNOWN.
         val result = categorize(newNumber, "سلام، وقت بخیر. فردا در محل هستم؟")
 
-        assertThat(result.category).isEqualTo(Category.UNKNOWN)
+        assertThat(result.category).isEqualTo(Category.IMPORTANT)
     }
 
     @Test
@@ -115,13 +117,14 @@ class FirstTimeSenderPromoTest {
     fun `a completed payment from a first-time number is never filed as an ad`() {
         // The transaction parser reads only English, so a Persian payment
         // confirmation cannot reach the TRANSACTION invariant - the
-        // first-time-sender tier must still leave it alone, and UNKNOWN
-        // keeps it in the personal inbox where the user sees it.
+        // first-time-sender tier must still leave it alone, and the default
+        // tier (fa.11) files it IMPORTANT, in the working inbox where the
+        // user sees it.
         val result =
             categorize(newNumber, "خرید شما به مبلغ 250000 تومان با موفقیت پرداخت شد")
 
         assertThat(result.category).isNotEqualTo(Category.PROMOTIONAL)
-        assertThat(result.category).isEqualTo(Category.UNKNOWN)
+        assertThat(result.category).isEqualTo(Category.IMPORTANT)
     }
 
     @Test

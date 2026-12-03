@@ -8,6 +8,11 @@ package app.clearsms.domain.model
  * pill: it is a warning that rides on top of any category, so a scam-flagged
  * bank alert stays under Important with its warning treatment intact.
  *
+ * fa.11 (user request): the default row leads with the working surfaces -
+ * Important, Personal, OTP, Unknown - and only then the junk drawers
+ * (Ads, Spam). Users who never customized the order see exactly this;
+ * a stored custom order still wins (names persist, order is free).
+ *
  * Stored preferences (order, hidden set, labels) persist these enum NAMES,
  * so renaming an entry is a data migration - add, never rename. (The
  * unreleased scam-flag pill `SCAM` that briefly existed on the development
@@ -19,10 +24,10 @@ enum class InboxPill(
     val category: Category,
 ) {
     IMPORTANT(Category.IMPORTANT),
-    PROMOTIONAL(Category.PROMOTIONAL),
     PERSONAL(Category.PERSONAL),
-    UNKNOWN(Category.UNKNOWN),
     OTP(Category.OTP),
+    UNKNOWN(Category.UNKNOWN),
+    PROMOTIONAL(Category.PROMOTIONAL),
     SPAM(Category.SPAM),
     ;
 

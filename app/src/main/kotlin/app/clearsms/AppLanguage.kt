@@ -13,10 +13,18 @@ import java.util.Locale
 /**
  * The in-app display language (Settings → Appearance → App language).
  *
- * Three choices: follow the system language ([AppLanguageMode.SYSTEM], the
- * default and the pre-fa.5 behaviour), or pin the app to Persian / English
- * regardless of what the phone itself is set to. Persian ships as a full
- * translation (values-fa), English as the default resource set.
+ * Three choices: pin the app to Persian / English regardless of what the
+ * phone itself is set to, or follow the system language
+ * ([AppLanguageMode.SYSTEM]). Persian ships as a full translation
+ * (values-fa), English as the default resource set.
+ *
+ * fa.11 (user request): PERSIAN is the DEFAULT - a device that has never
+ * picked a language (no stored choice at all) runs the app in Persian on
+ * every Android version, including Android 13+ where [wrap] supplies the
+ * locale while the platform per-app setting stays untouched until the
+ * user makes an explicit choice (which then persists normally). Choosing
+ * "System default" stores an empty tag, which is honoured forever - the
+ * default only applies to the never-chose state.
  *
  * Persistence is a PLAIN SharedPreferences file, not the settings DataStore:
  * the choice has to be readable in `attachBaseContext`, which runs before
@@ -46,15 +54,16 @@ object AppLanguage {
     private fun prefs(context: Context): SharedPreferences =
         context.getSharedPreferences(PREFS_FILE, Context.MODE_PRIVATE)
 
-    /** The persisted selection; [AppLanguageMode.SYSTEM] when nothing was saved yet. */
+    /** The persisted selection; [AppLanguageMode.PERSIAN] when nothing was saved yet. */
     fun mode(context: Context): AppLanguageMode =
         when (prefs(context).getString(KEY_TAG, null)) {
+            null -> AppLanguageMode.PERSIAN
             "fa" -> AppLanguageMode.PERSIAN
             "en" -> AppLanguageMode.ENGLISH
             else -> AppLanguageMode.SYSTEM
         }
 
-    /** The BCP-47 tag [mode] pins, or "" for "follow the system language". */
+    /** The BCP-47 tag [mode] pins; "" follows the system language. */
     fun tag(mode: AppLanguageMode): String =
         when (mode) {
             AppLanguageMode.SYSTEM -> ""
@@ -62,14 +71,20 @@ object AppLanguage {
             AppLanguageMode.ENGLISH -> "en"
         }
 
+    /** The tag a device that never chose resolves to - Persian (fa.11). */
+    private const val DEFAULT_TAG = "fa"
+
     /**
      * Wraps [context] so its resources resolve in the pinned language. The
-     * return value is a no-op when no language is pinned (the common case)
-     * or the context already resolves there - so the system-applied per-app
-     * locale on Android 13+ is never fought, only re-affirmed.
+     * return value is a no-op when the context already carries the requested
+     * locales - so the system-applied per-app locale on Android 13+ is never
+     * fought, only re-affirmed. A device that never chose resolves to
+     * Persian ([DEFAULT_TAG]).
      */
     fun wrap(context: Context): Context {
-        val tag = prefs(context).getString(KEY_TAG, null) ?: return context
+        // "" (an explicit "System default" choice) is honoured as-is; only a
+        // device that never chose falls back to the Persian default.
+        val tag = prefs(context).getString(KEY_TAG, null) ?: DEFAULT_TAG
         if (tag.isEmpty()) return context
         val config = Configuration(context.resources.configuration)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {

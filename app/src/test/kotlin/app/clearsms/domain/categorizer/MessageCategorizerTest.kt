@@ -134,7 +134,9 @@ class MessageCategorizerTest {
     }
 
     @Test
-    fun `unknown sender with plain content is unknown`() {
+    fun `unknown sender with plain content files under the default tier`() {
+        // fa.11: no rule, no directory entry, no contact and no parser match
+        // means the DEFAULT tier - IMPORTANT, not UNKNOWN.
         val result =
             categorizer().categorize(
                 sender = "+911234509876",
@@ -142,6 +144,21 @@ class MessageCategorizerTest {
                 userRules = emptyList(),
                 builtinRules = emptyList(),
             )
+        assertThat(result.category).isEqualTo(Category.IMPORTANT)
+    }
+
+    @Test
+    fun `a user rule filing unknown keeps unknown`() {
+        // An EXPLICIT choice must survive the fa.11 default tier: only the
+        // final fallback (no rule matched) is folded to IMPORTANT.
+        val result =
+            categorizer().categorize(
+                sender = "ANYONE",
+                body = "hello world",
+                userRules = listOf(rule("user-unknown", "unknown")),
+                builtinRules = emptyList(),
+            )
+        assertThat(result.matchedRuleId).isEqualTo("user-unknown")
         assertThat(result.category).isEqualTo(Category.UNKNOWN)
     }
 

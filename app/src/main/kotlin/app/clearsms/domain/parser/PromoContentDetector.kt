@@ -287,7 +287,14 @@ class PromoContentDetector {
          * شده", "مهلت استفاده از بسته ... به پایان رسید", نگه‌داری سرور -
          * anchor through استفاده/انقضا/تعرفه/به پایان رسید/نگه‌داری, since
          * four distinct STRONG words inside a genuine bundle notice would
-         * otherwise read as a pitch. The لغو۱۱ footer deliberately needs
+         * otherwise read as a pitch. fa.11 narrows the bundle SERVICE forms
+         * so an OFFER never reads as one: "بسته اینترنت 15 گیگابایت فقط
+         * 99000 تومان. فعالسازی" matched `بسته.{0,60}فعال` through the
+         * activation CTA and "تا پایان ماه فعالسازی" through the deadline,
+         * filing two calibrated bundle offers MIXED. The rule now names the
+         * service VERBS - فعال شد/فعالسازی شد, منقضی, (به) پایان رسید, اتمام
+         * - which the corpus shows offers never carry. The لغو۱۱ footer
+         * deliberately needs
          * the normal threshold: hosting providers sign their SERVICE
          * notices (maintenance, domain info, invoices) with the same
          * footer their ads use, so footer-alone would demote them.
@@ -300,7 +307,7 @@ class PromoContentDetector {
                     "قسط(?!ی|ه)|بازپرداخت (شما|قسط|مبلغ|شور)|موعد (پرداخت|بازپرداخت|قسط)|" +
                     "شناسه (قبض|پرداخت)|مبلغ قابل پرداخت|بستانکار|بدهکار|" +
                     "واریز|برداشت|پرداخت (شد|بانکی|موفق)|خرید شما|آنلاین شدی?|از حساب|به حساب شما|" +
-                    "مصرف شد|کسر شد|اعتبار.{0,10}اضاف|بسته.{0,60}(فعال|منقضی|پایان|اتمام)|فعال شد.{0,30}(بسته|سرویس|حساب|اعتبار\\s*بانکی)|" +
+                    "مصرف شد|کسر شد|اعتبار.{0,10}اضاف|بسته.{0,60}(فعالسازی\\s*شد|فعال\\s*(شد|گردید)|منقضی|پایان\\s*رسید|اتمام)|فعال شد.{0,30}(بسته|سرویس|حساب|اعتبار\\s*بانکی)|" +
                     "هزینه\\s*[\\d,،]|هزینه.{0,12}(بسته|سرویس|اشتراک|ارسال|پیامک)|کارمزد (ارسال|پیامک)|" +
                     "رمز پویا|فیش واریزی|سفارش\\s*\\d{4,}|سفارشتان|سفارش شما|فاکتور|" +
                     "تحویل (داده|شو)|عوارض|آزادراه|خلافی|پلاک «|قطع برق|اختلال|" +

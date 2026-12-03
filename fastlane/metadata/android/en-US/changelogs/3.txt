@@ -1,0 +1,9 @@
+Payamyar 1.1.3 - Persian-first launch, Important-first categorization, new pill order.
+
+پیام‌یار ۱.۱.۳ — فارسی‌محور، دسته‌بندی پیش‌فرض «مهم» و ترتیب جدید دسته‌ها:
+
+- The app now opens in Persian by default on every device that has never picked a language; English and "System default" remain available in Settings → Appearance → App language
+- Messages that match no rule, no directory entry and no content parser now file under Important instead of Unknown, so nothing unclassified silently leaves the working inbox
+- The inbox pills now read: Important, Personal, OTP, Unknown, then Ads and Spam
+- Explicit choices are never overridden: a user rule or the sender directory filing a sender as Unknown still keeps Unknown, and pure or first-time-number ads from unmatched senders still go to Ads
+- Full install & default-SMS activation guide: docs/install-guide.md

@@ -1,5 +1,5 @@
 {
-  "version": "1.6",
+  "version": "1.7",
   "rules": [
     {
       "id": "amex-stmt-01",
@@ -11547,7 +11547,7 @@
     {
       "id": "iran-content-ad-unsubscribe-footer",
       "name": "Iranian ad with لغو۱۱ unsubscribe footer + marketing support",
-      "priority": 270,
+      "priority": 95,
       "match": {
         "body_pattern": "لغو\\s*[:،]?\\s*1[01][\\s\\S]{0,40}(کد\\s*تخفیف|تخفیف|رایگان|هدیه|جایزه|برنده|لینک|کلیک|مشاهده|تومان|دعوت|خرید|تمدید|امتیاز|ویژه)",
         "guards_none": [
@@ -11565,7 +11565,7 @@
     {
       "id": "iran-content-ad-discount-code",
       "name": "Promo discount code (کد تخفیف / کد:XXXX)",
-      "priority": 270,
+      "priority": 95,
       "match": {
         "body_pattern": "کد\\s*تخفیف|کد\\s*[:\\s]*[A-Z][A-Z0-9]{3,}",
         "guards_none": [
@@ -11583,7 +11583,7 @@
     {
       "id": "iran-content-ad-sale-event",
       "name": "Sale events, lotteries, spin-the-wheel (حراج/جشنواره/قرعه‌کشی/گردونه)",
-      "priority": 270,
+      "priority": 95,
       "match": {
         "body_pattern": "حراج|فروش\\s*ویژه|جشنواره\\s*(فروش|تخفیف|نوروز|جایزه|پایانی|زمستانی|تابستانی|پرتخفیف)|قرعه\\s*.?کش|گردونه|جمعه\\s*سیاه|بلک\\s*فرایدی",
         "guards_none": [
@@ -11601,7 +11601,7 @@
     {
       "id": "iran-content-ad-bnpl-credit",
       "name": "BNPL / instalment-credit marketing (خرید قسطی، اعتبار خرید، قسطه)",
-      "priority": 270,
+      "priority": 95,
       "match": {
         "body_pattern": "(خرید|پرداخت)\\s*قسطی|قسطی\\s*(بخر|کن|پرداخت)|اعتبار\\s*خرید|(خرید|پرداخت)\\s*\\d?\\s*قسطه|\\d\\s*قسطه",
         "guards_none": [
@@ -11619,7 +11619,7 @@
     {
       "id": "iran-content-ad-loan",
       "name": "Instant loan / credit offers (وام فوری، تسهیلات فوری، بدون ضامن)",
-      "priority": 270,
+      "priority": 95,
       "match": {
         "body_pattern": "وام\\s*(فوری|بدون\\s*ضامن|تا\\s*\\d)|تسهیلات\\s*فوری|بدون\\s*نیاز\\s*به\\s*ضامن",
         "guards_none": [
@@ -11637,7 +11637,7 @@
     {
       "id": "iran-content-ad-insurance",
       "name": "Insurance sales (بیمه بخر/قسطی/فوری، بیمه شخص ثالث/بدنه)",
-      "priority": 270,
+      "priority": 95,
       "match": {
         "body_pattern": "بیمه.{0,25}(بخر|قسطی|فوری)|بیمه\\s*(شخص\\s*ثالث|بدنه|ثالثت|موبایل)",
         "guards_none": [
@@ -11655,7 +11655,7 @@
     {
       "id": "iran-content-ad-clinic",
       "name": "Clinic / beauty services (کلینیک، بوتاکس، لیزر، فیلر، مزوتراپی)",
-      "priority": 270,
+      "priority": 95,
       "match": {
         "body_pattern": "کلینیک|بوتاکس|لیزر|فیلر|مزوتراپی",
         "guards_none": [
@@ -11673,7 +11673,7 @@
     {
       "id": "iran-content-ad-realestate",
       "name": "Real-estate and metal-market sales (زمین/آپارتمان/متری + قیمت/فروش)",
-      "priority": 270,
+      "priority": 95,
       "match": {
         "body_pattern": "(زمین|آپارتمان|بازار\\s*آهن|سند\\s*تک).{0,60}(فروش|قیمت|میلیارد)|(فروش|قیمت)\\s*متری",
         "guards_none": [
@@ -11691,7 +11691,7 @@
     {
       "id": "iran-content-ad-travel",
       "name": "Tour / flight / hotel price offers (تور/پرواز/رزرو هتل + تومان/دلار)",
-      "priority": 270,
+      "priority": 95,
       "match": {
         "body_pattern": "(تور|پرواز|رزرو\\s*هتل).{0,50}(تومان|تومن|دلار)",
         "guards_none": [
@@ -11709,7 +11709,7 @@
     {
       "id": "iran-content-ad-job",
       "name": "Job / income ads (استخدام فوری، درآمد کسب کنید، میلیون تومان درآمد)",
-      "priority": 270,
+      "priority": 95,
       "match": {
         "body_pattern": "استخدام\\s*(فوری|در\\s|می\\s*کنیم)|درآمد\\s*کسب\\s*کنید|میلیون\\s*تومان\\s*درآمد",
         "guards_none": [
@@ -11727,7 +11727,7 @@
     {
       "id": "iran-content-ad-sms-panel",
       "name": "SMS panel welcome offer (پنل پیامکی)",
-      "priority": 270,
+      "priority": 95,
       "match": {
         "body_pattern": "پنل\\s*(ارسال\\s*)?پیامکی",
         "guards_none": [
@@ -11745,7 +11745,7 @@
     {
       "id": "iran-content-ad-referral",
       "name": "Referral CTAs (دعوت کن/به اپلیکیشن، لینک دعوت، دعوت‌نامه)",
-      "priority": 270,
+      "priority": 95,
       "match": {
         "body_pattern": "دعوت\\s*(کن|به\\s*(بلو|اپلیکیشن|برنامه|دوست))|لینک\\s*دعوت|دعوت.?نامه",
         "guards_none": [
@@ -11763,7 +11763,7 @@
     {
       "id": "iran-content-ad-opening",
       "name": "Store/branch opening (افتتاح شعبه/فروشگاه/گالری/مرکز/مجتمع)",
-      "priority": 270,
+      "priority": 95,
       "match": {
         "body_pattern": "افتتاح\\s*(شعبه|فروشگاه|گالری|مرکز|مجتمع)",
         "guards_none": [
@@ -11781,7 +11781,7 @@
     {
       "id": "iran-content-ad-course",
       "name": "Courses / webinars (MBA/DBA/IELTS، وبینار، دوره‌های آموزشی)",
-      "priority": 270,
+      "priority": 95,
       "match": {
         "body_pattern": "\\b(MBA|DBA|PostDBA|IELTS)\\b|وبینار|دوره\\s*های\\s*آموزشی",
         "guards_none": [
@@ -11799,7 +11799,7 @@
     {
       "id": "iran-content-ad-investment",
       "name": "Investment / gold pitches (سود روزشمار، طلا دیجیتال/آب‌شده)",
-      "priority": 270,
+      "priority": 95,
       "match": {
         "body_pattern": "سود\\s*(مؤثر|موثر|روزشمار)|طلا\\s*(دیجیتال|آب.?شده)|فرصت\\s*ویژه\\s*سرمایه",
         "guards_none": [
@@ -11817,7 +11817,7 @@
     {
       "id": "iran-content-ad-survey",
       "name": "Interactive survey pushes (نظرسنجی، بسنجید)",
-      "priority": 270,
+      "priority": 95,
       "match": {
         "body_pattern": "نظرسنجی|بسنجید",
         "guards_none": [
@@ -11835,7 +11835,7 @@
     {
       "id": "iran-content-ad-percent-off",
       "name": "Percent-off figures (تا ۵۰٪، ۴۵% تخفیف)",
-      "priority": 270,
+      "priority": 95,
       "match": {
         "body_pattern": "تا\\s*\\d+\\s*(٪|%)|\\d+\\s*(٪|%)\\s*(تخفیف|تخفیف)",
         "guards_none": [
@@ -11853,7 +11853,7 @@
     {
       "id": "iran-content-ad-data-bundle-offer",
       "name": "Data-bundle offers (بسته/پکیج اینترنت، گیگ رایگان/هدیه، USSD codes)",
-      "priority": 270,
+      "priority": 95,
       "match": {
         "body_pattern": "بسته.{0,6}(اینترنت|دیتا|ترافیکی).{0,50}(رایگان|هدیه|تومان|خرید)|(فقط|تنها).{0,24}(تومان|ریال)|\\*\\d{2,4}(\\*\\d+)*#",
         "guards_none": [

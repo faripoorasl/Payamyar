@@ -30,7 +30,7 @@ class DefaultRulesAssetTest {
     @Test
     fun `bundled document parses with contract models`() {
         val document = document()
-        assertThat(document.version).isEqualTo("1.6")
+        assertThat(document.version).isEqualTo("1.7")
         assertThat(document.rules).isNotEmpty()
     }
 
